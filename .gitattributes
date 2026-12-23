@@ -1,0 +1,6 @@
+* text=auto
+*.dll binary
+*.cm binary
+# Kept as they are: some formats have their own line endings and encoding.
+/examples/** -text
+/library/** -text

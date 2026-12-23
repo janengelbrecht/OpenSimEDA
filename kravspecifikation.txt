@@ -1,0 +1,102 @@
+
+Kravspecifikation: OpenSimEDA (Arbejdstitel)
+
+Version: 1.0
+Teknologistak: Python 3.11+, PySide6 (Qt6), ngspice (delt bibliotek: ngspice.dll / libngspice.so), NumPy, SciPy, PyQtGraph / OpenGL.
+
+1. Projektoversigt og Formål
+
+Formålet er at udvikle en højtydende, open-source/kommerciel desktop-applikation til elektronisk kredsløbsdesign og simulering. Programmet skal forene den interaktive, instrumentbaserede arbejdsgang fra NI Multisim, den rå analoge hastighed og præcision fra LTspice, samt den moderne mixed-signal-arkitektur fra QSPICE — alt sammen pakket ind i en moderne, professionel brugerflade bygget med PySide6.
+
+2. Systemarkitektur og Kernekomponenter
+
+Applikationen skal opbygges modulært med en streng adskillelse mellem brugerflade (UI), datamodel (Schematic/Netlist) og simuleringsmotor:
+1. Frontend / UI-lag (PySide6): Håndterer diagramtegning, docking-paneler, virtuelle instrumenter og realtids-grafer.
+2. Oversættelses- og Parser-lag (Python): Konverterer det visuelle diagram til SPICE-netlister og håndterer import/eksport af eksterne filformater.
+3. Simuleringsmotor (ngspice via ctypes / cffi): Kører i en separat worker-tråd (QThread) for at sikre, at brugerfladen aldrig fryser under tunge beregninger. Data streames løbende tilbage til Python via ngspice callback-funktioner (SendData, SendInitData).
+
+3. Funktionelle Krav
+
+
+3.1 Brugerflade (UI/UX) – Niveau som NI Multisim
+
+• Docking-arkitektur: Fleksibelt vinduessystem (QDockWidget) med flytbare og fastgørbare paneler til komponentbibliotek, projekthierarki, egenskaber (Properties) og simuleringslog.
+• Temaer: Indbygget understøttelse af mørkt tema (Dark Mode inspireret af QSPICE/Altium) og lyst/klassisk tema (inspireret af NI Multisim).
+• Arbejdsområde (Schematic Canvas):
+	• Hardware-accelereret 2D-canvas (QGraphicsView med OpenGL viewport).
+	• Uendeligt lærred med konfigurerbart gitter (grid) og intelligent snap-to-grid.
+	• Auto-routing af ledninger (ortogonale 90-graders knæk, der automatisk undgår komponenter) samt automatisk oprettelse af knudepunkter (junction dots) ved T-kryds.
+	• Live-feedback: Visning af spænding og strøm direkte på ledninger ved mouse-over (probing), ligesom i LTspice og QSPICE.
+
+3.2 Interaktive Virtuelle Instrumenter (NI Multisim-funktionalitet)
+
+Brugeren skal kunne trække virtuelle instrumenter ind på diagrammet, forbinde deres terminaler til kredsløbet og åbne instrumentets realistiske frontpanel ved dobbeltklik:
+• 2- og 4-kanals Oscilloskop: Med knapper til Timebase (s/div), Voltage scale (V/div), AC/DC-kobling, Trigger-indstillinger (Edge, Level, Single/Normal) og markører (cursors) til tids- og spændingsmåling.
+• Funktionsgenerator: Generering af sinus-, firkant-, trekant- og savtakbølger med justerbar frekvens, amplitude, offset og duty cycle i realtid.
+• Digitalt Multimeter (DMM): Måling af AC/DC spænding, strøm, modstand og decibel (dB).
+• Bode-plotter: Direkte visning af amplitude- og faserespons over et frekvenssweep.
+• Logikanalysator og Word Generator: Til fejlsøgning og stimulering af digitale kredsløb.
+• Interaktive komponenter: Kontakter (switches), trykknapper, potentiometre (justerbare med piletaster/slider under simulering), lysdioder (LED'er der lyser visuelt), 7-segment displays og sikringer (der springer visuelt ved overstrøm).
+
+3.3 Avancerede SPICE-analyser (LTspice & QSPICE-funktionalitet)
+
+Programmet skal udnytte ngspice til at understøtte samtlige professionelle analysetyper:
+• Transient Analysis (.tran): Tidsdomænesimulering med mulighed for kontinuerlig realtids-streaming til virtuelle instrumenter.
+• AC Small-Signal Analysis (.ac): Frekvensrespons (Bode-diagrammer, Nyquist-plots).
+• DC Sweep (.dc): Karakteristik-kurver for transistorer, dioder og spændingsdelere.
+• Operating Point (.op): Beregning af DC-arbejdspunkter med direkte visning på diagrammet.
+• Noise Analysis (.noise): Beregning af termisk støj og komponentstøj.
+• Fourier / FFT Analyse: Spektrumanalyse (THD - Total Harmonic Distortion) af tidsdomænesignaler.
+• Parametrisk Sweep (.step): Kørsel af flere simuleringer automatisk, mens en komponentværdi eller temperatur varieres.
+• Monte Carlo & Worst-Case Analyse: Statistisk simulering af komponenttolerancer.
+• Mixed-Signal (QSPICE-stil): Understøttelse af XSPICE digital-modeller og event-drevet logik kombineret med analoge kredsløb, samt mulighed for at skrive brugerdefinerede adfærdsmodeller i C/C++ eller Python.
+• Waveform Viewer (Graf-fremviser): Højtydende plotter (baseret på PyQtGraph/OpenGL) der kan håndtere millioner af datapunkter uden lag, med mulighed for matematiske udtryk på grafer (f.eks. V(out)*I(R1) for effekt).
+
+3.4 Filkompatibilitet (Import og Eksport)
+
+Programmet skal have dedikerede parsere til at læse og skrive (hvor teknisk muligt) følgende formater:
+
+Format	Filendelse	Læs (Import)	Skriv (Eksport)	Krav til konvertering
+Standard SPICE Netlist
+	.cir, .sp, .net	Ja	Ja	Fuld understøttelse af .model, .subckt og analyse-direktiver.
+LTspice
+	.asc, .asy, .lib	Ja	Ja	Konvertering af koordinater, symboler, ledninger og SPICE-direktiver.
+QSPICE
+	.qsch, .qsym	Ja	Ja	Understøttelse af QSPICE's hierarkiske skemaer og symboler.
+Qucs-S
+	.sch	Ja	Ja	Oversættelse af XML-baserede Qucs-S diagrammer og ngspice-opsætning.
+Micro-Cap 12
+	.cir (MC12 format)	Ja	Delvist	Parsing af Micro-Caps udvidede .cir format med indlejrede grafiske koordinater.
+NI Multisim
+	.ms14 (og ældre)	Delvist*	Nej*	Note: .ms14 er et lukket binært/krypteret format. Programmet skal understøtte import/eksport af Multisim-genererede .cir netlister, samt implementere en best-effort parser til ældre ukomprimerede Multisim-filer.
+
+
+4. Ikke-Funktionelle Krav
+
+
+4.1 Ydeevne (Performance)
+
+• Multithreading: UI-tråden må aldrig blokeres af ngspice.dll. Al kommunikation mellem C-biblioteket (ngspice.dll) og Python skal foregå asynkront via thread-safe køer (queue.Queue eller Qt Signals).
+• Realtidshastighed: Ved interaktiv simulering med virtuelle instrumenter skal opdateringshastigheden på oscilloskopet sigte efter minimum 30 FPS for standardkredsløb.
+• Hukommelseshåndtering: Store simuleringsdata (over 1 GB) skal håndteres via NumPy memory-mapped arrays for at undgå Out-Of-Memory (OOM) nedbrud i Python.
+
+4.2 Udvidelsesmuligheder og Biblioteker
+
+• Indbygget komponenteditor til oprettelse af nye grafiske symboler og tilknytning af eksterne .subckt eller .model filer fra producenter (Texas Instruments, Analog Devices osv.).
+• Understøttelse af Python-scripting API, så brugere kan automatisere simuleringer og dataudtræk direkte fra en indbygget konsol.
+
+5. Tekniske Udfordringer og Løsningsstrategi
+
+For at projektet skal lykkes, skal følgende kritiske punkter løses tidligt i udviklingen:
+1. Interaktiv ændring under kørende simulering: Standard SPICE beregner et kredsløb fra start til slut. For at opnå Multisim-effekten (hvor man drejer på et potentiometer, mens oscilloskopet kører), skal Python-motoren benytte ngspice's bg_halt og alter kommandoer i baggrunden: når brugeren ændrer en komponent i UI'et, pauses ngspice i et mikrosekund, komponentværdien opdateres via alter, og simuleringen genoptages uden at nulstille tilstanden (state).
+2. Lukket filformat i NI Multisim: Da .ms14 filer er proprietære og binære, bør der udvikles en intelligent "Netlist-to-Schematic" auto-placeringsalgoritme, så brugere nemt kan importere deres eksisterende Multisim .cir eksportfiler og automatisk få genereret et pænt diagram.
+
+6. Forslag til Udviklingsfaser (Roadmap)
+
+• Fase 1 (MVP - Kerne): Opsætning af PySide6 vindue, Python-wrapper til ngspice.dll, basal diagramtegning og statisk .tran / .ac grafvisning.
+• Fase 2 (Interaktivitet): Implementering af bg_halt/alter-loopet samt de første virtuelle instrumenter (Oscilloskop, Multimeter og Funktionsgenerator).
+• Fase 3 (Fil-parsere): Udvikling af import/eksport-moduler til LTspice (.asc), QSPICE (.qsch), Qucs-S (.sch) og Micro-Cap (.cir).
+• Fase 4 (Avanceret Analyse & Polering): Tilføjelse af Monte Carlo, FFT, symbol-editor og finpudsning af UI/UX.
+
+ngspice anvendes:
+- indlæser ngspice.dll direkte med Pythons standardbibliotek ctypes

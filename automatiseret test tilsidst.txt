@@ -1,0 +1,21 @@
+ en automatiseret test-suite er det eneste, der sikrer, at du ikke ødelægger gamle funktioner, når du bygger nye. Når man udvikler en SPICE-simulator, kan en lille rettelse i konvergens-algoritmen for en MOSFET pludselig få en simpel diode-ensretter til at fejle.
+Med Claude Code direkte i dit kode-repository kan du bygge en flerlags test-arkitektur, hvor Claude både genererer testfilerne, skriver test-runneren og kører det hele automatisk (f.eks. ved hvert git commit):
+
+1. Golden Reference Tests (Matematisk præcision)
+
+• Sådan gør Claude: Du kan bede Claude oprette en mappe med 50–100 test-netlister (.cir, .asc, .qsch), der dækker alt fra simple RC-filtre til komplekse switch-mode strømforsyninger (SMPS).
+• Automatisk sammenligning: Claude kan skrive et Python-script (pytest), der kører kredsløbene i din simulator (via CLI/headless mode) og sammenligner dine spændings- og strømkurver med facitfiler ("Golden Files") fra LTspice eller QSPICE. Hvis afvigelsen overstiger f.eks. 0,1 %, fejler testen automatisk.
+
+2. Fuzzing og Randtilfælde (Stress-tests)
+
+• Ugyldige og korrupte filer: Claude kan generere hundredevis af "onde" testfiler: filer med manglende .ENDS, korrupt UTF-16 tegnkodning, 0 Ohm modstande, kredsløb uden stel (GND), svævende noder og uendelige løkker.
+• Kravet til testen: Test-runneren verificerer, at dit program aldrig crasher (ingen Segmentation Fault eller ubehandlet exception), men altid returnerer en pæn og specifik fejlkode inden for en fastsat tidsgrænse (timeout).
+
+3. Headless GUI & Instrument-tests
+
+• Simuleret brugerinteraktion: Ved hjælp af UI-testrammer (f.eks. Playwright, Squish, pytest-qt eller Windows UI Automation, alt efter hvilket framework dit program er bygget i) kan Claude teste selve brugerfladen uden at skulle bruge Computer Use-musen hver gang.
+• Hvad det fanger: Den kan automatisk placere et oscilloskop, trække en ledning, ændre en SPICE-parameter i dialogboksen og tjekke i hukommelsen, at netlisten og de viste DC-knudepunktsspændinger opdaterer korrekt.
+
+4. Performance- og Memory-regression (Benchmarks)
+
+• Tids- og hukommelsesgrænser: Claude kan sætte en benchmark-test op, der måler hvor mange sekunder en stor multi-threaded simulation tager, og hvor meget RAM den bruger. Hvis en ny kodeændring gør simulatoren 20 % langsommere eller efterlader en hukommelseslækage, advarer testen dig med det samme.

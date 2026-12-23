@@ -1,0 +1,48 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.mypy_cache/
+.pytest_cache/
+.coverage
+htmlcov/
+*.egg-info/
+build/
+dist/
+
+# Large collection of models from many sources; only needed to rebuild library/
+/models/
+
+# Models with reserved rights; the program also works without them
+/library/
+/examples/opensimeda/JE.osim
+
+# ngspice: only what the program loads
+/Spice64/*
+!/Spice64/bin/
+/Spice64/bin/*
+!/Spice64/bin/sndfile.dll
+!/Spice64/bin/samplerate.dll
+!/Spice64/docs/
+/Spice64/docs/*
+!/Spice64/docs/COPYING
+/Spice64_dll/include/
+/Spice64_dll/share/
+/Spice64_dll/lib/lib-vs/
+/Spice64_dll/lib/ngspice/*
+!/Spice64_dll/lib/ngspice/*.cm
+
+# The author's own notes and projects
+/claude prompt.md
+/CLAUDE.md
+/PROJECT_STATE.md
+/Hvad der mangler.txt
+/kravspecifikation.txt
+/hvad programmet*.txt
+/automatiseret test tilsidst.txt
+/*.osim
+/.claude/
+
+# Only in the portable program
+/portable
+/user/
