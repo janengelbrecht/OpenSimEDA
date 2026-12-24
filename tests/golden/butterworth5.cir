@@ -1,0 +1,12 @@
+* butterworth5
+V1 a 0 AC 1
+Rs a b 1k
+C1 b 0 98.36n
+L1 b c 257.5m
+C2 c 0 318.3n
+L2 c out 257.5m
+C3 out 0 98.36n
+RL out 0 1k
+.ac dec 50 10 20k
+.options reltol=1e-6 abstol=1e-13 vntol=1e-8 chgtol=1e-16
+.end

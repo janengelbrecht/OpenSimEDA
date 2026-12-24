@@ -1,0 +1,13 @@
+* bridge_rectifier
+V1 a b SINE(0 15 50)
+D1 a p D1N
+D2 b p D1N
+D3 n a D1N
+D4 n b D1N
+C1 p n 47u
+RL p n 1k
+Rg n 0 1Meg
+.model D1N D(Is=2.52n Rs=.568 N=1.752 Cjo=4p M=.4 tt=20n)
+.tran 0 60m 0 10u
+.options reltol=1e-6 abstol=1e-13 vntol=1e-8 chgtol=1e-16
+.end

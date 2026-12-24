@@ -1,0 +1,11 @@
+* cmos_inverter
+Vdd p 0 5
+V1 in 0 PULSE(0 5 5n 2n 2n 20n 50n)
+M1 out in 0 0 MN W=10u L=1u
+M2 out in p p MP W=25u L=1u
+CL out 0 1p
+.model MN NMOS(Level=1 Vto=1 Kp=200u Lambda=.01 Gamma=.4 Phi=.7 Cgso=.2n Cgdo=.2n)
+.model MP PMOS(Level=1 Vto=-1 Kp=80u Lambda=.02 Gamma=.4 Phi=.7 Cgso=.2n Cgdo=.2n)
+.tran 0 50n 0 .02n
+.options reltol=1e-6 abstol=1e-13 vntol=1e-8 chgtol=1e-16
+.end

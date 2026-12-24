@@ -1,0 +1,15 @@
+* controlled_sources
+V1 a 0 SINE(0 1 1k)
+Vs a b 0
+R1 b 0 1k
+E1 e 0 a 0 2
+Re e 0 1k
+G1 0 g a 0 1m
+Rg g 0 2k
+F1 0 f Vs 3
+Rf f 0 1k
+H1 h 0 Vs 500
+Rh h 0 1k
+.tran 0 2m 0 1u
+.options reltol=1e-6 abstol=1e-13 vntol=1e-8 chgtol=1e-16
+.end

@@ -1,0 +1,12 @@
+* buck_diode
+V1 in 0 12
+Vg g 0 PULSE(0 1 0 100n 100n 3.9u 10u)
+Bs in sw I=V(in,sw)*(1u+10*V(g))
+D1 0 sw DS
+L1 sw out 100u
+C1 out 0 47u
+RL out 0 5
+.model DS D(Is=1u Rs=20m N=1.05 Cjo=200p)
+.tran 0 1m 0 .02u
+.options reltol=1e-6 abstol=1e-13 vntol=1e-8 chgtol=1e-16
+.end

@@ -1,0 +1,10 @@
+* bjt_transfer
+Vcc p 0 10
+Vb b 0 0
+Rb b x 10k
+Rc p c 1k
+Q1 c x 0 QN
+.model QN NPN(Is=14.34f Bf=200 Vaf=74 Ikf=.28 Ise=14.34f Ne=1.307 Br=6 Rb=10 Rc=1 Cje=22p Cjc=7.3p Tf=411p Tr=46n)
+.dc Vb 0 3 .02
+.options reltol=1e-6 abstol=1e-13 vntol=1e-8 chgtol=1e-16
+.end

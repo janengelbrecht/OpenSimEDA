@@ -1,0 +1,10 @@
+* bridge_dc
+V1 a 0 0
+R1 a l 1k
+R2 l 0 2k
+R3 a r 3k
+R4 r 0 1.5k
+R5 l r 470
+.dc V1 -10 10 .1
+.options reltol=1e-6 abstol=1e-13 vntol=1e-8 chgtol=1e-16
+.end

@@ -1,0 +1,9 @@
+* buck_averaged
+V1 in 0 PULSE(0 12 0 50n 50n 4.95u 10u)
+L1 in out 100u
+C1 out x 47u
+Resr x 0 50m
+RL out 0 5
+.tran 0 1m 0 .05u
+.options reltol=1e-6 abstol=1e-13 vntol=1e-8 chgtol=1e-16
+.end

@@ -1,0 +1,11 @@
+* cmos_vtc
+Vdd p 0 5
+Vi in 0 0
+M1 out in 0 0 MN W=10u L=1u
+M2 out in p p MP W=25u L=1u
+RL out 0 10Meg
+.model MN NMOS(Level=1 Vto=1 Kp=200u Lambda=.01 Gamma=.4 Phi=.7 Cgso=.2n Cgdo=.2n)
+.model MP PMOS(Level=1 Vto=-1 Kp=80u Lambda=.02 Gamma=.4 Phi=.7 Cgso=.2n Cgdo=.2n)
+.dc Vi 0 5 .05
+.options reltol=1e-6 abstol=1e-13 vntol=1e-8 chgtol=1e-16
+.end

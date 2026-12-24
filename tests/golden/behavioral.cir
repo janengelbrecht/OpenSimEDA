@@ -1,0 +1,12 @@
+* behavioral
+V1 a 0 SINE(0 2 1k)
+V2 b 0 SINE(1 1 5k)
+R1 a 0 1k
+R2 b 0 1k
+B1 m 0 V=V(a)*V(b)
+Rm m 0 1k
+B2 q 0 V=tanh(V(a))*exp(-abs(V(b)))+sqrt(4+V(a))
+Rq q 0 1k
+.tran 0 2m 0 .5u
+.options reltol=1e-6 abstol=1e-13 vntol=1e-8 chgtol=1e-16
+.end
