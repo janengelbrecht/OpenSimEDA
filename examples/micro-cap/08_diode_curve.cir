@@ -1,0 +1,89 @@
+[Main]
+FileType=CIR
+Version=12.00
+Program=Micro-Cap
+
+[compdef]
+Name=Diode
+Definition=Diode
+Shape=Diode
+PinCnt=2
+Pin="Anode",6,0,0,0
+Pin="Cathode",0,0,0,0
+
+[compdef]
+Name=Ground
+Definition=Ground
+Shape=Ground
+PinCnt=1
+Pin="PinA",0,0,0,0
+
+[compdef]
+Name=Voltage Source
+Definition=VSpice
+Shape=SPICE_V
+PinCnt=2
+Pin="Plus",6,0,0,0
+Pin="Minus",0,0,0,0
+
+[Comp]
+Name=Voltage Source
+Grid=4,12
+Rot=3
+
+[Attr]
+ONV=8,-25,PART,V1
+Style=8192
+
+[Attr]
+ONV=8,-39,VALUE,DC 0
+Style=8192
+
+[Comp]
+Name=Diode
+Grid=14,12
+Rot=3
+
+[Attr]
+ONV=8,-25,PART,D1
+Style=8192
+
+[Attr]
+ONV=8,-39,MODEL,DX
+Style=8192
+
+[Comp]
+Name=Ground
+Grid=4,14
+Rot=1
+
+[Comp]
+Name=Ground
+Grid=14,14
+Rot=1
+
+[Wire]
+Grids=4,12,4,14
+
+[Wire]
+Grids=14,12,14,14
+
+[Wire]
+Grids=4,6,14,6
+
+[Grid Text]
+Text="a"
+Grid=14,6
+CBorder=NONE
+
+[Section]
+Name="08_diode_curve"
+Type=Main
+
+[Text Area]
+Section=0
+Page=2
+Len=76
+.model DX D(IS=1e-14)
+.dc V1 0.4 0.8 0.01
+.meas dc current FIND I(V1) AT=0.7
