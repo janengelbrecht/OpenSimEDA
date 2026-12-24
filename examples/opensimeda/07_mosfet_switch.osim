@@ -1,0 +1,765 @@
+{
+ "format": "opensimeda-project",
+ "version": 1,
+ "root": "07_mosfet_switch",
+ "library_paths": [],
+ "scripts": {},
+ "sheets": [
+  {
+   "name": "07_mosfet_switch",
+   "symbols": {
+    "voltage": {
+     "name": "voltage",
+     "prefix": "V",
+     "kind": "device",
+     "description": "Voltage source",
+     "category": "Sources",
+     "default_value": "DC 5",
+     "default_params": {},
+     "spice_template": "",
+     "reference_prefix": "",
+     "models": {},
+     "behavior": "",
+     "pins": [
+      {
+       "number": 1,
+       "name": "+",
+       "at": [
+        0,
+        -30
+       ],
+       "type": "passive"
+      },
+      {
+       "number": 2,
+       "name": "-",
+       "at": [
+        0,
+        30
+       ],
+       "type": "passive"
+      }
+     ],
+     "graphics": [
+      {
+       "kind": "polyline",
+       "points": [
+        [
+         0,
+         -30
+        ],
+        [
+         0,
+         -20
+        ]
+       ],
+       "text": "",
+       "filled": false
+      },
+      {
+       "kind": "polyline",
+       "points": [
+        [
+         0,
+         20
+        ],
+        [
+         0,
+         30
+        ]
+       ],
+       "text": "",
+       "filled": false
+      },
+      {
+       "kind": "ellipse",
+       "points": [
+        [
+         -20,
+         -20
+        ],
+        [
+         20,
+         20
+        ]
+       ],
+       "text": "",
+       "filled": false
+      },
+      {
+       "kind": "polyline",
+       "points": [
+        [
+         -4,
+         -9
+        ],
+        [
+         4,
+         -9
+        ]
+       ],
+       "text": "",
+       "filled": false
+      },
+      {
+       "kind": "polyline",
+       "points": [
+        [
+         0,
+         -13
+        ],
+        [
+         0,
+         -5
+        ]
+       ],
+       "text": "",
+       "filled": false
+      },
+      {
+       "kind": "polyline",
+       "points": [
+        [
+         -4,
+         9
+        ],
+        [
+         4,
+         9
+        ]
+       ],
+       "text": "",
+       "filled": false
+      }
+     ]
+    },
+    "resistor": {
+     "name": "resistor",
+     "prefix": "R",
+     "kind": "device",
+     "description": "Resistor",
+     "category": "Passive",
+     "default_value": "1k",
+     "default_params": {},
+     "spice_template": "",
+     "reference_prefix": "",
+     "models": {},
+     "behavior": "",
+     "pins": [
+      {
+       "number": 1,
+       "name": "1",
+       "at": [
+        0,
+        -30
+       ],
+       "type": "passive"
+      },
+      {
+       "number": 2,
+       "name": "2",
+       "at": [
+        0,
+        30
+       ],
+       "type": "passive"
+      }
+     ],
+     "graphics": [
+      {
+       "kind": "polyline",
+       "points": [
+        [
+         0,
+         -30
+        ],
+        [
+         0,
+         -20
+        ],
+        [
+         8,
+         -17
+        ],
+        [
+         -8,
+         -10
+        ],
+        [
+         8,
+         -3
+        ],
+        [
+         -8,
+         4
+        ],
+        [
+         8,
+         11
+        ],
+        [
+         -8,
+         17
+        ],
+        [
+         0,
+         20
+        ],
+        [
+         0,
+         30
+        ]
+       ],
+       "text": "",
+       "filled": false
+      }
+     ]
+    },
+    "nmos": {
+     "name": "nmos",
+     "prefix": "M",
+     "kind": "device",
+     "description": "N-channel MOSFET",
+     "category": "Transistors",
+     "default_value": "NMOS_DEFAULT",
+     "default_params": {},
+     "spice_template": "$ref $n1 $n2 $n3 $n3 $value $params",
+     "reference_prefix": "",
+     "models": {
+      "NMOS_DEFAULT": ".model NMOS_DEFAULT NMOS(LEVEL=1 VTO=1 KP=1m LAMBDA=10m)"
+     },
+     "behavior": "",
+     "pins": [
+      {
+       "number": 1,
+       "name": "D",
+       "at": [
+        20,
+        -30
+       ],
+       "type": "passive"
+      },
+      {
+       "number": 2,
+       "name": "G",
+       "at": [
+        -20,
+        0
+       ],
+       "type": "passive"
+      },
+      {
+       "number": 3,
+       "name": "S",
+       "at": [
+        20,
+        30
+       ],
+       "type": "passive"
+      }
+     ],
+     "graphics": [
+      {
+       "kind": "polyline",
+       "points": [
+        [
+         -20,
+         0
+        ],
+        [
+         -6,
+         0
+        ]
+       ],
+       "text": "",
+       "filled": false
+      },
+      {
+       "kind": "polyline",
+       "points": [
+        [
+         -6,
+         -14
+        ],
+        [
+         -6,
+         14
+        ]
+       ],
+       "text": "",
+       "filled": false
+      },
+      {
+       "kind": "polyline",
+       "points": [
+        [
+         0,
+         -18
+        ],
+        [
+         0,
+         -8
+        ]
+       ],
+       "text": "",
+       "filled": false
+      },
+      {
+       "kind": "polyline",
+       "points": [
+        [
+         0,
+         -5
+        ],
+        [
+         0,
+         5
+        ]
+       ],
+       "text": "",
+       "filled": false
+      },
+      {
+       "kind": "polyline",
+       "points": [
+        [
+         0,
+         8
+        ],
+        [
+         0,
+         18
+        ]
+       ],
+       "text": "",
+       "filled": false
+      },
+      {
+       "kind": "polyline",
+       "points": [
+        [
+         0,
+         -13
+        ],
+        [
+         20,
+         -13
+        ],
+        [
+         20,
+         -30
+        ]
+       ],
+       "text": "",
+       "filled": false
+      },
+      {
+       "kind": "polyline",
+       "points": [
+        [
+         0,
+         13
+        ],
+        [
+         20,
+         13
+        ],
+        [
+         20,
+         30
+        ]
+       ],
+       "text": "",
+       "filled": false
+      },
+      {
+       "kind": "polyline",
+       "points": [
+        [
+         1,
+         0
+        ],
+        [
+         9,
+         -4
+        ],
+        [
+         9,
+         4
+        ],
+        [
+         1,
+         0
+        ]
+       ],
+       "text": "",
+       "filled": true
+      },
+      {
+       "kind": "polyline",
+       "points": [
+        [
+         0,
+         0
+        ],
+        [
+         20,
+         0
+        ],
+        [
+         20,
+         13
+        ]
+       ],
+       "text": "",
+       "filled": false
+      }
+     ]
+    },
+    "ground": {
+     "name": "ground",
+     "prefix": "",
+     "kind": "ground",
+     "description": "Ground, node 0",
+     "category": "Sources",
+     "default_value": "",
+     "default_params": {},
+     "spice_template": "",
+     "reference_prefix": "GND",
+     "models": {},
+     "behavior": "",
+     "pins": [
+      {
+       "number": 1,
+       "name": "0",
+       "at": [
+        0,
+        0
+       ],
+       "type": "passive"
+      }
+     ],
+     "graphics": [
+      {
+       "kind": "polyline",
+       "points": [
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         10
+        ]
+       ],
+       "text": "",
+       "filled": false
+      },
+      {
+       "kind": "polyline",
+       "points": [
+        [
+         -10,
+         10
+        ],
+        [
+         10,
+         10
+        ]
+       ],
+       "text": "",
+       "filled": false
+      },
+      {
+       "kind": "polyline",
+       "points": [
+        [
+         -6,
+         14
+        ],
+        [
+         6,
+         14
+        ]
+       ],
+       "text": "",
+       "filled": false
+      },
+      {
+       "kind": "polyline",
+       "points": [
+        [
+         -2,
+         18
+        ],
+        [
+         2,
+         18
+        ]
+       ],
+       "text": "",
+       "filled": false
+      }
+     ]
+    }
+   },
+   "components": [
+    {
+     "id": "44b3f53c4f034056bdac1c48a77cd3b4",
+     "symbol": "voltage",
+     "reference": "VDD",
+     "at": [
+      180,
+      -290
+     ],
+     "rotation": 0,
+     "mirrored": false,
+     "value": "DC 12",
+     "params": {},
+     "attributes": {},
+     "sheet": "",
+     "enabled": true
+    },
+    {
+     "id": "ddbdda310c7845ed9668996243f99814",
+     "symbol": "voltage",
+     "reference": "VG",
+     "at": [
+      40,
+      90
+     ],
+     "rotation": 0,
+     "mirrored": false,
+     "value": "PULSE(0 10 10u 100n 100n 40u 100u)",
+     "params": {},
+     "attributes": {},
+     "sheet": "",
+     "enabled": true
+    },
+    {
+     "id": "23fa8cb0d30b4e9da6dbda566dde11c6",
+     "symbol": "resistor",
+     "reference": "R1",
+     "at": [
+      80,
+      -160
+     ],
+     "rotation": 0,
+     "mirrored": false,
+     "value": "100",
+     "params": {},
+     "attributes": {},
+     "sheet": "",
+     "enabled": true
+    },
+    {
+     "id": "f625ee5acd5c441b937c47b403dc19fe",
+     "symbol": "nmos",
+     "reference": "M1",
+     "at": [
+      60,
+      -60
+     ],
+     "rotation": 0,
+     "mirrored": false,
+     "value": "NSW",
+     "params": {},
+     "attributes": {},
+     "sheet": "",
+     "enabled": true
+    },
+    {
+     "id": "3fbaa00673684c03b7b73f9fd0a63f3e",
+     "symbol": "ground",
+     "reference": "GND1",
+     "at": [
+      180,
+      -240
+     ],
+     "rotation": 0,
+     "mirrored": false,
+     "value": "",
+     "params": {},
+     "attributes": {},
+     "sheet": "",
+     "enabled": true
+    },
+    {
+     "id": "776df48a3f514be1b55160cd94581f2a",
+     "symbol": "ground",
+     "reference": "GND2",
+     "at": [
+      40,
+      140
+     ],
+     "rotation": 0,
+     "mirrored": false,
+     "value": "",
+     "params": {},
+     "attributes": {},
+     "sheet": "",
+     "enabled": true
+    },
+    {
+     "id": "7b5268de5fcb4086afaa6ec327483767",
+     "symbol": "ground",
+     "reference": "GND3",
+     "at": [
+      80,
+      -10
+     ],
+     "rotation": 0,
+     "mirrored": false,
+     "value": "",
+     "params": {},
+     "attributes": {},
+     "sheet": "",
+     "enabled": true
+    }
+   ],
+   "wires": [
+    {
+     "id": "cd39bcffdef845489082a79efa9e61f2",
+     "start": [
+      180,
+      -320
+     ],
+     "end": [
+      180,
+      -340
+     ]
+    },
+    {
+     "id": "ae8a8882a8f649fba70b07412f60d0d0",
+     "start": [
+      180,
+      -260
+     ],
+     "end": [
+      180,
+      -240
+     ]
+    },
+    {
+     "id": "02a2385ea1d94b98af1b086222997e6c",
+     "start": [
+      40,
+      120
+     ],
+     "end": [
+      40,
+      140
+     ]
+    },
+    {
+     "id": "9ef3887a8b73483b95cc4aa2ddbd2bbe",
+     "start": [
+      80,
+      -190
+     ],
+     "end": [
+      80,
+      -210
+     ]
+    },
+    {
+     "id": "25518dcd09984a81bed8c27d9ab1b846",
+     "start": [
+      80,
+      -30
+     ],
+     "end": [
+      80,
+      -10
+     ]
+    },
+    {
+     "id": "e0b46905bca145ca81d4fa6104a888f3",
+     "start": [
+      80,
+      -90
+     ],
+     "end": [
+      80,
+      -130
+     ]
+    },
+    {
+     "id": "7b93b42506ed4f779477ae81ddc0d86c",
+     "start": [
+      40,
+      60
+     ],
+     "end": [
+      40,
+      -60
+     ]
+    }
+   ],
+   "labels": [
+    {
+     "id": "9a05ba1326644935bfe5de32634d0093",
+     "name": "vdd",
+     "at": [
+      180,
+      -340
+     ],
+     "port": null,
+     "attributes": {}
+    },
+    {
+     "id": "6a85434b0a614c488ddbb8595f18438e",
+     "name": "vdd",
+     "at": [
+      80,
+      -210
+     ],
+     "port": null,
+     "attributes": {}
+    },
+    {
+     "id": "458b76a210284b43a77360bdc3582e23",
+     "name": "gate",
+     "at": [
+      40,
+      -60
+     ],
+     "port": null,
+     "attributes": {}
+    },
+    {
+     "id": "d67417c903df4b49bd442431db1ed061",
+     "name": "drain",
+     "at": [
+      80,
+      -130
+     ],
+     "port": null,
+     "attributes": {}
+    }
+   ],
+   "texts": [
+    {
+     "id": "32e7bd4808264ffa848da09c668027f6",
+     "text": "Transistor as a switch: 12 V when off, and a few hundredths of a volt when on",
+     "at": [
+      0,
+      220
+     ],
+     "kind": "comment",
+     "attributes": {}
+    },
+    {
+     "id": "ca109c556a62471da7f772e764442126",
+     "text": ".model NSW NMOS(LEVEL=1 VTO=2 KP=0.5)\n.tran 100n 300u\n.meas tran off MAX V(drain)\n.meas tran on FIND V(drain) AT=30u",
+     "at": [
+      0,
+      250
+     ],
+     "kind": "directive",
+     "attributes": {}
+    }
+   ]
+  }
+ ]
+}

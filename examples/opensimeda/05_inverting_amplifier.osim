@@ -1,0 +1,696 @@
+{
+ "format": "opensimeda-project",
+ "version": 1,
+ "root": "05_inverting_amplifier",
+ "library_paths": [],
+ "scripts": {},
+ "sheets": [
+  {
+   "name": "05_inverting_amplifier",
+   "symbols": {
+    "voltage": {
+     "name": "voltage",
+     "prefix": "V",
+     "kind": "device",
+     "description": "Voltage source",
+     "category": "Sources",
+     "default_value": "DC 5",
+     "default_params": {},
+     "spice_template": "",
+     "reference_prefix": "",
+     "models": {},
+     "behavior": "",
+     "pins": [
+      {
+       "number": 1,
+       "name": "+",
+       "at": [
+        0,
+        -30
+       ],
+       "type": "passive"
+      },
+      {
+       "number": 2,
+       "name": "-",
+       "at": [
+        0,
+        30
+       ],
+       "type": "passive"
+      }
+     ],
+     "graphics": [
+      {
+       "kind": "polyline",
+       "points": [
+        [
+         0,
+         -30
+        ],
+        [
+         0,
+         -20
+        ]
+       ],
+       "text": "",
+       "filled": false
+      },
+      {
+       "kind": "polyline",
+       "points": [
+        [
+         0,
+         20
+        ],
+        [
+         0,
+         30
+        ]
+       ],
+       "text": "",
+       "filled": false
+      },
+      {
+       "kind": "ellipse",
+       "points": [
+        [
+         -20,
+         -20
+        ],
+        [
+         20,
+         20
+        ]
+       ],
+       "text": "",
+       "filled": false
+      },
+      {
+       "kind": "polyline",
+       "points": [
+        [
+         -4,
+         -9
+        ],
+        [
+         4,
+         -9
+        ]
+       ],
+       "text": "",
+       "filled": false
+      },
+      {
+       "kind": "polyline",
+       "points": [
+        [
+         0,
+         -13
+        ],
+        [
+         0,
+         -5
+        ]
+       ],
+       "text": "",
+       "filled": false
+      },
+      {
+       "kind": "polyline",
+       "points": [
+        [
+         -4,
+         9
+        ],
+        [
+         4,
+         9
+        ]
+       ],
+       "text": "",
+       "filled": false
+      }
+     ]
+    },
+    "resistor": {
+     "name": "resistor",
+     "prefix": "R",
+     "kind": "device",
+     "description": "Resistor",
+     "category": "Passive",
+     "default_value": "1k",
+     "default_params": {},
+     "spice_template": "",
+     "reference_prefix": "",
+     "models": {},
+     "behavior": "",
+     "pins": [
+      {
+       "number": 1,
+       "name": "1",
+       "at": [
+        0,
+        -30
+       ],
+       "type": "passive"
+      },
+      {
+       "number": 2,
+       "name": "2",
+       "at": [
+        0,
+        30
+       ],
+       "type": "passive"
+      }
+     ],
+     "graphics": [
+      {
+       "kind": "polyline",
+       "points": [
+        [
+         0,
+         -30
+        ],
+        [
+         0,
+         -20
+        ],
+        [
+         8,
+         -17
+        ],
+        [
+         -8,
+         -10
+        ],
+        [
+         8,
+         -3
+        ],
+        [
+         -8,
+         4
+        ],
+        [
+         8,
+         11
+        ],
+        [
+         -8,
+         17
+        ],
+        [
+         0,
+         20
+        ],
+        [
+         0,
+         30
+        ]
+       ],
+       "text": "",
+       "filled": false
+      }
+     ]
+    },
+    "OPA": {
+     "name": "OPA",
+     "prefix": "X",
+     "kind": "device",
+     "description": "",
+     "category": "Subcircuits",
+     "default_value": "OPA",
+     "default_params": {},
+     "spice_template": "",
+     "reference_prefix": "U",
+     "models": {},
+     "behavior": "",
+     "pins": [
+      {
+       "number": 1,
+       "name": "plus",
+       "at": [
+        -80,
+        -10
+       ],
+       "type": "passive"
+      },
+      {
+       "number": 2,
+       "name": "minus",
+       "at": [
+        -80,
+        10
+       ],
+       "type": "passive"
+      },
+      {
+       "number": 3,
+       "name": "out",
+       "at": [
+        80,
+        -10
+       ],
+       "type": "passive"
+      }
+     ],
+     "graphics": [
+      {
+       "kind": "rectangle",
+       "points": [
+        [
+         -60,
+         -30
+        ],
+        [
+         60,
+         30
+        ]
+       ],
+       "text": "",
+       "filled": false
+      },
+      {
+       "kind": "text",
+       "points": [
+        [
+         0,
+         -40
+        ]
+       ],
+       "text": "OPA",
+       "filled": false
+      },
+      {
+       "kind": "polyline",
+       "points": [
+        [
+         -60,
+         -10
+        ],
+        [
+         -80,
+         -10
+        ]
+       ],
+       "text": "",
+       "filled": false
+      },
+      {
+       "kind": "text",
+       "points": [
+        [
+         -44,
+         -10
+        ]
+       ],
+       "text": "plus",
+       "filled": false
+      },
+      {
+       "kind": "polyline",
+       "points": [
+        [
+         -60,
+         10
+        ],
+        [
+         -80,
+         10
+        ]
+       ],
+       "text": "",
+       "filled": false
+      },
+      {
+       "kind": "text",
+       "points": [
+        [
+         -41,
+         10
+        ]
+       ],
+       "text": "minus",
+       "filled": false
+      },
+      {
+       "kind": "polyline",
+       "points": [
+        [
+         60,
+         -10
+        ],
+        [
+         80,
+         -10
+        ]
+       ],
+       "text": "",
+       "filled": false
+      },
+      {
+       "kind": "text",
+       "points": [
+        [
+         47,
+         -10
+        ]
+       ],
+       "text": "out",
+       "filled": false
+      }
+     ]
+    },
+    "ground": {
+     "name": "ground",
+     "prefix": "",
+     "kind": "ground",
+     "description": "Ground, node 0",
+     "category": "Sources",
+     "default_value": "",
+     "default_params": {},
+     "spice_template": "",
+     "reference_prefix": "GND",
+     "models": {},
+     "behavior": "",
+     "pins": [
+      {
+       "number": 1,
+       "name": "0",
+       "at": [
+        0,
+        0
+       ],
+       "type": "passive"
+      }
+     ],
+     "graphics": [
+      {
+       "kind": "polyline",
+       "points": [
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         10
+        ]
+       ],
+       "text": "",
+       "filled": false
+      },
+      {
+       "kind": "polyline",
+       "points": [
+        [
+         -10,
+         10
+        ],
+        [
+         10,
+         10
+        ]
+       ],
+       "text": "",
+       "filled": false
+      },
+      {
+       "kind": "polyline",
+       "points": [
+        [
+         -6,
+         14
+        ],
+        [
+         6,
+         14
+        ]
+       ],
+       "text": "",
+       "filled": false
+      },
+      {
+       "kind": "polyline",
+       "points": [
+        [
+         -2,
+         18
+        ],
+        [
+         2,
+         18
+        ]
+       ],
+       "text": "",
+       "filled": false
+      }
+     ]
+    }
+   },
+   "components": [
+    {
+     "id": "5fff9406bafd44b895eb458a912d8ca4",
+     "symbol": "voltage",
+     "reference": "V1",
+     "at": [
+      40,
+      90
+     ],
+     "rotation": 0,
+     "mirrored": false,
+     "value": "SINE(0 0.1 1k)",
+     "params": {},
+     "attributes": {},
+     "sheet": "",
+     "enabled": true
+    },
+    {
+     "id": "fa2583b9db7c4326bf37f74ef2ff50d8",
+     "symbol": "resistor",
+     "reference": "R1",
+     "at": [
+      70,
+      20
+     ],
+     "rotation": 270,
+     "mirrored": false,
+     "value": "1k",
+     "params": {},
+     "attributes": {},
+     "sheet": "",
+     "enabled": true
+    },
+    {
+     "id": "b34fca4780df4f8ebd4f423476c9ad55",
+     "symbol": "resistor",
+     "reference": "R2",
+     "at": [
+      170,
+      20
+     ],
+     "rotation": 270,
+     "mirrored": false,
+     "value": "10k",
+     "params": {},
+     "attributes": {},
+     "sheet": "",
+     "enabled": true
+    },
+    {
+     "id": "62df3b798ee64ddd8fb8a7fbd2d2b87a",
+     "symbol": "OPA",
+     "reference": "X1",
+     "at": [
+      180,
+      -90
+     ],
+     "rotation": 0,
+     "mirrored": false,
+     "value": "OPA",
+     "params": {},
+     "attributes": {},
+     "sheet": "",
+     "enabled": true
+    },
+    {
+     "id": "915af4a647394d9ebf1c42cc4ccc19f2",
+     "symbol": "ground",
+     "reference": "GND1",
+     "at": [
+      40,
+      140
+     ],
+     "rotation": 0,
+     "mirrored": false,
+     "value": "",
+     "params": {},
+     "attributes": {},
+     "sheet": "",
+     "enabled": true
+    },
+    {
+     "id": "a3911ea6002440e0bec1aa3d591519fa",
+     "symbol": "ground",
+     "reference": "GND2",
+     "at": [
+      80,
+      -100
+     ],
+     "rotation": 0,
+     "mirrored": false,
+     "value": "",
+     "params": {},
+     "attributes": {},
+     "sheet": "",
+     "enabled": true
+    }
+   ],
+   "wires": [
+    {
+     "id": "81f8d83546084c50ac2a8e2e28a1a6b4",
+     "start": [
+      40,
+      120
+     ],
+     "end": [
+      40,
+      140
+     ]
+    },
+    {
+     "id": "6c33fd632b7b4192a83c674640ce575d",
+     "start": [
+      100,
+      -100
+     ],
+     "end": [
+      80,
+      -100
+     ]
+    },
+    {
+     "id": "83dfc1a4c38c40dab23e107f716c3402",
+     "start": [
+      40,
+      60
+     ],
+     "end": [
+      40,
+      20
+     ]
+    },
+    {
+     "id": "971b67aecf3647dd9e7064f2f78f6df5",
+     "start": [
+      100,
+      20
+     ],
+     "end": [
+      140,
+      20
+     ]
+    },
+    {
+     "id": "7385af78da1f495f9c5567f7a96e3fb9",
+     "start": [
+      100,
+      20
+     ],
+     "end": [
+      100,
+      -80
+     ]
+    },
+    {
+     "id": "ced0f98cd0fc4251933977f3dab2b10e",
+     "start": [
+      200,
+      20
+     ],
+     "end": [
+      260,
+      20
+     ]
+    },
+    {
+     "id": "99270b25632c4ecb8dff7965993cdcb6",
+     "start": [
+      260,
+      20
+     ],
+     "end": [
+      260,
+      -100
+     ]
+    }
+   ],
+   "labels": [
+    {
+     "id": "10c0ef0756ae4b18a623137287a619cc",
+     "name": "in",
+     "at": [
+      40,
+      20
+     ],
+     "port": null,
+     "attributes": {}
+    },
+    {
+     "id": "904a796cb0744d41a48f61e40f5a37d0",
+     "name": "minus",
+     "at": [
+      100,
+      -80
+     ],
+     "port": null,
+     "attributes": {}
+    },
+    {
+     "id": "e83060ea7e6c4f03a1c6a822c63c5520",
+     "name": "out",
+     "at": [
+      260,
+      -100
+     ],
+     "port": null,
+     "attributes": {}
+    }
+   ],
+   "texts": [
+    {
+     "id": "0c6c4e8955a44e40813224bfadfb96ec",
+     "text": "Operational amplifier with a gain of -R2/R1 = -10",
+     "at": [
+      0,
+      220
+     ],
+     "kind": "comment",
+     "attributes": {}
+    },
+    {
+     "id": "e0048c333511464bbb64dd648b6571f1",
+     "text": ".tran 5u 5m\n.meas tran swing PP V(out) FROM=2m TO=5m",
+     "at": [
+      0,
+      250
+     ],
+     "kind": "directive",
+     "attributes": {}
+    },
+    {
+     "id": "d5aae261767a4a11a49870b02b1ebacb",
+     "text": ".subckt OPA plus minus out\nE1 a 0 plus minus 100k\nR1 a b 1k\nC1 b 0 1.6u\nE2 out 0 b 0 1\n.ends",
+     "at": [
+      0,
+      295
+     ],
+     "kind": "directive",
+     "attributes": {}
+    }
+   ]
+  }
+ ]
+}

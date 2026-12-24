@@ -1,0 +1,812 @@
+{
+ "format": "opensimeda-project",
+ "version": 1,
+ "root": "Lamp with switch",
+ "library_paths": [],
+ "scripts": {},
+ "sheets": [
+  {
+   "name": "Lamp with switch",
+   "symbols": {
+    "voltage": {
+     "name": "voltage",
+     "prefix": "V",
+     "kind": "device",
+     "description": "Voltage source",
+     "category": "Sources",
+     "default_value": "DC 5",
+     "default_params": {},
+     "spice_template": "",
+     "reference_prefix": "",
+     "models": {},
+     "behavior": "",
+     "pins": [
+      {
+       "number": 1,
+       "name": "+",
+       "at": [
+        0,
+        -30
+       ],
+       "type": "passive"
+      },
+      {
+       "number": 2,
+       "name": "-",
+       "at": [
+        0,
+        30
+       ],
+       "type": "passive"
+      }
+     ],
+     "graphics": [
+      {
+       "kind": "polyline",
+       "points": [
+        [
+         0,
+         -30
+        ],
+        [
+         0,
+         -20
+        ]
+       ],
+       "text": "",
+       "filled": false
+      },
+      {
+       "kind": "polyline",
+       "points": [
+        [
+         0,
+         20
+        ],
+        [
+         0,
+         30
+        ]
+       ],
+       "text": "",
+       "filled": false
+      },
+      {
+       "kind": "ellipse",
+       "points": [
+        [
+         -20,
+         -20
+        ],
+        [
+         20,
+         20
+        ]
+       ],
+       "text": "",
+       "filled": false
+      },
+      {
+       "kind": "polyline",
+       "points": [
+        [
+         -4,
+         -9
+        ],
+        [
+         4,
+         -9
+        ]
+       ],
+       "text": "",
+       "filled": false
+      },
+      {
+       "kind": "polyline",
+       "points": [
+        [
+         0,
+         -13
+        ],
+        [
+         0,
+         -5
+        ]
+       ],
+       "text": "",
+       "filled": false
+      },
+      {
+       "kind": "polyline",
+       "points": [
+        [
+         -4,
+         9
+        ],
+        [
+         4,
+         9
+        ]
+       ],
+       "text": "",
+       "filled": false
+      }
+     ]
+    },
+    "switch": {
+     "name": "switch",
+     "prefix": "",
+     "kind": "device",
+     "description": "Switch",
+     "category": "Interactive",
+     "default_value": "",
+     "default_params": {
+      "closed": "0"
+     },
+     "spice_template": "R_${ref} $n1 $n2 $contact",
+     "reference_prefix": "S",
+     "models": {},
+     "behavior": "switch",
+     "pins": [
+      {
+       "number": 1,
+       "name": "1",
+       "at": [
+        0,
+        -30
+       ],
+       "type": "passive"
+      },
+      {
+       "number": 2,
+       "name": "2",
+       "at": [
+        0,
+        30
+       ],
+       "type": "passive"
+      }
+     ],
+     "graphics": [
+      {
+       "kind": "polyline",
+       "points": [
+        [
+         0,
+         -30
+        ],
+        [
+         0,
+         -14
+        ]
+       ],
+       "text": "",
+       "filled": false
+      },
+      {
+       "kind": "polyline",
+       "points": [
+        [
+         0,
+         14
+        ],
+        [
+         0,
+         30
+        ]
+       ],
+       "text": "",
+       "filled": false
+      },
+      {
+       "kind": "ellipse",
+       "points": [
+        [
+         -2,
+         -16
+        ],
+        [
+         2,
+         -12
+        ]
+       ],
+       "text": "",
+       "filled": false
+      },
+      {
+       "kind": "ellipse",
+       "points": [
+        [
+         -2,
+         12
+        ],
+        [
+         2,
+         16
+        ]
+       ],
+       "text": "",
+       "filled": false
+      },
+      {
+       "kind": "polyline",
+       "points": [
+        [
+         0,
+         14
+        ],
+        [
+         14,
+         -12
+        ]
+       ],
+       "text": "",
+       "filled": false
+      }
+     ]
+    },
+    "resistor": {
+     "name": "resistor",
+     "prefix": "R",
+     "kind": "device",
+     "description": "Resistor",
+     "category": "Passive",
+     "default_value": "1k",
+     "default_params": {},
+     "spice_template": "",
+     "reference_prefix": "",
+     "models": {},
+     "behavior": "",
+     "pins": [
+      {
+       "number": 1,
+       "name": "1",
+       "at": [
+        0,
+        -30
+       ],
+       "type": "passive"
+      },
+      {
+       "number": 2,
+       "name": "2",
+       "at": [
+        0,
+        30
+       ],
+       "type": "passive"
+      }
+     ],
+     "graphics": [
+      {
+       "kind": "polyline",
+       "points": [
+        [
+         0,
+         -30
+        ],
+        [
+         0,
+         -20
+        ],
+        [
+         8,
+         -17
+        ],
+        [
+         -8,
+         -10
+        ],
+        [
+         8,
+         -3
+        ],
+        [
+         -8,
+         4
+        ],
+        [
+         8,
+         11
+        ],
+        [
+         -8,
+         17
+        ],
+        [
+         0,
+         20
+        ],
+        [
+         0,
+         30
+        ]
+       ],
+       "text": "",
+       "filled": false
+      }
+     ]
+    },
+    "led": {
+     "name": "led",
+     "prefix": "D",
+     "kind": "device",
+     "description": "LED; the value sets the colour",
+     "category": "Interactive",
+     "default_value": "LED_RED",
+     "default_params": {},
+     "spice_template": "",
+     "reference_prefix": "LED",
+     "models": {
+      "LED_RED": ".model LED_RED D(IS=3.4e-16 N=2 RS=8 CJO=20p)",
+      "LED_YELLOW": ".model LED_YELLOW D(IS=6.9e-18 N=2 RS=8 CJO=20p)",
+      "LED_GREEN": ".model LED_GREEN D(IS=1e-18 N=2 RS=8 CJO=20p)",
+      "LED_BLUE": ".model LED_BLUE D(IS=1.9e-19 N=3 RS=8 CJO=20p)",
+      "LED_WHITE": ".model LED_WHITE D(IS=1.9e-19 N=3 RS=8 CJO=20p)"
+     },
+     "behavior": "led",
+     "pins": [
+      {
+       "number": 1,
+       "name": "A",
+       "at": [
+        0,
+        -30
+       ],
+       "type": "passive"
+      },
+      {
+       "number": 2,
+       "name": "K",
+       "at": [
+        0,
+        30
+       ],
+       "type": "passive"
+      }
+     ],
+     "graphics": [
+      {
+       "kind": "polyline",
+       "points": [
+        [
+         0,
+         -30
+        ],
+        [
+         0,
+         -8
+        ]
+       ],
+       "text": "",
+       "filled": false
+      },
+      {
+       "kind": "polyline",
+       "points": [
+        [
+         0,
+         8
+        ],
+        [
+         0,
+         30
+        ]
+       ],
+       "text": "",
+       "filled": false
+      },
+      {
+       "kind": "polyline",
+       "points": [
+        [
+         -10,
+         -8
+        ],
+        [
+         10,
+         -8
+        ],
+        [
+         0,
+         8
+        ],
+        [
+         -10,
+         -8
+        ]
+       ],
+       "text": "",
+       "filled": true
+      },
+      {
+       "kind": "polyline",
+       "points": [
+        [
+         -10,
+         8
+        ],
+        [
+         10,
+         8
+        ]
+       ],
+       "text": "",
+       "filled": false
+      },
+      {
+       "kind": "polyline",
+       "points": [
+        [
+         12,
+         -2
+        ],
+        [
+         20,
+         -10
+        ]
+       ],
+       "text": "",
+       "filled": false
+      },
+      {
+       "kind": "polyline",
+       "points": [
+        [
+         20,
+         -10
+        ],
+        [
+         15,
+         -9
+        ],
+        [
+         19,
+         -5
+        ],
+        [
+         20,
+         -10
+        ]
+       ],
+       "text": "",
+       "filled": true
+      },
+      {
+       "kind": "polyline",
+       "points": [
+        [
+         14,
+         6
+        ],
+        [
+         22,
+         -2
+        ]
+       ],
+       "text": "",
+       "filled": false
+      },
+      {
+       "kind": "polyline",
+       "points": [
+        [
+         22,
+         -2
+        ],
+        [
+         17,
+         -1
+        ],
+        [
+         21,
+         3
+        ],
+        [
+         22,
+         -2
+        ]
+       ],
+       "text": "",
+       "filled": true
+      }
+     ]
+    },
+    "ground": {
+     "name": "ground",
+     "prefix": "",
+     "kind": "ground",
+     "description": "Ground, node 0",
+     "category": "Sources",
+     "default_value": "",
+     "default_params": {},
+     "spice_template": "",
+     "reference_prefix": "GND",
+     "models": {},
+     "behavior": "",
+     "pins": [
+      {
+       "number": 1,
+       "name": "0",
+       "at": [
+        0,
+        0
+       ],
+       "type": "passive"
+      }
+     ],
+     "graphics": [
+      {
+       "kind": "polyline",
+       "points": [
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         10
+        ]
+       ],
+       "text": "",
+       "filled": false
+      },
+      {
+       "kind": "polyline",
+       "points": [
+        [
+         -10,
+         10
+        ],
+        [
+         10,
+         10
+        ]
+       ],
+       "text": "",
+       "filled": false
+      },
+      {
+       "kind": "polyline",
+       "points": [
+        [
+         -6,
+         14
+        ],
+        [
+         6,
+         14
+        ]
+       ],
+       "text": "",
+       "filled": false
+      },
+      {
+       "kind": "polyline",
+       "points": [
+        [
+         -2,
+         18
+        ],
+        [
+         2,
+         18
+        ]
+       ],
+       "text": "",
+       "filled": false
+      }
+     ]
+    }
+   },
+   "components": [
+    {
+     "id": "09e4d0d459414aaf8ef241135bf04599",
+     "symbol": "voltage",
+     "reference": "V1",
+     "at": [
+      0,
+      100
+     ],
+     "rotation": 0,
+     "mirrored": false,
+     "value": "DC 9",
+     "params": {},
+     "attributes": {},
+     "sheet": "",
+     "enabled": true
+    },
+    {
+     "id": "530c59732c4e4743b645d802f0bd5f7c",
+     "symbol": "switch",
+     "reference": "S1",
+     "at": [
+      100,
+      0
+     ],
+     "rotation": 90,
+     "mirrored": false,
+     "value": "",
+     "params": {
+      "closed": "1"
+     },
+     "attributes": {},
+     "sheet": "",
+     "enabled": true
+    },
+    {
+     "id": "1df7e2288bce4660998a3a6968ed9fc4",
+     "symbol": "resistor",
+     "reference": "R1",
+     "at": [
+      200,
+      60
+     ],
+     "rotation": 0,
+     "mirrored": false,
+     "value": "470",
+     "params": {},
+     "attributes": {},
+     "sheet": "",
+     "enabled": true
+    },
+    {
+     "id": "bcddd6bc88914df7b0bd8594fc7fc913",
+     "symbol": "led",
+     "reference": "LED1",
+     "at": [
+      200,
+      140
+     ],
+     "rotation": 0,
+     "mirrored": false,
+     "value": "LED_RED",
+     "params": {},
+     "attributes": {},
+     "sheet": "",
+     "enabled": true
+    },
+    {
+     "id": "cce3b22a857b482c93e8e15c74a622bc",
+     "symbol": "ground",
+     "reference": "GND1",
+     "at": [
+      0,
+      200
+     ],
+     "rotation": 0,
+     "mirrored": false,
+     "value": "",
+     "params": {},
+     "attributes": {},
+     "sheet": "",
+     "enabled": true
+    }
+   ],
+   "wires": [
+    {
+     "id": "a9d96c0360754b9e80a8675142cc8974",
+     "start": [
+      0,
+      0
+     ],
+     "end": [
+      0,
+      70
+     ]
+    },
+    {
+     "id": "0b856f05401943a3a778f89bded21e11",
+     "start": [
+      0,
+      130
+     ],
+     "end": [
+      0,
+      200
+     ]
+    },
+    {
+     "id": "b98e4edac7734a4eb5fef711420a4460",
+     "start": [
+      0,
+      0
+     ],
+     "end": [
+      70,
+      0
+     ]
+    },
+    {
+     "id": "35fefc95d31844cf8b6583f0f69a4dad",
+     "start": [
+      130,
+      0
+     ],
+     "end": [
+      200,
+      0
+     ]
+    },
+    {
+     "id": "0d09abbd7c2c4ef8afb24ed8fcc10395",
+     "start": [
+      200,
+      0
+     ],
+     "end": [
+      200,
+      30
+     ]
+    },
+    {
+     "id": "8856cbba339d4cb38f8a23c0c6aa2a1f",
+     "start": [
+      200,
+      90
+     ],
+     "end": [
+      200,
+      110
+     ]
+    },
+    {
+     "id": "7cf3f5a8249a4b94be6e5a46a95ffbe4",
+     "start": [
+      200,
+      170
+     ],
+     "end": [
+      200,
+      200
+     ]
+    },
+    {
+     "id": "164e3cdffbe344258f921a5cc78ad233",
+     "start": [
+      0,
+      200
+     ],
+     "end": [
+      200,
+      200
+     ]
+    }
+   ],
+   "labels": [
+    {
+     "id": "dd968af76e1b46df8fc53dc8caa70c05",
+     "name": "lamp",
+     "at": [
+      200,
+      110
+     ],
+     "port": null,
+     "attributes": {}
+    }
+   ],
+   "texts": [
+    {
+     "id": "c40acf2f34974748ae6d89e55beaf4ae",
+     "text": "Press F6 and click the switch: the lamp follows.",
+     "at": [
+      -40,
+      -70
+     ],
+     "kind": "comment",
+     "attributes": {}
+    },
+    {
+     "id": "bdaf9457ed814ee698d2013926fa5705",
+     "text": ".tran 10u 10m\n.meas tran current FIND I(R1) AT=5m",
+     "at": [
+      -40,
+      260
+     ],
+     "kind": "directive",
+     "attributes": {}
+    }
+   ]
+  }
+ ]
+}

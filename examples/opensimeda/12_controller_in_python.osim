@@ -1,0 +1,816 @@
+{
+ "format": "opensimeda-project",
+ "version": 1,
+ "root": "Controller in Python",
+ "library_paths": [],
+ "scripts": {},
+ "sheets": [
+  {
+   "name": "Controller in Python",
+   "symbols": {
+    "PID": {
+     "name": "PID",
+     "prefix": "",
+     "kind": "device",
+     "description": "A block of your own code",
+     "category": "Code",
+     "default_value": "",
+     "default_params": {},
+     "spice_template": "$nodes",
+     "reference_prefix": "U",
+     "models": {},
+     "behavior": "code",
+     "pins": [
+      {
+       "number": 1,
+       "name": "wanted",
+       "at": [
+        -100,
+        -10
+       ],
+       "type": "input"
+      },
+      {
+       "number": 2,
+       "name": "actual",
+       "at": [
+        -100,
+        10
+       ],
+       "type": "input"
+      },
+      {
+       "number": 3,
+       "name": "drive",
+       "at": [
+        100,
+        -10
+       ],
+       "type": "output"
+      }
+     ],
+     "graphics": [
+      {
+       "kind": "rectangle",
+       "points": [
+        [
+         -80,
+         -30
+        ],
+        [
+         80,
+         30
+        ]
+       ],
+       "text": "",
+       "filled": false
+      },
+      {
+       "kind": "text",
+       "points": [
+        [
+         0,
+         -40
+        ]
+       ],
+       "text": "PID",
+       "filled": false
+      },
+      {
+       "kind": "polyline",
+       "points": [
+        [
+         -80,
+         -10
+        ],
+        [
+         -100,
+         -10
+        ]
+       ],
+       "text": "",
+       "filled": false
+      },
+      {
+       "kind": "text",
+       "points": [
+        [
+         -58,
+         -10
+        ]
+       ],
+       "text": "wanted",
+       "filled": false
+      },
+      {
+       "kind": "polyline",
+       "points": [
+        [
+         -80,
+         10
+        ],
+        [
+         -100,
+         10
+        ]
+       ],
+       "text": "",
+       "filled": false
+      },
+      {
+       "kind": "text",
+       "points": [
+        [
+         -58,
+         10
+        ]
+       ],
+       "text": "actual",
+       "filled": false
+      },
+      {
+       "kind": "polyline",
+       "points": [
+        [
+         80,
+         -10
+        ],
+        [
+         100,
+         -10
+        ]
+       ],
+       "text": "",
+       "filled": false
+      },
+      {
+       "kind": "text",
+       "points": [
+        [
+         61,
+         -10
+        ]
+       ],
+       "text": "drive",
+       "filled": false
+      }
+     ]
+    },
+    "voltage": {
+     "name": "voltage",
+     "prefix": "V",
+     "kind": "device",
+     "description": "Voltage source",
+     "category": "Sources",
+     "default_value": "DC 5",
+     "default_params": {},
+     "spice_template": "",
+     "reference_prefix": "",
+     "models": {},
+     "behavior": "",
+     "pins": [
+      {
+       "number": 1,
+       "name": "+",
+       "at": [
+        0,
+        -30
+       ],
+       "type": "passive"
+      },
+      {
+       "number": 2,
+       "name": "-",
+       "at": [
+        0,
+        30
+       ],
+       "type": "passive"
+      }
+     ],
+     "graphics": [
+      {
+       "kind": "polyline",
+       "points": [
+        [
+         0,
+         -30
+        ],
+        [
+         0,
+         -20
+        ]
+       ],
+       "text": "",
+       "filled": false
+      },
+      {
+       "kind": "polyline",
+       "points": [
+        [
+         0,
+         20
+        ],
+        [
+         0,
+         30
+        ]
+       ],
+       "text": "",
+       "filled": false
+      },
+      {
+       "kind": "ellipse",
+       "points": [
+        [
+         -20,
+         -20
+        ],
+        [
+         20,
+         20
+        ]
+       ],
+       "text": "",
+       "filled": false
+      },
+      {
+       "kind": "polyline",
+       "points": [
+        [
+         -4,
+         -9
+        ],
+        [
+         4,
+         -9
+        ]
+       ],
+       "text": "",
+       "filled": false
+      },
+      {
+       "kind": "polyline",
+       "points": [
+        [
+         0,
+         -13
+        ],
+        [
+         0,
+         -5
+        ]
+       ],
+       "text": "",
+       "filled": false
+      },
+      {
+       "kind": "polyline",
+       "points": [
+        [
+         -4,
+         9
+        ],
+        [
+         4,
+         9
+        ]
+       ],
+       "text": "",
+       "filled": false
+      }
+     ]
+    },
+    "ground": {
+     "name": "ground",
+     "prefix": "",
+     "kind": "ground",
+     "description": "Ground, node 0",
+     "category": "Sources",
+     "default_value": "",
+     "default_params": {},
+     "spice_template": "",
+     "reference_prefix": "GND",
+     "models": {},
+     "behavior": "",
+     "pins": [
+      {
+       "number": 1,
+       "name": "0",
+       "at": [
+        0,
+        0
+       ],
+       "type": "passive"
+      }
+     ],
+     "graphics": [
+      {
+       "kind": "polyline",
+       "points": [
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         10
+        ]
+       ],
+       "text": "",
+       "filled": false
+      },
+      {
+       "kind": "polyline",
+       "points": [
+        [
+         -10,
+         10
+        ],
+        [
+         10,
+         10
+        ]
+       ],
+       "text": "",
+       "filled": false
+      },
+      {
+       "kind": "polyline",
+       "points": [
+        [
+         -6,
+         14
+        ],
+        [
+         6,
+         14
+        ]
+       ],
+       "text": "",
+       "filled": false
+      },
+      {
+       "kind": "polyline",
+       "points": [
+        [
+         -2,
+         18
+        ],
+        [
+         2,
+         18
+        ]
+       ],
+       "text": "",
+       "filled": false
+      }
+     ]
+    },
+    "resistor": {
+     "name": "resistor",
+     "prefix": "R",
+     "kind": "device",
+     "description": "Resistor",
+     "category": "Passive",
+     "default_value": "1k",
+     "default_params": {},
+     "spice_template": "",
+     "reference_prefix": "",
+     "models": {},
+     "behavior": "",
+     "pins": [
+      {
+       "number": 1,
+       "name": "1",
+       "at": [
+        0,
+        -30
+       ],
+       "type": "passive"
+      },
+      {
+       "number": 2,
+       "name": "2",
+       "at": [
+        0,
+        30
+       ],
+       "type": "passive"
+      }
+     ],
+     "graphics": [
+      {
+       "kind": "polyline",
+       "points": [
+        [
+         0,
+         -30
+        ],
+        [
+         0,
+         -20
+        ],
+        [
+         8,
+         -17
+        ],
+        [
+         -8,
+         -10
+        ],
+        [
+         8,
+         -3
+        ],
+        [
+         -8,
+         4
+        ],
+        [
+         8,
+         11
+        ],
+        [
+         -8,
+         17
+        ],
+        [
+         0,
+         20
+        ],
+        [
+         0,
+         30
+        ]
+       ],
+       "text": "",
+       "filled": false
+      }
+     ]
+    },
+    "capacitor": {
+     "name": "capacitor",
+     "prefix": "C",
+     "kind": "device",
+     "description": "Capacitor",
+     "category": "Passive",
+     "default_value": "100n",
+     "default_params": {},
+     "spice_template": "",
+     "reference_prefix": "",
+     "models": {},
+     "behavior": "",
+     "pins": [
+      {
+       "number": 1,
+       "name": "1",
+       "at": [
+        0,
+        -30
+       ],
+       "type": "passive"
+      },
+      {
+       "number": 2,
+       "name": "2",
+       "at": [
+        0,
+        30
+       ],
+       "type": "passive"
+      }
+     ],
+     "graphics": [
+      {
+       "kind": "polyline",
+       "points": [
+        [
+         0,
+         -30
+        ],
+        [
+         0,
+         -4
+        ]
+       ],
+       "text": "",
+       "filled": false
+      },
+      {
+       "kind": "polyline",
+       "points": [
+        [
+         -12,
+         -4
+        ],
+        [
+         12,
+         -4
+        ]
+       ],
+       "text": "",
+       "filled": false
+      },
+      {
+       "kind": "polyline",
+       "points": [
+        [
+         -12,
+         4
+        ],
+        [
+         12,
+         4
+        ]
+       ],
+       "text": "",
+       "filled": false
+      },
+      {
+       "kind": "polyline",
+       "points": [
+        [
+         0,
+         4
+        ],
+        [
+         0,
+         30
+        ]
+       ],
+       "text": "",
+       "filled": false
+      }
+     ]
+    }
+   },
+   "components": [
+    {
+     "id": "337758fb4a6b4259ad073f9a40f5ece3",
+     "symbol": "PID",
+     "reference": "U1",
+     "at": [
+      200,
+      0
+     ],
+     "rotation": 0,
+     "mirrored": false,
+     "value": "Python",
+     "params": {
+      "kp": "2.0",
+      "ki": "5000.0",
+      "kd": "0.0",
+      "limit": "10.0",
+      "edge": "1n",
+      "sample": "2u",
+      "rout": "10"
+     },
+     "attributes": {
+      "_language": "python",
+      "_code": "# A PID controller. Each time step gives one call of step().\n# \"sample\" among the parameters sets a fixed sample time.\nOUTPUTS = [\"drive\"]\nPARAMETERS = {\"kp\": 2.0, \"ki\": 5000.0, \"kd\": 0.0, \"limit\": 10.0}\n\ntotal = 0.0\nlast_time = 0.0\nlast_error = 0.0\n\n\ndef step(time, wanted, actual):\n    global total, last_time, last_error\n    dt = time - last_time\n    error = wanted - actual\n    slope = (error - last_error) / dt if dt > 0 else 0.0\n    trial = total + ki * error * dt\n    drive = kp * error + trial + kd * slope\n    if abs(drive) <= limit:\n        total = trial  # the sum does not grow while the output is limited\n    last_time, last_error = time, error\n    return max(-limit, min(limit, drive))\n"
+     },
+     "sheet": "",
+     "enabled": true
+    },
+    {
+     "id": "ec58d1bde35c4251a5f3b57590382e24",
+     "symbol": "voltage",
+     "reference": "V1",
+     "at": [
+      -140,
+      50
+     ],
+     "rotation": 0,
+     "mirrored": false,
+     "value": "PULSE(0 2 100u 1u 1u 10m 20m)",
+     "params": {},
+     "attributes": {},
+     "sheet": "",
+     "enabled": true
+    },
+    {
+     "id": "70e1834148b541329541804418684c13",
+     "symbol": "ground",
+     "reference": "GND1",
+     "at": [
+      -140,
+      110
+     ],
+     "rotation": 0,
+     "mirrored": false,
+     "value": "",
+     "params": {},
+     "attributes": {},
+     "sheet": "",
+     "enabled": true
+    },
+    {
+     "id": "bfb394ef4d3c43b6a84f9bf39c7ec443",
+     "symbol": "resistor",
+     "reference": "R1",
+     "at": [
+      360,
+      -10
+     ],
+     "rotation": 90,
+     "mirrored": false,
+     "value": "1k",
+     "params": {},
+     "attributes": {},
+     "sheet": "",
+     "enabled": true
+    },
+    {
+     "id": "e173476588854c038cabe62deee86ee4",
+     "symbol": "capacitor",
+     "reference": "C1",
+     "at": [
+      430,
+      50
+     ],
+     "rotation": 0,
+     "mirrored": false,
+     "value": "100n",
+     "params": {},
+     "attributes": {},
+     "sheet": "",
+     "enabled": true
+    },
+    {
+     "id": "5146ebb3a11e418aa70344136a69b7c5",
+     "symbol": "ground",
+     "reference": "GND2",
+     "at": [
+      430,
+      110
+     ],
+     "rotation": 0,
+     "mirrored": false,
+     "value": "",
+     "params": {},
+     "attributes": {},
+     "sheet": "",
+     "enabled": true
+    }
+   ],
+   "wires": [
+    {
+     "id": "fb5fab6946a94f93af8909a32e8ec2a8",
+     "start": [
+      -140,
+      -10
+     ],
+     "end": [
+      100,
+      -10
+     ]
+    },
+    {
+     "id": "919863e3fe664897a9f0cb9c096d6712",
+     "start": [
+      300,
+      -10
+     ],
+     "end": [
+      330,
+      -10
+     ]
+    },
+    {
+     "id": "713e08e0ba35497c8ccd6139650cec92",
+     "start": [
+      390,
+      -10
+     ],
+     "end": [
+      470,
+      -10
+     ]
+    },
+    {
+     "id": "2573a97fb4ef4a25986ba30249e7540c",
+     "start": [
+      -140,
+      -10
+     ],
+     "end": [
+      -140,
+      20
+     ]
+    },
+    {
+     "id": "9632ae34ddbd4627975bcf560ce4b744",
+     "start": [
+      -140,
+      80
+     ],
+     "end": [
+      -140,
+      110
+     ]
+    },
+    {
+     "id": "944f28af6ec345a19989f5daa918e52e",
+     "start": [
+      430,
+      -10
+     ],
+     "end": [
+      430,
+      20
+     ]
+    },
+    {
+     "id": "d3ba628a7d71408aa68951a7614491b4",
+     "start": [
+      430,
+      80
+     ],
+     "end": [
+      430,
+      110
+     ]
+    },
+    {
+     "id": "b9ea56b2d82647ff9e7cde7bd79caeeb",
+     "start": [
+      470,
+      -10
+     ],
+     "end": [
+      470,
+      150
+     ]
+    },
+    {
+     "id": "0aae8f5cb6df4d389b6914f2e618dcca",
+     "start": [
+      80,
+      150
+     ],
+     "end": [
+      470,
+      150
+     ]
+    },
+    {
+     "id": "b8aa640f7ccb481089811bdf72f277ad",
+     "start": [
+      80,
+      10
+     ],
+     "end": [
+      80,
+      150
+     ]
+    },
+    {
+     "id": "6bf352aa06724b46a5f7138ee28a4100",
+     "start": [
+      80,
+      10
+     ],
+     "end": [
+      100,
+      10
+     ]
+    }
+   ],
+   "labels": [
+    {
+     "id": "e744d116e8174caab1616179a1593e6e",
+     "name": "out",
+     "at": [
+      470,
+      -10
+     ],
+     "port": null,
+     "attributes": {}
+    }
+   ],
+   "texts": [
+    {
+     "id": "22d88c580df64929b891546e09c4ace5",
+     "text": "Double-click U1 to see its code. It keeps V(out) at the 2 V of V1.",
+     "at": [
+      -40,
+      -90
+     ],
+     "kind": "comment",
+     "attributes": {}
+    },
+    {
+     "id": "d584ce400b2d4790b8bc8181e29d9bf1",
+     "text": ".tran 2u 4m\n.meas tran level FIND V(out) AT=3.9m",
+     "at": [
+      -40,
+      210
+     ],
+     "kind": "directive",
+     "attributes": {}
+    }
+   ]
+  }
+ ]
+}

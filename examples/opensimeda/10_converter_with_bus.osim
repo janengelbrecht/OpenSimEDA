@@ -1,0 +1,786 @@
+{
+ "format": "opensimeda-project",
+ "version": 1,
+ "root": "Converter with a bus",
+ "library_paths": [],
+ "scripts": {},
+ "sheets": [
+  {
+   "name": "Converter with a bus",
+   "symbols": {
+    "weights": {
+     "name": "weights",
+     "prefix": "X",
+     "kind": "block",
+     "description": "",
+     "category": "Subcircuits",
+     "default_value": "",
+     "default_params": {},
+     "spice_template": "",
+     "reference_prefix": "U",
+     "models": {},
+     "behavior": "",
+     "pins": [
+      {
+       "number": 1,
+       "name": "D[0..1]",
+       "at": [
+        -100,
+        0
+       ],
+       "type": "passive"
+      },
+      {
+       "number": 2,
+       "name": "out",
+       "at": [
+        100,
+        0
+       ],
+       "type": "passive"
+      }
+     ],
+     "graphics": [
+      {
+       "kind": "rectangle",
+       "points": [
+        [
+         -80,
+         -20
+        ],
+        [
+         80,
+         20
+        ]
+       ],
+       "text": "",
+       "filled": false
+      },
+      {
+       "kind": "text",
+       "points": [
+        [
+         0,
+         -30
+        ]
+       ],
+       "text": "weights",
+       "filled": false
+      },
+      {
+       "kind": "polyline",
+       "points": [
+        [
+         -80,
+         0
+        ],
+        [
+         -100,
+         0
+        ]
+       ],
+       "text": "",
+       "filled": false
+      },
+      {
+       "kind": "text",
+       "points": [
+        [
+         -55,
+         0
+        ]
+       ],
+       "text": "D[0..1]",
+       "filled": false
+      },
+      {
+       "kind": "polyline",
+       "points": [
+        [
+         80,
+         0
+        ],
+        [
+         100,
+         0
+        ]
+       ],
+       "text": "",
+       "filled": false
+      },
+      {
+       "kind": "text",
+       "points": [
+        [
+         67,
+         0
+        ]
+       ],
+       "text": "out",
+       "filled": false
+      }
+     ]
+    },
+    "voltage": {
+     "name": "voltage",
+     "prefix": "V",
+     "kind": "device",
+     "description": "Voltage source",
+     "category": "Sources",
+     "default_value": "DC 5",
+     "default_params": {},
+     "spice_template": "",
+     "reference_prefix": "",
+     "models": {},
+     "behavior": "",
+     "pins": [
+      {
+       "number": 1,
+       "name": "+",
+       "at": [
+        0,
+        -30
+       ],
+       "type": "passive"
+      },
+      {
+       "number": 2,
+       "name": "-",
+       "at": [
+        0,
+        30
+       ],
+       "type": "passive"
+      }
+     ],
+     "graphics": [
+      {
+       "kind": "polyline",
+       "points": [
+        [
+         0,
+         -30
+        ],
+        [
+         0,
+         -20
+        ]
+       ],
+       "text": "",
+       "filled": false
+      },
+      {
+       "kind": "polyline",
+       "points": [
+        [
+         0,
+         20
+        ],
+        [
+         0,
+         30
+        ]
+       ],
+       "text": "",
+       "filled": false
+      },
+      {
+       "kind": "ellipse",
+       "points": [
+        [
+         -20,
+         -20
+        ],
+        [
+         20,
+         20
+        ]
+       ],
+       "text": "",
+       "filled": false
+      },
+      {
+       "kind": "polyline",
+       "points": [
+        [
+         -4,
+         -9
+        ],
+        [
+         4,
+         -9
+        ]
+       ],
+       "text": "",
+       "filled": false
+      },
+      {
+       "kind": "polyline",
+       "points": [
+        [
+         0,
+         -13
+        ],
+        [
+         0,
+         -5
+        ]
+       ],
+       "text": "",
+       "filled": false
+      },
+      {
+       "kind": "polyline",
+       "points": [
+        [
+         -4,
+         9
+        ],
+        [
+         4,
+         9
+        ]
+       ],
+       "text": "",
+       "filled": false
+      }
+     ]
+    },
+    "ground": {
+     "name": "ground",
+     "prefix": "",
+     "kind": "ground",
+     "description": "Ground, node 0",
+     "category": "Sources",
+     "default_value": "",
+     "default_params": {},
+     "spice_template": "",
+     "reference_prefix": "GND",
+     "models": {},
+     "behavior": "",
+     "pins": [
+      {
+       "number": 1,
+       "name": "0",
+       "at": [
+        0,
+        0
+       ],
+       "type": "passive"
+      }
+     ],
+     "graphics": [
+      {
+       "kind": "polyline",
+       "points": [
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         10
+        ]
+       ],
+       "text": "",
+       "filled": false
+      },
+      {
+       "kind": "polyline",
+       "points": [
+        [
+         -10,
+         10
+        ],
+        [
+         10,
+         10
+        ]
+       ],
+       "text": "",
+       "filled": false
+      },
+      {
+       "kind": "polyline",
+       "points": [
+        [
+         -6,
+         14
+        ],
+        [
+         6,
+         14
+        ]
+       ],
+       "text": "",
+       "filled": false
+      },
+      {
+       "kind": "polyline",
+       "points": [
+        [
+         -2,
+         18
+        ],
+        [
+         2,
+         18
+        ]
+       ],
+       "text": "",
+       "filled": false
+      }
+     ]
+    }
+   },
+   "components": [
+    {
+     "id": "85b31c302fed4826878d76595fe8fcaa",
+     "symbol": "weights",
+     "reference": "X1",
+     "at": [
+      300,
+      0
+     ],
+     "rotation": 0,
+     "mirrored": false,
+     "value": "",
+     "params": {},
+     "attributes": {},
+     "sheet": "weights",
+     "enabled": true
+    },
+    {
+     "id": "91cf294d47844cbc9fc559712face713",
+     "symbol": "voltage",
+     "reference": "V1",
+     "at": [
+      20,
+      140
+     ],
+     "rotation": 0,
+     "mirrored": false,
+     "value": "DC 0",
+     "params": {},
+     "attributes": {},
+     "sheet": "",
+     "enabled": true
+    },
+    {
+     "id": "bb4b3973ccb1425ea12e927b5979ce57",
+     "symbol": "ground",
+     "reference": "GND1",
+     "at": [
+      20,
+      200
+     ],
+     "rotation": 0,
+     "mirrored": false,
+     "value": "",
+     "params": {},
+     "attributes": {},
+     "sheet": "",
+     "enabled": true
+    },
+    {
+     "id": "79ecd006d33547a3a6c8766d2d1619f1",
+     "symbol": "voltage",
+     "reference": "V2",
+     "at": [
+      130,
+      140
+     ],
+     "rotation": 0,
+     "mirrored": false,
+     "value": "DC 3",
+     "params": {},
+     "attributes": {},
+     "sheet": "",
+     "enabled": true
+    },
+    {
+     "id": "3862f0318f984b528d94e3022d5c595a",
+     "symbol": "ground",
+     "reference": "GND2",
+     "at": [
+      130,
+      200
+     ],
+     "rotation": 0,
+     "mirrored": false,
+     "value": "",
+     "params": {},
+     "attributes": {},
+     "sheet": "",
+     "enabled": true
+    }
+   ],
+   "wires": [
+    {
+     "id": "e293214fc6c54b538130a9e19d4b4e39",
+     "start": [
+      -60,
+      0
+     ],
+     "end": [
+      200,
+      0
+     ],
+     "bus": true
+    },
+    {
+     "id": "29caf26411f0422dad3399f7c04077ec",
+     "start": [
+      20,
+      0
+     ],
+     "end": [
+      20,
+      110
+     ]
+    },
+    {
+     "id": "eb6fe145fb05429daac1381369640d7a",
+     "start": [
+      20,
+      170
+     ],
+     "end": [
+      20,
+      200
+     ]
+    },
+    {
+     "id": "0de3f60a9d574122a3758b88d6d3234e",
+     "start": [
+      130,
+      0
+     ],
+     "end": [
+      130,
+      110
+     ]
+    },
+    {
+     "id": "24324ebd6d5b44f9ac6c5d68c0e488c4",
+     "start": [
+      130,
+      170
+     ],
+     "end": [
+      130,
+      200
+     ]
+    },
+    {
+     "id": "54073165d3ba46bba5261428a0e02922",
+     "start": [
+      400,
+      0
+     ],
+     "end": [
+      480,
+      0
+     ]
+    }
+   ],
+   "labels": [
+    {
+     "id": "fe92ad0d49de4b60a97a87dc0acf5cb5",
+     "name": "Q[0..1]",
+     "at": [
+      -60,
+      0
+     ],
+     "port": null,
+     "attributes": {}
+    },
+    {
+     "id": "4636f2a53819450ebd48ae8648703034",
+     "name": "Q0",
+     "at": [
+      20,
+      20
+     ],
+     "port": null,
+     "attributes": {}
+    },
+    {
+     "id": "8baf53ca7e5c4869983b37797f07a050",
+     "name": "Q1",
+     "at": [
+      130,
+      20
+     ],
+     "port": null,
+     "attributes": {}
+    },
+    {
+     "id": "c096aa1905ce4edb970aa8365e563997",
+     "name": "out",
+     "at": [
+      480,
+      0
+     ],
+     "port": null,
+     "attributes": {}
+    }
+   ],
+   "texts": [
+    {
+     "id": "910ce6a531534d909014655c543df1dc",
+     "text": "V(out) = (V1 + 2 V2) / 3",
+     "at": [
+      -60,
+      -90
+     ],
+     "kind": "comment",
+     "attributes": {}
+    },
+    {
+     "id": "269c78040110433f9cfdb90c847ac3f1",
+     "text": ".op\n.tran 1u 100u\n.meas tran level FIND V(out) AT=50u",
+     "at": [
+      -60,
+      260
+     ],
+     "kind": "directive",
+     "attributes": {}
+    }
+   ]
+  },
+  {
+   "name": "weights",
+   "symbols": {
+    "resistor": {
+     "name": "resistor",
+     "prefix": "R",
+     "kind": "device",
+     "description": "Resistor",
+     "category": "Passive",
+     "default_value": "1k",
+     "default_params": {},
+     "spice_template": "",
+     "reference_prefix": "",
+     "models": {},
+     "behavior": "",
+     "pins": [
+      {
+       "number": 1,
+       "name": "1",
+       "at": [
+        0,
+        -30
+       ],
+       "type": "passive"
+      },
+      {
+       "number": 2,
+       "name": "2",
+       "at": [
+        0,
+        30
+       ],
+       "type": "passive"
+      }
+     ],
+     "graphics": [
+      {
+       "kind": "polyline",
+       "points": [
+        [
+         0,
+         -30
+        ],
+        [
+         0,
+         -20
+        ],
+        [
+         8,
+         -17
+        ],
+        [
+         -8,
+         -10
+        ],
+        [
+         8,
+         -3
+        ],
+        [
+         -8,
+         4
+        ],
+        [
+         8,
+         11
+        ],
+        [
+         -8,
+         17
+        ],
+        [
+         0,
+         20
+        ],
+        [
+         0,
+         30
+        ]
+       ],
+       "text": "",
+       "filled": false
+      }
+     ]
+    }
+   },
+   "components": [
+    {
+     "id": "d8199a4a5c094832bb835f2ac6b99bea",
+     "symbol": "resistor",
+     "reference": "R1",
+     "at": [
+      80,
+      100
+     ],
+     "rotation": 0,
+     "mirrored": false,
+     "value": "20k",
+     "params": {},
+     "attributes": {},
+     "sheet": "",
+     "enabled": true
+    },
+    {
+     "id": "493e029976fe4db6a9bb79777f78c00a",
+     "symbol": "resistor",
+     "reference": "R2",
+     "at": [
+      180,
+      100
+     ],
+     "rotation": 0,
+     "mirrored": false,
+     "value": "10k",
+     "params": {},
+     "attributes": {},
+     "sheet": "",
+     "enabled": true
+    }
+   ],
+   "wires": [
+    {
+     "id": "d40f64b389c64465923bb433b1eb695b",
+     "start": [
+      0,
+      0
+     ],
+     "end": [
+      220,
+      0
+     ],
+     "bus": true
+    },
+    {
+     "id": "326feefe74524761a8c212882b0a8aac",
+     "start": [
+      80,
+      0
+     ],
+     "end": [
+      80,
+      70
+     ]
+    },
+    {
+     "id": "1e17a2c151614a9fa8ada7d7bad25a55",
+     "start": [
+      80,
+      130
+     ],
+     "end": [
+      80,
+      180
+     ]
+    },
+    {
+     "id": "c224b436204148ad83e674e41a796585",
+     "start": [
+      180,
+      0
+     ],
+     "end": [
+      180,
+      70
+     ]
+    },
+    {
+     "id": "92cba2a3da904fc68762ab7a1a040b0d",
+     "start": [
+      180,
+      130
+     ],
+     "end": [
+      180,
+      180
+     ]
+    },
+    {
+     "id": "6384b29c9e2048bea6a559157af28af1",
+     "start": [
+      80,
+      180
+     ],
+     "end": [
+      260,
+      180
+     ]
+    }
+   ],
+   "labels": [
+    {
+     "id": "8f63b1773e3e42f3aa1df14d2fa3a50e",
+     "name": "D[0..1]",
+     "at": [
+      0,
+      0
+     ],
+     "port": "input",
+     "attributes": {}
+    },
+    {
+     "id": "ba91f0098f9d48609836421f9e02e47e",
+     "name": "out",
+     "at": [
+      260,
+      180
+     ],
+     "port": "output",
+     "attributes": {}
+    },
+    {
+     "id": "c5299f65132542c8bcdaaf2678b14ff7",
+     "name": "D0",
+     "at": [
+      80,
+      20
+     ],
+     "port": null,
+     "attributes": {}
+    },
+    {
+     "id": "a7067e545633425ca4a312b5d58764b3",
+     "name": "D1",
+     "at": [
+      180,
+      20
+     ],
+     "port": null,
+     "attributes": {}
+    }
+   ],
+   "texts": []
+  }
+ ]
+}

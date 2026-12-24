@@ -1,0 +1,1049 @@
+{
+ "format": "opensimeda-project",
+ "version": 1,
+ "root": "04_common_emitter",
+ "library_paths": [],
+ "scripts": {},
+ "sheets": [
+  {
+   "name": "04_common_emitter",
+   "symbols": {
+    "voltage": {
+     "name": "voltage",
+     "prefix": "V",
+     "kind": "device",
+     "description": "Voltage source",
+     "category": "Sources",
+     "default_value": "DC 5",
+     "default_params": {},
+     "spice_template": "",
+     "reference_prefix": "",
+     "models": {},
+     "behavior": "",
+     "pins": [
+      {
+       "number": 1,
+       "name": "+",
+       "at": [
+        0,
+        -30
+       ],
+       "type": "passive"
+      },
+      {
+       "number": 2,
+       "name": "-",
+       "at": [
+        0,
+        30
+       ],
+       "type": "passive"
+      }
+     ],
+     "graphics": [
+      {
+       "kind": "polyline",
+       "points": [
+        [
+         0,
+         -30
+        ],
+        [
+         0,
+         -20
+        ]
+       ],
+       "text": "",
+       "filled": false
+      },
+      {
+       "kind": "polyline",
+       "points": [
+        [
+         0,
+         20
+        ],
+        [
+         0,
+         30
+        ]
+       ],
+       "text": "",
+       "filled": false
+      },
+      {
+       "kind": "ellipse",
+       "points": [
+        [
+         -20,
+         -20
+        ],
+        [
+         20,
+         20
+        ]
+       ],
+       "text": "",
+       "filled": false
+      },
+      {
+       "kind": "polyline",
+       "points": [
+        [
+         -4,
+         -9
+        ],
+        [
+         4,
+         -9
+        ]
+       ],
+       "text": "",
+       "filled": false
+      },
+      {
+       "kind": "polyline",
+       "points": [
+        [
+         0,
+         -13
+        ],
+        [
+         0,
+         -5
+        ]
+       ],
+       "text": "",
+       "filled": false
+      },
+      {
+       "kind": "polyline",
+       "points": [
+        [
+         -4,
+         9
+        ],
+        [
+         4,
+         9
+        ]
+       ],
+       "text": "",
+       "filled": false
+      }
+     ]
+    },
+    "capacitor": {
+     "name": "capacitor",
+     "prefix": "C",
+     "kind": "device",
+     "description": "Capacitor",
+     "category": "Passive",
+     "default_value": "100n",
+     "default_params": {},
+     "spice_template": "",
+     "reference_prefix": "",
+     "models": {},
+     "behavior": "",
+     "pins": [
+      {
+       "number": 1,
+       "name": "1",
+       "at": [
+        0,
+        -30
+       ],
+       "type": "passive"
+      },
+      {
+       "number": 2,
+       "name": "2",
+       "at": [
+        0,
+        30
+       ],
+       "type": "passive"
+      }
+     ],
+     "graphics": [
+      {
+       "kind": "polyline",
+       "points": [
+        [
+         0,
+         -30
+        ],
+        [
+         0,
+         -4
+        ]
+       ],
+       "text": "",
+       "filled": false
+      },
+      {
+       "kind": "polyline",
+       "points": [
+        [
+         -12,
+         -4
+        ],
+        [
+         12,
+         -4
+        ]
+       ],
+       "text": "",
+       "filled": false
+      },
+      {
+       "kind": "polyline",
+       "points": [
+        [
+         -12,
+         4
+        ],
+        [
+         12,
+         4
+        ]
+       ],
+       "text": "",
+       "filled": false
+      },
+      {
+       "kind": "polyline",
+       "points": [
+        [
+         0,
+         4
+        ],
+        [
+         0,
+         30
+        ]
+       ],
+       "text": "",
+       "filled": false
+      }
+     ]
+    },
+    "resistor": {
+     "name": "resistor",
+     "prefix": "R",
+     "kind": "device",
+     "description": "Resistor",
+     "category": "Passive",
+     "default_value": "1k",
+     "default_params": {},
+     "spice_template": "",
+     "reference_prefix": "",
+     "models": {},
+     "behavior": "",
+     "pins": [
+      {
+       "number": 1,
+       "name": "1",
+       "at": [
+        0,
+        -30
+       ],
+       "type": "passive"
+      },
+      {
+       "number": 2,
+       "name": "2",
+       "at": [
+        0,
+        30
+       ],
+       "type": "passive"
+      }
+     ],
+     "graphics": [
+      {
+       "kind": "polyline",
+       "points": [
+        [
+         0,
+         -30
+        ],
+        [
+         0,
+         -20
+        ],
+        [
+         8,
+         -17
+        ],
+        [
+         -8,
+         -10
+        ],
+        [
+         8,
+         -3
+        ],
+        [
+         -8,
+         4
+        ],
+        [
+         8,
+         11
+        ],
+        [
+         -8,
+         17
+        ],
+        [
+         0,
+         20
+        ],
+        [
+         0,
+         30
+        ]
+       ],
+       "text": "",
+       "filled": false
+      }
+     ]
+    },
+    "npn": {
+     "name": "npn",
+     "prefix": "Q",
+     "kind": "device",
+     "description": "NPN bipolar transistor",
+     "category": "Transistors",
+     "default_value": "NPN_DEFAULT",
+     "default_params": {},
+     "spice_template": "",
+     "reference_prefix": "",
+     "models": {
+      "NPN_DEFAULT": ".model NPN_DEFAULT NPN(IS=1e-14 BF=100 VAF=100)"
+     },
+     "behavior": "",
+     "pins": [
+      {
+       "number": 1,
+       "name": "C",
+       "at": [
+        20,
+        -30
+       ],
+       "type": "passive"
+      },
+      {
+       "number": 2,
+       "name": "B",
+       "at": [
+        -20,
+        0
+       ],
+       "type": "passive"
+      },
+      {
+       "number": 3,
+       "name": "E",
+       "at": [
+        20,
+        30
+       ],
+       "type": "passive"
+      }
+     ],
+     "graphics": [
+      {
+       "kind": "polyline",
+       "points": [
+        [
+         -20,
+         0
+        ],
+        [
+         0,
+         0
+        ]
+       ],
+       "text": "",
+       "filled": false
+      },
+      {
+       "kind": "polyline",
+       "points": [
+        [
+         0,
+         -16
+        ],
+        [
+         0,
+         16
+        ]
+       ],
+       "text": "",
+       "filled": false
+      },
+      {
+       "kind": "polyline",
+       "points": [
+        [
+         0,
+         -7
+        ],
+        [
+         20,
+         -20
+        ],
+        [
+         20,
+         -30
+        ]
+       ],
+       "text": "",
+       "filled": false
+      },
+      {
+       "kind": "polyline",
+       "points": [
+        [
+         0,
+         7
+        ],
+        [
+         20,
+         20
+        ],
+        [
+         20,
+         30
+        ]
+       ],
+       "text": "",
+       "filled": false
+      },
+      {
+       "kind": "polyline",
+       "points": [
+        [
+         20,
+         20
+        ],
+        [
+         11,
+         19
+        ],
+        [
+         15,
+         12
+        ],
+        [
+         20,
+         20
+        ]
+       ],
+       "text": "",
+       "filled": true
+      }
+     ]
+    },
+    "ground": {
+     "name": "ground",
+     "prefix": "",
+     "kind": "ground",
+     "description": "Ground, node 0",
+     "category": "Sources",
+     "default_value": "",
+     "default_params": {},
+     "spice_template": "",
+     "reference_prefix": "GND",
+     "models": {},
+     "behavior": "",
+     "pins": [
+      {
+       "number": 1,
+       "name": "0",
+       "at": [
+        0,
+        0
+       ],
+       "type": "passive"
+      }
+     ],
+     "graphics": [
+      {
+       "kind": "polyline",
+       "points": [
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         10
+        ]
+       ],
+       "text": "",
+       "filled": false
+      },
+      {
+       "kind": "polyline",
+       "points": [
+        [
+         -10,
+         10
+        ],
+        [
+         10,
+         10
+        ]
+       ],
+       "text": "",
+       "filled": false
+      },
+      {
+       "kind": "polyline",
+       "points": [
+        [
+         -6,
+         14
+        ],
+        [
+         6,
+         14
+        ]
+       ],
+       "text": "",
+       "filled": false
+      },
+      {
+       "kind": "polyline",
+       "points": [
+        [
+         -2,
+         18
+        ],
+        [
+         2,
+         18
+        ]
+       ],
+       "text": "",
+       "filled": false
+      }
+     ]
+    }
+   },
+   "components": [
+    {
+     "id": "f6baa7792858442caa017d1d1d3f4881",
+     "symbol": "voltage",
+     "reference": "VCC",
+     "at": [
+      240,
+      -290
+     ],
+     "rotation": 0,
+     "mirrored": false,
+     "value": "DC 12",
+     "params": {},
+     "attributes": {},
+     "sheet": "",
+     "enabled": true
+    },
+    {
+     "id": "8b5120c737b94783b29b3bb1c0e4b88d",
+     "symbol": "voltage",
+     "reference": "V1",
+     "at": [
+      40,
+      90
+     ],
+     "rotation": 0,
+     "mirrored": false,
+     "value": "SINE(0 0.1 1k)",
+     "params": {},
+     "attributes": {},
+     "sheet": "",
+     "enabled": true
+    },
+    {
+     "id": "a4030513b4ec407099007d710fad2bc2",
+     "symbol": "capacitor",
+     "reference": "C1",
+     "at": [
+      70,
+      0
+     ],
+     "rotation": 270,
+     "mirrored": false,
+     "value": "10u",
+     "params": {},
+     "attributes": {},
+     "sheet": "",
+     "enabled": true
+    },
+    {
+     "id": "dd842f6941544e95bfe43948e835cb49",
+     "symbol": "resistor",
+     "reference": "R1",
+     "at": [
+      140,
+      -130
+     ],
+     "rotation": 0,
+     "mirrored": false,
+     "value": "47k",
+     "params": {},
+     "attributes": {},
+     "sheet": "",
+     "enabled": true
+    },
+    {
+     "id": "8561af6f25a7414881e905b5add0bf73",
+     "symbol": "resistor",
+     "reference": "R2",
+     "at": [
+      260,
+      10
+     ],
+     "rotation": 0,
+     "mirrored": false,
+     "value": "10k",
+     "params": {},
+     "attributes": {},
+     "sheet": "",
+     "enabled": true
+    },
+    {
+     "id": "f284bc053aae41c0833e3c97b164d5ca",
+     "symbol": "resistor",
+     "reference": "R3",
+     "at": [
+      220,
+      -120
+     ],
+     "rotation": 0,
+     "mirrored": false,
+     "value": "4.7k",
+     "params": {},
+     "attributes": {},
+     "sheet": "",
+     "enabled": true
+    },
+    {
+     "id": "2c014d2e1e9c41e593fcf9c58597339d",
+     "symbol": "resistor",
+     "reference": "R4",
+     "at": [
+      340,
+      40
+     ],
+     "rotation": 0,
+     "mirrored": false,
+     "value": "1k",
+     "params": {},
+     "attributes": {},
+     "sheet": "",
+     "enabled": true
+    },
+    {
+     "id": "96bca485fa704f2985742b379fe67370",
+     "symbol": "npn",
+     "reference": "Q1",
+     "at": [
+      160,
+      -20
+     ],
+     "rotation": 0,
+     "mirrored": false,
+     "value": "QN",
+     "params": {},
+     "attributes": {},
+     "sheet": "",
+     "enabled": true
+    },
+    {
+     "id": "66f503fabbd84a6f95d4624351deac51",
+     "symbol": "ground",
+     "reference": "GND1",
+     "at": [
+      240,
+      -240
+     ],
+     "rotation": 0,
+     "mirrored": false,
+     "value": "",
+     "params": {},
+     "attributes": {},
+     "sheet": "",
+     "enabled": true
+    },
+    {
+     "id": "9aa2554ad8554f80a4168d66841f20ba",
+     "symbol": "ground",
+     "reference": "GND2",
+     "at": [
+      40,
+      140
+     ],
+     "rotation": 0,
+     "mirrored": false,
+     "value": "",
+     "params": {},
+     "attributes": {},
+     "sheet": "",
+     "enabled": true
+    },
+    {
+     "id": "f6c23a1a584c4ad6ac3a0f5c943180ec",
+     "symbol": "ground",
+     "reference": "GND3",
+     "at": [
+      260,
+      60
+     ],
+     "rotation": 0,
+     "mirrored": false,
+     "value": "",
+     "params": {},
+     "attributes": {},
+     "sheet": "",
+     "enabled": true
+    },
+    {
+     "id": "47b53ea570084fa09b90166695b309e9",
+     "symbol": "ground",
+     "reference": "GND4",
+     "at": [
+      340,
+      90
+     ],
+     "rotation": 0,
+     "mirrored": false,
+     "value": "",
+     "params": {},
+     "attributes": {},
+     "sheet": "",
+     "enabled": true
+    }
+   ],
+   "wires": [
+    {
+     "id": "b5cfe8786bdf4207b4c19cd75b1d6616",
+     "start": [
+      240,
+      -320
+     ],
+     "end": [
+      240,
+      -340
+     ]
+    },
+    {
+     "id": "9e53211b40e9444e87a9fc3b35e61c9d",
+     "start": [
+      240,
+      -260
+     ],
+     "end": [
+      240,
+      -240
+     ]
+    },
+    {
+     "id": "0e8f5d8e793e4556a9b2dd9f1248020d",
+     "start": [
+      40,
+      120
+     ],
+     "end": [
+      40,
+      140
+     ]
+    },
+    {
+     "id": "b495de79f53142738dcb7473aa7990b9",
+     "start": [
+      140,
+      -160
+     ],
+     "end": [
+      140,
+      -180
+     ]
+    },
+    {
+     "id": "bd5f667cbedc4278a041e393f0b91c6c",
+     "start": [
+      260,
+      40
+     ],
+     "end": [
+      260,
+      60
+     ]
+    },
+    {
+     "id": "25bb06ed72be42e2a9e9afc64696a94d",
+     "start": [
+      220,
+      -150
+     ],
+     "end": [
+      220,
+      -170
+     ]
+    },
+    {
+     "id": "7b0c7a37e1714cc3b071d75c694507c3",
+     "start": [
+      340,
+      70
+     ],
+     "end": [
+      340,
+      90
+     ]
+    },
+    {
+     "id": "f284ce0fd3624e94b35b6f129540ea6a",
+     "start": [
+      40,
+      60
+     ],
+     "end": [
+      40,
+      0
+     ]
+    },
+    {
+     "id": "a588ceacfdf5491bb60d9c7fdee21fcd",
+     "start": [
+      100,
+      0
+     ],
+     "end": [
+      100,
+      -20
+     ]
+    },
+    {
+     "id": "b2c5d8f761b7478fa806485add55360b",
+     "start": [
+      100,
+      -20
+     ],
+     "end": [
+      140,
+      -20
+     ]
+    },
+    {
+     "id": "aa98e5ab48974d54a553414d0fc87f32",
+     "start": [
+      140,
+      -20
+     ],
+     "end": [
+      140,
+      -100
+     ]
+    },
+    {
+     "id": "30f52af7bb6b4a7ab90867dd53b0e2f9",
+     "start": [
+      180,
+      -50
+     ],
+     "end": [
+      220,
+      -50
+     ]
+    },
+    {
+     "id": "a9d254a6033046d1bff12136059f67be",
+     "start": [
+      220,
+      -50
+     ],
+     "end": [
+      220,
+      -90
+     ]
+    },
+    {
+     "id": "e1fc22aac5a047b9ae3fadd08dae5c6c",
+     "start": [
+      140,
+      -20
+     ],
+     "end": [
+      140,
+      -60
+     ]
+    },
+    {
+     "id": "511b6ede6572486bb80e3ead8acbd72b",
+     "start": [
+      140,
+      -60
+     ],
+     "end": [
+      260,
+      -60
+     ]
+    },
+    {
+     "id": "85451d7eb9e74db7a035171874730d60",
+     "start": [
+      260,
+      -60
+     ],
+     "end": [
+      260,
+      -20
+     ]
+    },
+    {
+     "id": "d4a0f7604b4e4dcbb0b193cac7ead546",
+     "start": [
+      180,
+      10
+     ],
+     "end": [
+      250,
+      10
+     ]
+    },
+    {
+     "id": "d86be6c3c4894f3bbd98bbfd644a090d",
+     "start": [
+      250,
+      10
+     ],
+     "end": [
+      250,
+      -30
+     ]
+    },
+    {
+     "id": "a9746b0407fe43f5a199b8c7c6bfc59d",
+     "start": [
+      250,
+      -30
+     ],
+     "end": [
+      340,
+      -30
+     ]
+    },
+    {
+     "id": "19570af201c34f2d932586a87b625d1f",
+     "start": [
+      340,
+      -30
+     ],
+     "end": [
+      340,
+      10
+     ]
+    }
+   ],
+   "labels": [
+    {
+     "id": "768050b9dbbe457daa437490c4ed03d1",
+     "name": "vcc",
+     "at": [
+      240,
+      -340
+     ],
+     "port": null,
+     "attributes": {}
+    },
+    {
+     "id": "d972b38fdbed46ae87e8249202312e26",
+     "name": "vcc",
+     "at": [
+      140,
+      -180
+     ],
+     "port": null,
+     "attributes": {}
+    },
+    {
+     "id": "2c34102738d34029aaabb2022f86959f",
+     "name": "vcc",
+     "at": [
+      220,
+      -170
+     ],
+     "port": null,
+     "attributes": {}
+    },
+    {
+     "id": "83504c725b544b3cbc41e250062caa50",
+     "name": "in",
+     "at": [
+      40,
+      0
+     ],
+     "port": null,
+     "attributes": {}
+    },
+    {
+     "id": "332b641371a14bea8eb1b2a58e425749",
+     "name": "base",
+     "at": [
+      260,
+      -20
+     ],
+     "port": null,
+     "attributes": {}
+    },
+    {
+     "id": "2a12370f134f49629cc2dbb1992f0838",
+     "name": "out",
+     "at": [
+      220,
+      -90
+     ],
+     "port": null,
+     "attributes": {}
+    },
+    {
+     "id": "59f83eae0eb64cfaa95eaab49485cc18",
+     "name": "emitter",
+     "at": [
+      340,
+      10
+     ],
+     "port": null,
+     "attributes": {}
+    }
+   ],
+   "texts": [
+    {
+     "id": "82dec332c2ab4fe9875f533e176c61ae",
+     "text": "Transistor amplifier: the gain is about Rc/Re = 4.7, less the loss in the transistor",
+     "at": [
+      0,
+      220
+     ],
+     "kind": "comment",
+     "attributes": {}
+    },
+    {
+     "id": "9b4a2839d3084797970586f97ac9e9a7",
+     "text": ".model QN NPN(IS=1e-14 BF=200 VAF=100 CJE=8p CJC=4p TF=0.4n)\n.tran 5u 5m\n.meas tran swing PP V(out) FROM=2m TO=5m",
+     "at": [
+      0,
+      250
+     ],
+     "kind": "directive",
+     "attributes": {}
+    }
+   ]
+  }
+ ]
+}

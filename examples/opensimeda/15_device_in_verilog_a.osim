@@ -1,0 +1,501 @@
+{
+ "format": "opensimeda-project",
+ "version": 1,
+ "root": "Device in Verilog-A",
+ "library_paths": [],
+ "scripts": {},
+ "sheets": [
+  {
+   "name": "Device in Verilog-A",
+   "symbols": {
+    "varresistor": {
+     "name": "varresistor",
+     "prefix": "",
+     "kind": "device",
+     "description": "A block of your own code",
+     "category": "Code",
+     "default_value": "",
+     "default_params": {},
+     "spice_template": "$nodes",
+     "reference_prefix": "U",
+     "models": {},
+     "behavior": "code",
+     "pins": [
+      {
+       "number": 1,
+       "name": "p",
+       "at": [
+        -60,
+        0
+       ],
+       "type": "passive"
+      },
+      {
+       "number": 2,
+       "name": "n",
+       "at": [
+        60,
+        0
+       ],
+       "type": "passive"
+      }
+     ],
+     "graphics": [
+      {
+       "kind": "rectangle",
+       "points": [
+        [
+         -40,
+         -20
+        ],
+        [
+         40,
+         20
+        ]
+       ],
+       "text": "",
+       "filled": false
+      },
+      {
+       "kind": "text",
+       "points": [
+        [
+         0,
+         -30
+        ]
+       ],
+       "text": "varresistor",
+       "filled": false
+      },
+      {
+       "kind": "polyline",
+       "points": [
+        [
+         -40,
+         0
+        ],
+        [
+         -60,
+         0
+        ]
+       ],
+       "text": "",
+       "filled": false
+      },
+      {
+       "kind": "text",
+       "points": [
+        [
+         -30,
+         0
+        ]
+       ],
+       "text": "p",
+       "filled": false
+      },
+      {
+       "kind": "polyline",
+       "points": [
+        [
+         40,
+         0
+        ],
+        [
+         60,
+         0
+        ]
+       ],
+       "text": "",
+       "filled": false
+      },
+      {
+       "kind": "text",
+       "points": [
+        [
+         30,
+         0
+        ]
+       ],
+       "text": "n",
+       "filled": false
+      }
+     ]
+    },
+    "voltage": {
+     "name": "voltage",
+     "prefix": "V",
+     "kind": "device",
+     "description": "Voltage source",
+     "category": "Sources",
+     "default_value": "DC 5",
+     "default_params": {},
+     "spice_template": "",
+     "reference_prefix": "",
+     "models": {},
+     "behavior": "",
+     "pins": [
+      {
+       "number": 1,
+       "name": "+",
+       "at": [
+        0,
+        -30
+       ],
+       "type": "passive"
+      },
+      {
+       "number": 2,
+       "name": "-",
+       "at": [
+        0,
+        30
+       ],
+       "type": "passive"
+      }
+     ],
+     "graphics": [
+      {
+       "kind": "polyline",
+       "points": [
+        [
+         0,
+         -30
+        ],
+        [
+         0,
+         -20
+        ]
+       ],
+       "text": "",
+       "filled": false
+      },
+      {
+       "kind": "polyline",
+       "points": [
+        [
+         0,
+         20
+        ],
+        [
+         0,
+         30
+        ]
+       ],
+       "text": "",
+       "filled": false
+      },
+      {
+       "kind": "ellipse",
+       "points": [
+        [
+         -20,
+         -20
+        ],
+        [
+         20,
+         20
+        ]
+       ],
+       "text": "",
+       "filled": false
+      },
+      {
+       "kind": "polyline",
+       "points": [
+        [
+         -4,
+         -9
+        ],
+        [
+         4,
+         -9
+        ]
+       ],
+       "text": "",
+       "filled": false
+      },
+      {
+       "kind": "polyline",
+       "points": [
+        [
+         0,
+         -13
+        ],
+        [
+         0,
+         -5
+        ]
+       ],
+       "text": "",
+       "filled": false
+      },
+      {
+       "kind": "polyline",
+       "points": [
+        [
+         -4,
+         9
+        ],
+        [
+         4,
+         9
+        ]
+       ],
+       "text": "",
+       "filled": false
+      }
+     ]
+    },
+    "ground": {
+     "name": "ground",
+     "prefix": "",
+     "kind": "ground",
+     "description": "Ground, node 0",
+     "category": "Sources",
+     "default_value": "",
+     "default_params": {},
+     "spice_template": "",
+     "reference_prefix": "GND",
+     "models": {},
+     "behavior": "",
+     "pins": [
+      {
+       "number": 1,
+       "name": "0",
+       "at": [
+        0,
+        0
+       ],
+       "type": "passive"
+      }
+     ],
+     "graphics": [
+      {
+       "kind": "polyline",
+       "points": [
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         10
+        ]
+       ],
+       "text": "",
+       "filled": false
+      },
+      {
+       "kind": "polyline",
+       "points": [
+        [
+         -10,
+         10
+        ],
+        [
+         10,
+         10
+        ]
+       ],
+       "text": "",
+       "filled": false
+      },
+      {
+       "kind": "polyline",
+       "points": [
+        [
+         -6,
+         14
+        ],
+        [
+         6,
+         14
+        ]
+       ],
+       "text": "",
+       "filled": false
+      },
+      {
+       "kind": "polyline",
+       "points": [
+        [
+         -2,
+         18
+        ],
+        [
+         2,
+         18
+        ]
+       ],
+       "text": "",
+       "filled": false
+      }
+     ]
+    }
+   },
+   "components": [
+    {
+     "id": "ca98b5f95fc441dabf6b1261dc464fbc",
+     "symbol": "varresistor",
+     "reference": "U1",
+     "at": [
+      200,
+      0
+     ],
+     "rotation": 0,
+     "mirrored": false,
+     "value": "Verilog-A",
+     "params": {
+      "r": "1000.0",
+      "slope": "0.1"
+     },
+     "attributes": {
+      "_language": "veriloga",
+      "_code": "`include \"disciplines.vams\"\n// A resistor whose value depends on the voltage across it.\nmodule varresistor(p, n);\n    inout p, n;\n    electrical p, n;\n    parameter real r = 1000.0 from (0:inf);\n    parameter real slope = 0.1;\n\n    analog I(p, n) <+ V(p, n) / (r * (1 + slope * abs(V(p, n))));\nendmodule\n"
+     },
+     "sheet": "",
+     "enabled": true
+    },
+    {
+     "id": "7e695f79f29f4977b2ef1aa72536838b",
+     "symbol": "voltage",
+     "reference": "V1",
+     "at": [
+      0,
+      60
+     ],
+     "rotation": 0,
+     "mirrored": false,
+     "value": "DC 10",
+     "params": {},
+     "attributes": {},
+     "sheet": "",
+     "enabled": true
+    },
+    {
+     "id": "e5b5499c25af496391dd1801dc16806d",
+     "symbol": "ground",
+     "reference": "GND1",
+     "at": [
+      0,
+      120
+     ],
+     "rotation": 0,
+     "mirrored": false,
+     "value": "",
+     "params": {},
+     "attributes": {},
+     "sheet": "",
+     "enabled": true
+    },
+    {
+     "id": "6719d5523e4d45b3b7923b1e2c195b78",
+     "symbol": "ground",
+     "reference": "GND2",
+     "at": [
+      280,
+      60
+     ],
+     "rotation": 0,
+     "mirrored": false,
+     "value": "",
+     "params": {},
+     "attributes": {},
+     "sheet": "",
+     "enabled": true
+    }
+   ],
+   "wires": [
+    {
+     "id": "46fd47fd95a24d28a580868369505f00",
+     "start": [
+      0,
+      0
+     ],
+     "end": [
+      140,
+      0
+     ]
+    },
+    {
+     "id": "1cc7ad97c29243bbb49616bc108fb30f",
+     "start": [
+      260,
+      0
+     ],
+     "end": [
+      280,
+      0
+     ]
+    },
+    {
+     "id": "195b808f03b84a339d531c1556e61385",
+     "start": [
+      0,
+      0
+     ],
+     "end": [
+      0,
+      30
+     ]
+    },
+    {
+     "id": "a7937667257d4a40bf3c6203803e4aa1",
+     "start": [
+      0,
+      90
+     ],
+     "end": [
+      0,
+      120
+     ]
+    },
+    {
+     "id": "9c161b6c5110437ca496b5b350a4afa9",
+     "start": [
+      280,
+      0
+     ],
+     "end": [
+      280,
+      60
+     ]
+    }
+   ],
+   "labels": [
+    {
+     "id": "783546907be14c539d0725f88ccf1b36",
+     "name": "in",
+     "at": [
+      140,
+      0
+     ],
+     "port": null,
+     "attributes": {}
+    }
+   ],
+   "texts": [
+    {
+     "id": "874eb4ebf61a4af6b2dd944025336094",
+     "text": "Needs OpenVAF. At 10 V the resistance has doubled from 1k to 2k.",
+     "at": [
+      -40,
+      -90
+     ],
+     "kind": "comment",
+     "attributes": {}
+    },
+    {
+     "id": "7c0d179b70ee476fb204dd073fbfc280",
+     "text": ".dc V1 0 10 0.1\n.meas dc current FIND I(V1) AT=10",
+     "at": [
+      -40,
+      180
+     ],
+     "kind": "directive",
+     "attributes": {}
+    }
+   ]
+  }
+ ]
+}
