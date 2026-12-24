@@ -1,0 +1,14 @@
+03_bridge_rectifier
+V1 a b SINE(0 12 50)
+D1 a out DR
+D2 b out DR
+D3 0 a DR
+D4 0 b DR
+C1 out 0 470u
+R1 out 0 470
+.model DR D(IS=1e-9 N=1.8 RS=0.05 CJO=50p)
+.tran 50u 200m
+.meas tran average AVG V(out) FROM=100m TO=200m
+.meas tran ripple PP V(out) FROM=100m TO=200m
+* Bridge rectifier with smoothing: the peak less two diodes, and a little ripple
+.end

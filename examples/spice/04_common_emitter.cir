@@ -1,0 +1,14 @@
+04_common_emitter
+VCC vcc 0 DC 12
+V1 in 0 SINE(0 0.1 1k)
+C1 in base 10u
+R1 vcc base 47k
+R2 base 0 10k
+R3 vcc out 4.7k
+R4 emitter 0 1k
+Q1 out base emitter QN
+.model QN NPN(IS=1e-14 BF=200 VAF=100 CJE=8p CJC=4p TF=0.4n)
+.tran 5u 5m
+.meas tran swing PP V(out) FROM=2m TO=5m
+* Transistor amplifier: the gain is about Rc/Re = 4.7, less the loss in the transistor
+.end

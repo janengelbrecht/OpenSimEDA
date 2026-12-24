@@ -1,0 +1,15 @@
+05_inverting_amplifier
+V1 in 0 SINE(0 0.1 1k)
+R1 in minus 1k
+R2 minus out 10k
+X1 0 minus out OPA
+.tran 5u 5m
+.meas tran swing PP V(out) FROM=2m TO=5m
+.subckt OPA plus minus out
+E1 a 0 plus minus 100k
+R1 a b 1k
+C1 b 0 1.6u
+E2 out 0 b 0 1
+.ends
+* Operational amplifier with a gain of -R2/R1 = -10
+.end

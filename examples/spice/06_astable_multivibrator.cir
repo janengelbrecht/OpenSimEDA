@@ -1,0 +1,17 @@
+06_astable_multivibrator
+VCC vcc 0 DC 5
+R1 vcc c1 1k
+R2 vcc b2 47k
+R3 vcc b1 47k
+R4 vcc c2 1k
+C1 c1 b2 10n
+C2 c2 b1 10n
+Q1 c1 b1 0 QN
+Q2 c2 b2 0 QN
+.model QN NPN(IS=1e-14 BF=200 VAF=100 CJE=8p CJC=4p TF=0.4n)
+.ic V(b1)=0 V(c1)=5
+.options method=gear reltol=1e-4
+.tran 1u 8m
+.meas tran period TRIG V(b1) VAL=-1 RISE=4 TARG V(b1) VAL=-1 RISE=5
+* Two transistors that take turns: the period is about 2 ln(2) R C = 651 us
+.end
