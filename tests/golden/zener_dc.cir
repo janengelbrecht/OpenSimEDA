@@ -1,0 +1,8 @@
+* zener_dc
+V1 a 0 0
+R1 a z 470
+D1 0 z DZ
+.model DZ D(Is=1f Rs=2 Bv=5.1 Ibv=5m)
+.dc V1 0 20 .2
+.options reltol=1e-6 abstol=1e-13 vntol=1e-8 chgtol=1e-16
+.end

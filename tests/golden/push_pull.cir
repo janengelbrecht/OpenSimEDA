@@ -1,0 +1,12 @@
+* push_pull
+Vp p 0 12
+Vn n 0 -12
+V1 in 0 SINE(0 5 1k)
+Q1 p in out QN
+Q2 n in out QP
+RL out 0 100
+.model QN NPN(Is=14.34f Bf=200 Vaf=74 Ikf=.28 Ise=14.34f Ne=1.307 Br=6 Rb=10 Rc=1 Cje=22p Cjc=7.3p Tf=411p Tr=46n)
+.model QP PNP(Is=650f Bf=180 Vaf=115 Ikf=1 Br=3.5 Rb=10 Rc=.7 Cje=20p Cjc=14p Tf=600p Tr=111n)
+.tran 0 2m 0 .5u
+.options reltol=1e-6 abstol=1e-13 vntol=1e-8 chgtol=1e-16
+.end

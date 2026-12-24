@@ -1,0 +1,12 @@
+* twin_t
+V1 a 0 AC 1
+R1 a b 10k
+R2 b out 10k
+C3 b 0 32n
+C1 a c 16n
+C2 c out 16n
+R3 c 0 5k
+RL out 0 1Meg
+.ac dec 100 10 100k
+.options reltol=1e-6 abstol=1e-13 vntol=1e-8 chgtol=1e-16
+.end

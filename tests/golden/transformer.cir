@@ -1,0 +1,10 @@
+* transformer
+V1 a 0 SINE(0 10 1k)
+R1 a p 50
+L1 p 0 10m
+L2 sec 0 40m
+K1 L1 L2 .98
+RL sec 0 1k
+.tran 0 3m 0 1u
+.options reltol=1e-6 abstol=1e-13 vntol=1e-8 chgtol=1e-16
+.end

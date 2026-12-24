@@ -1,0 +1,7 @@
+* source_pwl
+V1 a 0 PWL(0 0 1m 5 2m -2 3m -2 4m 0)
+R1 a out 1k
+C1 out 0 10n
+.tran 0 5m 0 2u
+.options reltol=1e-6 abstol=1e-13 vntol=1e-8 chgtol=1e-16
+.end

@@ -1,0 +1,8 @@
+* parameters
+.param f=2k R={1/(2*pi*f*10n)}
+V1 in 0 SINE(0 1 {f})
+R1 in out {R}
+C1 out 0 10n
+.tran 0 2m 0 .5u
+.options reltol=1e-6 abstol=1e-13 vntol=1e-8 chgtol=1e-16
+.end

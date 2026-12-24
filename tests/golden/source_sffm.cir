@@ -1,0 +1,6 @@
+* source_sffm
+V1 a 0 SFFM(0 1 10k 5 1k)
+R1 a 0 1k
+.tran 0 1m 0 .1u
+.options reltol=1e-6 abstol=1e-13 vntol=1e-8 chgtol=1e-16
+.end

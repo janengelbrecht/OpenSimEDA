@@ -1,0 +1,8 @@
+* jfet_transfer
+Vd d 0 10
+Vg g 0 0
+J1 d g 0 JN
+.model JN NJF(Vto=-3 Beta=1.3m Lambda=2m Is=33f)
+.dc Vg -4 0 .05
+.options reltol=1e-6 abstol=1e-13 vntol=1e-8 chgtol=1e-16
+.end

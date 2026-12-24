@@ -1,0 +1,7 @@
+* rl_step
+V1 a 0 PULSE(0 10 10u 1u 1u 1 2)
+R1 a b 1k
+L1 b 0 100m
+.tran 0 1m 0 .5u
+.options reltol=1e-6 abstol=1e-13 vntol=1e-8 chgtol=1e-16
+.end

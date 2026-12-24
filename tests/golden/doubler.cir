@@ -1,0 +1,11 @@
+* doubler
+V1 a 0 SINE(0 5 10k)
+C1 a b 1u
+D1 0 b D1N
+D2 b out D1N
+C2 out 0 1u
+RL out 0 10k
+.model D1N D(Is=2.52n Rs=.568 N=1.752 Cjo=4p M=.4 tt=20n)
+.tran 0 2m 0 .2u
+.options reltol=1e-6 abstol=1e-13 vntol=1e-8 chgtol=1e-16
+.end

@@ -1,0 +1,7 @@
+* rc_ac
+V1 in 0 AC 1
+R1 in out 1k
+C1 out 0 100n
+.ac dec 50 10 1Meg
+.options reltol=1e-6 abstol=1e-13 vntol=1e-8 chgtol=1e-16
+.end

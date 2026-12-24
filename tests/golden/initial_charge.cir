@@ -1,0 +1,6 @@
+* initial_charge
+C1 c 0 1u IC=5
+R1 c 0 1k
+.tran 0 5m 0 5u uic
+.options reltol=1e-6 abstol=1e-13 vntol=1e-8 chgtol=1e-16
+.end

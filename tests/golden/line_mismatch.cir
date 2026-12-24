@@ -1,0 +1,8 @@
+* line_mismatch
+V1 a 0 PULSE(0 2 5n 6n 6n 40n 1)
+Rs a near 50
+T1 near 0 far 0 Z0=50 Td=10n
+RL far 0 150
+.tran 0 100n 0 .02n
+.options reltol=1e-6 abstol=1e-13 vntol=1e-8 chgtol=1e-16
+.end

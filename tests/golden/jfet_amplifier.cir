@@ -1,0 +1,11 @@
+* jfet_amplifier
+Vdd p 0 15
+V1 g 0 SINE(0 .1 1k)
+Rd p d 2.2k
+Rs s 0 470
+Cs s 0 100u
+J1 d g s JN
+.model JN NJF(Vto=-3 Beta=1.3m Lambda=2m Is=33f Cgs=3p Cgd=1.6p)
+.tran 0 4m 0 1u
+.options reltol=1e-6 abstol=1e-13 vntol=1e-8 chgtol=1e-16
+.end

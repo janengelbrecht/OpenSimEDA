@@ -1,0 +1,16 @@
+* inverting
+V1 in 0 SINE(0 .1 10k)
+R1 in n 1k
+R2 n out 10k
+X1 0 n out OA
+.subckt OA p n out
+Rin p n 2Meg
+G1 0 a p n 1m
+R1 a 0 100Meg
+C1 a 0 159.155p
+E1 b 0 a 0 1
+Ro b out 50
+.ends
+.tran 0 300u 0 .1u
+.options reltol=1e-6 abstol=1e-13 vntol=1e-8 chgtol=1e-16
+.end

@@ -1,0 +1,14 @@
+* nested_subcircuits
+V1 in 0 AC 1
+X1 in out two PARAMS: r=2k
+.subckt two a b PARAMS: r=1k
+X1 a m one PARAMS: r={r}
+X2 m b one PARAMS: r={r*10}
+.ends
+.subckt one a b PARAMS: r=1k
+R1 a b {r}
+C1 b 0 10n
+.ends
+.ac dec 30 10 1Meg
+.options reltol=1e-6 abstol=1e-13 vntol=1e-8 chgtol=1e-16
+.end

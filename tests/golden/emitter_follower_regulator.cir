@@ -1,0 +1,11 @@
+* emitter_follower_regulator
+V1 in 0 SINE(15 2 100)
+R1 in z 1k
+D1 0 z DZ
+Q1 in z out QN
+RL out 0 220
+.model DZ D(Is=1f Rs=5 Bv=9.1 Ibv=5m)
+.model QN NPN(Is=14.34f Bf=200 Vaf=74 Ikf=.28 Ise=14.34f Ne=1.307 Br=6 Rb=10 Rc=1 Cje=22p Cjc=7.3p Tf=411p Tr=46n)
+.tran 0 20m 0 5u
+.options reltol=1e-6 abstol=1e-13 vntol=1e-8 chgtol=1e-16
+.end

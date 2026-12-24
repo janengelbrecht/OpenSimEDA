@@ -1,0 +1,18 @@
+* sallen_key
+V1 in 0 AC 1
+R1 in a 10k
+R2 a p 10k
+C1 a out 2.2n
+C2 p 0 1n
+X1 p out out OA
+.subckt OA p n out
+Rin p n 2Meg
+G1 0 a p n 1m
+R1 a 0 100Meg
+C1 a 0 159.155p
+E1 b 0 a 0 1
+Ro b out 50
+.ends
+.ac dec 50 100 1Meg
+.options reltol=1e-6 abstol=1e-13 vntol=1e-8 chgtol=1e-16
+.end

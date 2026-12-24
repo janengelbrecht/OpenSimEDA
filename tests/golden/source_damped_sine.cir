@@ -1,0 +1,6 @@
+* source_damped_sine
+V1 a 0 SINE(0 1 1k .5m 500)
+R1 a 0 1k
+.tran 0 5m 0 1u
+.options reltol=1e-6 abstol=1e-13 vntol=1e-8 chgtol=1e-16
+.end

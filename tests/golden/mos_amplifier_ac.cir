@@ -1,0 +1,10 @@
+* mos_amplifier_ac
+Vdd p 0 10
+Vg g 0 2 AC 1
+Rg g x 10k
+Rd p d 5k
+M1 d x 0 0 MN W=10u L=1u
+.model MN NMOS(Level=1 Vto=1 Kp=200u Lambda=.01 Gamma=.4 Phi=.7 Cgso=.2n Cgdo=.2n)
+.ac dec 30 1k 1G
+.options reltol=1e-6 abstol=1e-13 vntol=1e-8 chgtol=1e-16
+.end
