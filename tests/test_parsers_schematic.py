@@ -22,7 +22,7 @@ from core.models import (
 from core.symbols import BUILTIN_SYMBOLS, make_box_symbol
 from io_parsers import ltspice, qspice
 from io_parsers.common import ExportResult, ImportResult, ParseError
-from io_parsers.formats import FORMATS, export_file, format_of, import_file
+from io_parsers.formats import FORMATS, FileFormat, export_file, format_of, import_file
 from tests.conftest import RunNgspice
 
 LTSPICE = """Version 4.1
@@ -171,6 +171,21 @@ def test_built_in_parts_in_all_orientations(tmp_path: Path, read: Reader, export
     for part in again.components.values():
         names = [net.name.lower() if (net := nets.net_at(position)) else "" for _, position in part.pin_positions()]
         assert all(name.startswith(f"n_{part.reference.lower()}_") for name in names), part.reference
+
+
+@pytest.mark.parametrize("kind", [item for item in FORMATS if item.export is not None], ids=lambda item: item.name)
+def test_another_case_of_the_suffix_renames_the_drawing_only(tmp_path: Path, kind: FileFormat) -> None:
+    sheet = Schematic("Main")
+    sheet.place(BUILTIN_SYMBOLS["function_generator"], Point(0, 0))
+    sheet.place(BUILTIN_SYMBOLS["resistor"], Point(200, 0))
+    project = Project.single(sheet)
+    usual, other = tmp_path / "usual", tmp_path / "other"
+    usual.mkdir()
+    other.mkdir()
+    export_file(project, usual / f"a{kind.suffixes[0]}", kind)
+    export_file(project, other / f"a{kind.suffixes[0].upper()}", kind)
+    contents = [{path.name.lower(): path.read_bytes() for path in folder.iterdir()} for folder in (usual, other)]
+    assert contents[0] == contents[1]
 
 
 @BOTH
