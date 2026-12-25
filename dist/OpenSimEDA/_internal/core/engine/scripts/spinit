@@ -1,0 +1,4 @@
+* OpenSimEDA start-up file for ngspice. Code models are loaded by the engine.
+alias exit quit
+set x11lineararcs
+unset osdi_enabled
