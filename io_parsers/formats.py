@@ -117,6 +117,7 @@ def export_file(project: Project, path: Path, kind: FileFormat | None = None) ->
     result = kind.export(project, path.stem)
     result.diagnostics += lost
     if path.name not in result.files:  # another suffix or case than the usual
-        first = next(iter(result.files))
-        result.files = {path.name if name == first else name: data for name, data in result.files.items()}
+        usual = path.stem + kind.suffixes[0]
+        main = usual if usual in result.files else next(iter(result.files))  # symbols may come before the drawing
+        result.files = {path.name if name == main else name: data for name, data in result.files.items()}
     return result.write(path.parent), result
