@@ -114,6 +114,16 @@ Denne kommando laver en mappe med programmet og dets egen Python. Den kan køre 
 .\.venv\Scripts\python.exe -m tools.build_portable C:\Temp\OpenSimEDA-Portable
 ```
 
+### EXE-fil
+
+Denne kommando laver `dist/OpenSimEDA/OpenSimEDA.exe`, som kører uden Python. Det tager 3-4 minutter og kræver `python -m pip install pyinstaller`.
+
+```powershell
+python -m PyInstaller --noconfirm tools/opensimeda.spec
+```
+
+EXE-filen skal blive sammen med mappen `_internal`. `OpenSimEDA-cli.exe` er til terminalen, fx `OpenSimEDA-cli.exe -b kredsløb.cir`.
+
 ### Linux
 
 Programmet er skrevet, så det kan bruge systemets egen `libngspice`, men det er **ikke afprøvet**. Installér ngspice som delt bibliotek med distributionens pakkesystem, og følg trinnene ovenfor med `.venv/bin/python`. Findes biblioteket ikke af sig selv, så angiv stien i miljøvariablen `NGSPICE_LIBRARY`.
