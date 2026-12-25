@@ -1,0 +1,11 @@
+07_mosfet_switch
+VDD vdd 0 DC 12
+VG gate 0 PULSE(0 10 10u 100n 100n 40u 100u)
+R1 vdd drain 100
+M1 drain gate 0 0 NSW
+.model NSW NMOS(LEVEL=1 VTO=2 KP=0.5)
+.tran 100n 300u
+.meas tran off MAX V(drain)
+.meas tran on FIND V(drain) AT=30u
+* Transistor as a switch: 12 V when off, and a few hundredths of a volt when on
+.end

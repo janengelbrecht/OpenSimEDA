@@ -1,0 +1,1230 @@
+{
+ "format": "opensimeda-project",
+ "version": 1,
+ "root": "06_astable_multivibrator",
+ "library_paths": [
+  "C:\\Users\\janth\\Desktop\\Spice\\examples\\qspice"
+ ],
+ "scripts": {},
+ "sheets": [
+  {
+   "name": "06_astable_multivibrator",
+   "symbols": {
+    "ground": {
+     "name": "ground",
+     "prefix": "",
+     "kind": "ground",
+     "description": "Ground, node 0",
+     "category": "Sources",
+     "default_value": "",
+     "default_params": {},
+     "spice_template": "",
+     "reference_prefix": "GND",
+     "models": {},
+     "behavior": "",
+     "pins": [
+      {
+       "number": 1,
+       "name": "0",
+       "at": [
+        0,
+        0
+       ],
+       "type": "passive"
+      }
+     ],
+     "graphics": [
+      {
+       "kind": "polyline",
+       "points": [
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         10
+        ]
+       ],
+       "text": "",
+       "filled": false
+      },
+      {
+       "kind": "polyline",
+       "points": [
+        [
+         -10,
+         10
+        ],
+        [
+         10,
+         10
+        ]
+       ],
+       "text": "",
+       "filled": false
+      },
+      {
+       "kind": "polyline",
+       "points": [
+        [
+         -6,
+         14
+        ],
+        [
+         6,
+         14
+        ]
+       ],
+       "text": "",
+       "filled": false
+      },
+      {
+       "kind": "polyline",
+       "points": [
+        [
+         -2,
+         18
+        ],
+        [
+         2,
+         18
+        ]
+       ],
+       "text": "",
+       "filled": false
+      }
+     ]
+    },
+    "voltage": {
+     "name": "voltage",
+     "prefix": "V",
+     "kind": "device",
+     "description": "Voltage source",
+     "category": "QSPICE",
+     "default_value": "",
+     "default_params": {},
+     "spice_template": "",
+     "reference_prefix": "",
+     "models": {},
+     "behavior": "",
+     "pins": [
+      {
+       "number": 1,
+       "name": "+",
+       "at": [
+        0,
+        -30
+       ],
+       "type": "passive"
+      },
+      {
+       "number": 2,
+       "name": "-",
+       "at": [
+        0,
+        30
+       ],
+       "type": "passive"
+      }
+     ],
+     "graphics": [
+      {
+       "kind": "polyline",
+       "points": [
+        [
+         0,
+         -30
+        ],
+        [
+         0,
+         -20
+        ]
+       ],
+       "text": "",
+       "filled": false
+      },
+      {
+       "kind": "polyline",
+       "points": [
+        [
+         0,
+         20
+        ],
+        [
+         0,
+         30
+        ]
+       ],
+       "text": "",
+       "filled": false
+      },
+      {
+       "kind": "ellipse",
+       "points": [
+        [
+         -20,
+         -20
+        ],
+        [
+         20,
+         20
+        ]
+       ],
+       "text": "",
+       "filled": false
+      },
+      {
+       "kind": "polyline",
+       "points": [
+        [
+         -4,
+         -9
+        ],
+        [
+         4,
+         -9
+        ]
+       ],
+       "text": "",
+       "filled": false
+      },
+      {
+       "kind": "polyline",
+       "points": [
+        [
+         0,
+         -13
+        ],
+        [
+         0,
+         -5
+        ]
+       ],
+       "text": "",
+       "filled": false
+      },
+      {
+       "kind": "polyline",
+       "points": [
+        [
+         -4,
+         9
+        ],
+        [
+         4,
+         9
+        ]
+       ],
+       "text": "",
+       "filled": false
+      }
+     ]
+    },
+    "resistor": {
+     "name": "resistor",
+     "prefix": "R",
+     "kind": "device",
+     "description": "Resistor",
+     "category": "QSPICE",
+     "default_value": "",
+     "default_params": {},
+     "spice_template": "",
+     "reference_prefix": "",
+     "models": {},
+     "behavior": "",
+     "pins": [
+      {
+       "number": 1,
+       "name": "1",
+       "at": [
+        0,
+        -30
+       ],
+       "type": "passive"
+      },
+      {
+       "number": 2,
+       "name": "2",
+       "at": [
+        0,
+        30
+       ],
+       "type": "passive"
+      }
+     ],
+     "graphics": [
+      {
+       "kind": "polyline",
+       "points": [
+        [
+         0,
+         -30
+        ],
+        [
+         0,
+         -20
+        ]
+       ],
+       "text": "",
+       "filled": false
+      },
+      {
+       "kind": "polyline",
+       "points": [
+        [
+         0,
+         -20
+        ],
+        [
+         8,
+         -17
+        ]
+       ],
+       "text": "",
+       "filled": false
+      },
+      {
+       "kind": "polyline",
+       "points": [
+        [
+         8,
+         -17
+        ],
+        [
+         -8,
+         -10
+        ]
+       ],
+       "text": "",
+       "filled": false
+      },
+      {
+       "kind": "polyline",
+       "points": [
+        [
+         -8,
+         -10
+        ],
+        [
+         8,
+         -3
+        ]
+       ],
+       "text": "",
+       "filled": false
+      },
+      {
+       "kind": "polyline",
+       "points": [
+        [
+         8,
+         -3
+        ],
+        [
+         -8,
+         4
+        ]
+       ],
+       "text": "",
+       "filled": false
+      },
+      {
+       "kind": "polyline",
+       "points": [
+        [
+         -8,
+         4
+        ],
+        [
+         8,
+         11
+        ]
+       ],
+       "text": "",
+       "filled": false
+      },
+      {
+       "kind": "polyline",
+       "points": [
+        [
+         8,
+         11
+        ],
+        [
+         -8,
+         17
+        ]
+       ],
+       "text": "",
+       "filled": false
+      },
+      {
+       "kind": "polyline",
+       "points": [
+        [
+         -8,
+         17
+        ],
+        [
+         0,
+         20
+        ]
+       ],
+       "text": "",
+       "filled": false
+      },
+      {
+       "kind": "polyline",
+       "points": [
+        [
+         0,
+         20
+        ],
+        [
+         0,
+         30
+        ]
+       ],
+       "text": "",
+       "filled": false
+      }
+     ]
+    },
+    "capacitor": {
+     "name": "capacitor",
+     "prefix": "C",
+     "kind": "device",
+     "description": "Capacitor",
+     "category": "QSPICE",
+     "default_value": "",
+     "default_params": {},
+     "spice_template": "",
+     "reference_prefix": "",
+     "models": {},
+     "behavior": "",
+     "pins": [
+      {
+       "number": 1,
+       "name": "1",
+       "at": [
+        0,
+        -30
+       ],
+       "type": "passive"
+      },
+      {
+       "number": 2,
+       "name": "2",
+       "at": [
+        0,
+        30
+       ],
+       "type": "passive"
+      }
+     ],
+     "graphics": [
+      {
+       "kind": "polyline",
+       "points": [
+        [
+         0,
+         -30
+        ],
+        [
+         0,
+         -4
+        ]
+       ],
+       "text": "",
+       "filled": false
+      },
+      {
+       "kind": "polyline",
+       "points": [
+        [
+         -12,
+         -4
+        ],
+        [
+         12,
+         -4
+        ]
+       ],
+       "text": "",
+       "filled": false
+      },
+      {
+       "kind": "polyline",
+       "points": [
+        [
+         -12,
+         4
+        ],
+        [
+         12,
+         4
+        ]
+       ],
+       "text": "",
+       "filled": false
+      },
+      {
+       "kind": "polyline",
+       "points": [
+        [
+         0,
+         4
+        ],
+        [
+         0,
+         30
+        ]
+       ],
+       "text": "",
+       "filled": false
+      }
+     ]
+    },
+    "npn": {
+     "name": "npn",
+     "prefix": "Q",
+     "kind": "device",
+     "description": "NPN bipolar transistor",
+     "category": "QSPICE",
+     "default_value": "",
+     "default_params": {},
+     "spice_template": "",
+     "reference_prefix": "",
+     "models": {},
+     "behavior": "",
+     "pins": [
+      {
+       "number": 1,
+       "name": "C",
+       "at": [
+        20,
+        -30
+       ],
+       "type": "passive"
+      },
+      {
+       "number": 2,
+       "name": "B",
+       "at": [
+        -20,
+        0
+       ],
+       "type": "passive"
+      },
+      {
+       "number": 3,
+       "name": "E",
+       "at": [
+        20,
+        30
+       ],
+       "type": "passive"
+      }
+     ],
+     "graphics": [
+      {
+       "kind": "polyline",
+       "points": [
+        [
+         -20,
+         0
+        ],
+        [
+         0,
+         0
+        ]
+       ],
+       "text": "",
+       "filled": false
+      },
+      {
+       "kind": "polyline",
+       "points": [
+        [
+         0,
+         -16
+        ],
+        [
+         0,
+         16
+        ]
+       ],
+       "text": "",
+       "filled": false
+      },
+      {
+       "kind": "polyline",
+       "points": [
+        [
+         0,
+         -7
+        ],
+        [
+         20,
+         -20
+        ]
+       ],
+       "text": "",
+       "filled": false
+      },
+      {
+       "kind": "polyline",
+       "points": [
+        [
+         20,
+         -20
+        ],
+        [
+         20,
+         -30
+        ]
+       ],
+       "text": "",
+       "filled": false
+      },
+      {
+       "kind": "polyline",
+       "points": [
+        [
+         0,
+         7
+        ],
+        [
+         20,
+         20
+        ]
+       ],
+       "text": "",
+       "filled": false
+      },
+      {
+       "kind": "polyline",
+       "points": [
+        [
+         20,
+         20
+        ],
+        [
+         20,
+         30
+        ]
+       ],
+       "text": "",
+       "filled": false
+      },
+      {
+       "kind": "polyline",
+       "points": [
+        [
+         20,
+         20
+        ],
+        [
+         11,
+         19
+        ]
+       ],
+       "text": "",
+       "filled": false
+      },
+      {
+       "kind": "polyline",
+       "points": [
+        [
+         11,
+         19
+        ],
+        [
+         15,
+         12
+        ]
+       ],
+       "text": "",
+       "filled": false
+      },
+      {
+       "kind": "polyline",
+       "points": [
+        [
+         15,
+         12
+        ],
+        [
+         20,
+         20
+        ]
+       ],
+       "text": "",
+       "filled": false
+      }
+     ]
+    }
+   },
+   "components": [
+    {
+     "id": "72c8652a57ec484491dff6d5decb5d29",
+     "symbol": "ground",
+     "reference": "GND1",
+     "at": [
+      40,
+      -240
+     ],
+     "rotation": 0,
+     "mirrored": false,
+     "value": "",
+     "params": {},
+     "attributes": {},
+     "sheet": "",
+     "enabled": true
+    },
+    {
+     "id": "e48010afebbd4dcc84017197f4ff9d97",
+     "symbol": "ground",
+     "reference": "GND2",
+     "at": [
+      20,
+      400
+     ],
+     "rotation": 0,
+     "mirrored": false,
+     "value": "",
+     "params": {},
+     "attributes": {},
+     "sheet": "",
+     "enabled": true
+    },
+    {
+     "id": "4e1ce66053b743e8bf95ad58e6f9245b",
+     "symbol": "ground",
+     "reference": "GND3",
+     "at": [
+      160,
+      280
+     ],
+     "rotation": 0,
+     "mirrored": false,
+     "value": "",
+     "params": {},
+     "attributes": {},
+     "sheet": "",
+     "enabled": true
+    },
+    {
+     "id": "3e15132a9a41407c806c559f5f9f60c8",
+     "symbol": "voltage",
+     "reference": "VCC",
+     "at": [
+      40,
+      -290
+     ],
+     "rotation": 0,
+     "mirrored": false,
+     "value": "DC 5",
+     "params": {},
+     "attributes": {
+      "_qspice": "{\"scale\":\"1/10\",\"state\":0,\"is_diagonal\":false,\"symbol\":\"ÿØÿÛ«symbol voltage\\n  «type: V»\\n  «description: Voltage source»\\n  «shorted pins: false»\\n  «text (250,250) 1 7 0 0x1000000 -1 -1 \\\"VCC\\\"»\\n  «text (250,150) 1 7 0 0x1000000 -1 -1 \\\"DC 5\\\"»\\n  «line (0,300) (0,200) 0 0 0x1000000 -1 -1»\\n  «line (0,-200) (0,-300) 0 0 0x1000000 -1 -1»\\n  «ellipse (-200,200) (200,-200) 0 0 0 0x1000000 0x4000000 -1 -1»\\n  «line (-40,90) (40,90) 0 0 0x1000000 -1 -1»\\n  «line (0,130) (0,50) 0 0 0x1000000 -1 -1»\\n  «line (-40,-90) (40,-90) 0 0 0x1000000 -1 -1»\\n  «pin (0,300) (0,0) 1 0 0 0x0 -1 \\\"+\\\"»\\n  «pin (0,-300) (0,0) 1 0 0 0x0 -1 \\\"-\\\"»\\n»\\n\",\"reference\":\"VCC\",\"value\":\"DC 5\",\"params\":{},\"enabled\":true}"
+     },
+     "sheet": "",
+     "enabled": true
+    },
+    {
+     "id": "861b194b51114e7d83625f0e92bade18",
+     "symbol": "resistor",
+     "reference": "R1",
+     "at": [
+      20,
+      120
+     ],
+     "rotation": 0,
+     "mirrored": false,
+     "value": "1k",
+     "params": {},
+     "attributes": {
+      "_qspice": "{\"scale\":\"1/10\",\"state\":0,\"is_diagonal\":false,\"symbol\":\"ÿØÿÛ«symbol resistor\\n  «type: R»\\n  «description: Resistor»\\n  «shorted pins: false»\\n  «text (130,250) 1 7 0 0x1000000 -1 -1 \\\"R1\\\"»\\n  «text (130,150) 1 7 0 0x1000000 -1 -1 \\\"1k\\\"»\\n  «line (0,300) (0,200) 0 0 0x1000000 -1 -1»\\n  «line (0,200) (80,170) 0 0 0x1000000 -1 -1»\\n  «line (80,170) (-80,100) 0 0 0x1000000 -1 -1»\\n  «line (-80,100) (80,30) 0 0 0x1000000 -1 -1»\\n  «line (80,30) (-80,-40) 0 0 0x1000000 -1 -1»\\n  «line (-80,-40) (80,-110) 0 0 0x1000000 -1 -1»\\n  «line (80,-110) (-80,-170) 0 0 0x1000000 -1 -1»\\n  «line (-80,-170) (0,-200) 0 0 0x1000000 -1 -1»\\n  «line (0,-200) (0,-300) 0 0 0x1000000 -1 -1»\\n  «pin (0,300) (0,0) 1 0 0 0x0 -1 \\\"1\\\"»\\n  «pin (0,-300) (0,0) 1 0 0 0x0 -1 \\\"2\\\"»\\n»\\n\",\"reference\":\"R1\",\"value\":\"1k\",\"params\":{},\"enabled\":true}"
+     },
+     "sheet": "",
+     "enabled": true
+    },
+    {
+     "id": "65f1cb22cb0c4aafacb37b18a6b69a88",
+     "symbol": "resistor",
+     "reference": "R2",
+     "at": [
+      120,
+      120
+     ],
+     "rotation": 0,
+     "mirrored": false,
+     "value": "47k",
+     "params": {},
+     "attributes": {
+      "_qspice": "{\"scale\":\"1/10\",\"state\":0,\"is_diagonal\":false,\"symbol\":\"ÿØÿÛ«symbol resistor\\n  «type: R»\\n  «description: Resistor»\\n  «shorted pins: false»\\n  «text (130,250) 1 7 0 0x1000000 -1 -1 \\\"R2\\\"»\\n  «text (130,150) 1 7 0 0x1000000 -1 -1 \\\"47k\\\"»\\n  «line (0,300) (0,200) 0 0 0x1000000 -1 -1»\\n  «line (0,200) (80,170) 0 0 0x1000000 -1 -1»\\n  «line (80,170) (-80,100) 0 0 0x1000000 -1 -1»\\n  «line (-80,100) (80,30) 0 0 0x1000000 -1 -1»\\n  «line (80,30) (-80,-40) 0 0 0x1000000 -1 -1»\\n  «line (-80,-40) (80,-110) 0 0 0x1000000 -1 -1»\\n  «line (80,-110) (-80,-170) 0 0 0x1000000 -1 -1»\\n  «line (-80,-170) (0,-200) 0 0 0x1000000 -1 -1»\\n  «line (0,-200) (0,-300) 0 0 0x1000000 -1 -1»\\n  «pin (0,300) (0,0) 1 0 0 0x0 -1 \\\"1\\\"»\\n  «pin (0,-300) (0,0) 1 0 0 0x0 -1 \\\"2\\\"»\\n»\\n\",\"reference\":\"R2\",\"value\":\"47k\",\"params\":{},\"enabled\":true}"
+     },
+     "sheet": "",
+     "enabled": true
+    },
+    {
+     "id": "7a44a96217d64ec28db318811b658869",
+     "symbol": "resistor",
+     "reference": "R3",
+     "at": [
+      -100,
+      120
+     ],
+     "rotation": 0,
+     "mirrored": false,
+     "value": "47k",
+     "params": {},
+     "attributes": {
+      "_qspice": "{\"scale\":\"1/10\",\"state\":0,\"is_diagonal\":false,\"symbol\":\"ÿØÿÛ«symbol resistor\\n  «type: R»\\n  «description: Resistor»\\n  «shorted pins: false»\\n  «text (130,250) 1 7 0 0x1000000 -1 -1 \\\"R3\\\"»\\n  «text (130,150) 1 7 0 0x1000000 -1 -1 \\\"47k\\\"»\\n  «line (0,300) (0,200) 0 0 0x1000000 -1 -1»\\n  «line (0,200) (80,170) 0 0 0x1000000 -1 -1»\\n  «line (80,170) (-80,100) 0 0 0x1000000 -1 -1»\\n  «line (-80,100) (80,30) 0 0 0x1000000 -1 -1»\\n  «line (80,30) (-80,-40) 0 0 0x1000000 -1 -1»\\n  «line (-80,-40) (80,-110) 0 0 0x1000000 -1 -1»\\n  «line (80,-110) (-80,-170) 0 0 0x1000000 -1 -1»\\n  «line (-80,-170) (0,-200) 0 0 0x1000000 -1 -1»\\n  «line (0,-200) (0,-300) 0 0 0x1000000 -1 -1»\\n  «pin (0,300) (0,0) 1 0 0 0x0 -1 \\\"1\\\"»\\n  «pin (0,-300) (0,0) 1 0 0 0x0 -1 \\\"2\\\"»\\n»\\n\",\"reference\":\"R3\",\"value\":\"47k\",\"params\":{},\"enabled\":true}"
+     },
+     "sheet": "",
+     "enabled": true
+    },
+    {
+     "id": "9fddfc466d77494193e65635847f23f6",
+     "symbol": "resistor",
+     "reference": "R4",
+     "at": [
+      240,
+      120
+     ],
+     "rotation": 0,
+     "mirrored": false,
+     "value": "1k",
+     "params": {},
+     "attributes": {
+      "_qspice": "{\"scale\":\"1/10\",\"state\":0,\"is_diagonal\":false,\"symbol\":\"ÿØÿÛ«symbol resistor\\n  «type: R»\\n  «description: Resistor»\\n  «shorted pins: false»\\n  «text (130,250) 1 7 0 0x1000000 -1 -1 \\\"R4\\\"»\\n  «text (130,150) 1 7 0 0x1000000 -1 -1 \\\"1k\\\"»\\n  «line (0,300) (0,200) 0 0 0x1000000 -1 -1»\\n  «line (0,200) (80,170) 0 0 0x1000000 -1 -1»\\n  «line (80,170) (-80,100) 0 0 0x1000000 -1 -1»\\n  «line (-80,100) (80,30) 0 0 0x1000000 -1 -1»\\n  «line (80,30) (-80,-40) 0 0 0x1000000 -1 -1»\\n  «line (-80,-40) (80,-110) 0 0 0x1000000 -1 -1»\\n  «line (80,-110) (-80,-170) 0 0 0x1000000 -1 -1»\\n  «line (-80,-170) (0,-200) 0 0 0x1000000 -1 -1»\\n  «line (0,-200) (0,-300) 0 0 0x1000000 -1 -1»\\n  «pin (0,300) (0,0) 1 0 0 0x0 -1 \\\"1\\\"»\\n  «pin (0,-300) (0,0) 1 0 0 0x0 -1 \\\"2\\\"»\\n»\\n\",\"reference\":\"R4\",\"value\":\"1k\",\"params\":{},\"enabled\":true}"
+     },
+     "sheet": "",
+     "enabled": true
+    },
+    {
+     "id": "c09e034d4424496596a629ab33abc9aa",
+     "symbol": "capacitor",
+     "reference": "C1",
+     "at": [
+      50,
+      230
+     ],
+     "rotation": 270,
+     "mirrored": false,
+     "value": "10n",
+     "params": {},
+     "attributes": {
+      "_qspice": "{\"scale\":\"1/10\",\"state\":0,\"is_diagonal\":false,\"symbol\":\"ÿØÿÛ«symbol capacitor\\n  «type: C»\\n  «description: Capacitor»\\n  «shorted pins: false»\\n  «text (170,250) 1 7 0 0x1000000 -1 -1 \\\"C1\\\"»\\n  «text (170,150) 1 7 0 0x1000000 -1 -1 \\\"10n\\\"»\\n  «line (0,300) (0,40) 0 0 0x1000000 -1 -1»\\n  «line (-120,40) (120,40) 0 0 0x1000000 -1 -1»\\n  «line (-120,-40) (120,-40) 0 0 0x1000000 -1 -1»\\n  «line (0,-40) (0,-300) 0 0 0x1000000 -1 -1»\\n  «pin (0,300) (0,0) 1 0 0 0x0 -1 \\\"1\\\"»\\n  «pin (0,-300) (0,0) 1 0 0 0x0 -1 \\\"2\\\"»\\n»\\n\",\"reference\":\"C1\",\"value\":\"10n\",\"params\":{},\"enabled\":true}"
+     },
+     "sheet": "",
+     "enabled": true
+    },
+    {
+     "id": "d0e8243345a44e9fa525d06393ed048d",
+     "symbol": "capacitor",
+     "reference": "C2",
+     "at": [
+      130,
+      380
+     ],
+     "rotation": 90,
+     "mirrored": false,
+     "value": "10n",
+     "params": {},
+     "attributes": {
+      "_qspice": "{\"scale\":\"1/10\",\"state\":0,\"is_diagonal\":false,\"symbol\":\"ÿØÿÛ«symbol capacitor\\n  «type: C»\\n  «description: Capacitor»\\n  «shorted pins: false»\\n  «text (170,250) 1 7 0 0x1000000 -1 -1 \\\"C2\\\"»\\n  «text (170,150) 1 7 0 0x1000000 -1 -1 \\\"10n\\\"»\\n  «line (0,300) (0,40) 0 0 0x1000000 -1 -1»\\n  «line (-120,40) (120,40) 0 0 0x1000000 -1 -1»\\n  «line (-120,-40) (120,-40) 0 0 0x1000000 -1 -1»\\n  «line (0,-40) (0,-300) 0 0 0x1000000 -1 -1»\\n  «pin (0,300) (0,0) 1 0 0 0x0 -1 \\\"1\\\"»\\n  «pin (0,-300) (0,0) 1 0 0 0x0 -1 \\\"2\\\"»\\n»\\n\",\"reference\":\"C2\",\"value\":\"10n\",\"params\":{},\"enabled\":true}"
+     },
+     "sheet": "",
+     "enabled": true
+    },
+    {
+     "id": "f788385c3f754b92a6d67caf4fc77bc1",
+     "symbol": "npn",
+     "reference": "Q1",
+     "at": [
+      0,
+      320
+     ],
+     "rotation": 0,
+     "mirrored": false,
+     "value": "QN",
+     "params": {},
+     "attributes": {
+      "_qspice": "{\"scale\":\"1/10\",\"state\":0,\"is_diagonal\":false,\"symbol\":\"ÿØÿÛ«symbol npn\\n  «type: QN»\\n  «description: NPN bipolar transistor»\\n  «shorted pins: false»\\n  «text (250,250) 1 7 0 0x1000000 -1 -1 \\\"Q1\\\"»\\n  «text (250,150) 1 7 0 0x1000000 -1 -1 \\\"QN\\\"»\\n  «line (-200,0) (0,0) 0 0 0x1000000 -1 -1»\\n  «line (0,160) (0,-160) 0 0 0x1000000 -1 -1»\\n  «line (0,70) (200,200) 0 0 0x1000000 -1 -1»\\n  «line (200,200) (200,300) 0 0 0x1000000 -1 -1»\\n  «line (0,-70) (200,-200) 0 0 0x1000000 -1 -1»\\n  «line (200,-200) (200,-300) 0 0 0x1000000 -1 -1»\\n  «line (200,-200) (110,-190) 0 0 0x1000000 -1 -1»\\n  «line (110,-190) (150,-120) 0 0 0x1000000 -1 -1»\\n  «line (150,-120) (200,-200) 0 0 0x1000000 -1 -1»\\n  «pin (200,300) (0,0) 1 0 0 0x0 -1 \\\"C\\\"»\\n  «pin (-200,0) (0,0) 1 0 0 0x0 -1 \\\"B\\\"»\\n  «pin (200,-300) (0,0) 1 0 0 0x0 -1 \\\"E\\\"»\\n»\\n\",\"reference\":\"Q1\",\"value\":\"QN\",\"params\":{},\"enabled\":true}"
+     },
+     "sheet": "",
+     "enabled": true
+    },
+    {
+     "id": "a696819477024aa989ea55d83229377a",
+     "symbol": "npn",
+     "reference": "Q2",
+     "at": [
+      140,
+      230
+     ],
+     "rotation": 0,
+     "mirrored": false,
+     "value": "QN",
+     "params": {},
+     "attributes": {
+      "_qspice": "{\"scale\":\"1/10\",\"state\":0,\"is_diagonal\":false,\"symbol\":\"ÿØÿÛ«symbol npn\\n  «type: QN»\\n  «description: NPN bipolar transistor»\\n  «shorted pins: false»\\n  «text (250,250) 1 7 0 0x1000000 -1 -1 \\\"Q2\\\"»\\n  «text (250,150) 1 7 0 0x1000000 -1 -1 \\\"QN\\\"»\\n  «line (-200,0) (0,0) 0 0 0x1000000 -1 -1»\\n  «line (0,160) (0,-160) 0 0 0x1000000 -1 -1»\\n  «line (0,70) (200,200) 0 0 0x1000000 -1 -1»\\n  «line (200,200) (200,300) 0 0 0x1000000 -1 -1»\\n  «line (0,-70) (200,-200) 0 0 0x1000000 -1 -1»\\n  «line (200,-200) (200,-300) 0 0 0x1000000 -1 -1»\\n  «line (200,-200) (110,-190) 0 0 0x1000000 -1 -1»\\n  «line (110,-190) (150,-120) 0 0 0x1000000 -1 -1»\\n  «line (150,-120) (200,-200) 0 0 0x1000000 -1 -1»\\n  «pin (200,300) (0,0) 1 0 0 0x0 -1 \\\"C\\\"»\\n  «pin (-200,0) (0,0) 1 0 0 0x0 -1 \\\"B\\\"»\\n  «pin (200,-300) (0,0) 1 0 0 0x0 -1 \\\"E\\\"»\\n»\\n\",\"reference\":\"Q2\",\"value\":\"QN\",\"params\":{},\"enabled\":true}"
+     },
+     "sheet": "",
+     "enabled": true
+    }
+   ],
+   "wires": [
+    {
+     "id": "ba0045b5e0344d428a1a1d2f3a6ea42e",
+     "start": [
+      40,
+      -340
+     ],
+     "end": [
+      40,
+      -320
+     ]
+    },
+    {
+     "id": "5ddf74baf6e24373aada476caaa65dbc",
+     "start": [
+      40,
+      -260
+     ],
+     "end": [
+      40,
+      -240
+     ]
+    },
+    {
+     "id": "be9ed93611b24642bcd8418b2970baf9",
+     "start": [
+      20,
+      70
+     ],
+     "end": [
+      20,
+      90
+     ]
+    },
+    {
+     "id": "86fff48152494b81b18ca1e6588c5f8b",
+     "start": [
+      20,
+      150
+     ],
+     "end": [
+      20,
+      290
+     ]
+    },
+    {
+     "id": "d3406652e49c4060ab3abe26babfe450",
+     "start": [
+      20,
+      350
+     ],
+     "end": [
+      20,
+      400
+     ]
+    },
+    {
+     "id": "745e9e21e470492193954e0c7bfd30fe",
+     "start": [
+      120,
+      70
+     ],
+     "end": [
+      120,
+      90
+     ]
+    },
+    {
+     "id": "58de5eceb084424688e65ecdc757ee1c",
+     "start": [
+      120,
+      150
+     ],
+     "end": [
+      120,
+      230
+     ]
+    },
+    {
+     "id": "22a536d40a524b75bbc0b19fedb6a144",
+     "start": [
+      -100,
+      70
+     ],
+     "end": [
+      -100,
+      90
+     ]
+    },
+    {
+     "id": "3fddc070f32447a8950f554becc37440",
+     "start": [
+      -100,
+      150
+     ],
+     "end": [
+      -100,
+      320
+     ]
+    },
+    {
+     "id": "73504fdc55da4cb299831f15046252d6",
+     "start": [
+      240,
+      70
+     ],
+     "end": [
+      240,
+      90
+     ]
+    },
+    {
+     "id": "1355f12d6e6c4a7caf1f6f8928dbbb16",
+     "start": [
+      240,
+      150
+     ],
+     "end": [
+      240,
+      200
+     ]
+    },
+    {
+     "id": "6aabd05b7e9f487ba3f3ac4c33412e3a",
+     "start": [
+      160,
+      260
+     ],
+     "end": [
+      160,
+      280
+     ]
+    },
+    {
+     "id": "5a4531ac278e4eb19f77f1e5d1183c4a",
+     "start": [
+      80,
+      230
+     ],
+     "end": [
+      120,
+      230
+     ]
+    },
+    {
+     "id": "a0aa56e1c8a24d96b7a34e970fc495f1",
+     "start": [
+      -100,
+      320
+     ],
+     "end": [
+      -20,
+      320
+     ]
+    },
+    {
+     "id": "c0c6b24494b445a086a9f644cfd61fe5",
+     "start": [
+      160,
+      200
+     ],
+     "end": [
+      240,
+      200
+     ]
+    },
+    {
+     "id": "ab87dbaedc4c4ebe9d89694e486f4510",
+     "start": [
+      -20,
+      380
+     ],
+     "end": [
+      100,
+      380
+     ]
+    },
+    {
+     "id": "484f3a779af348dbb16a1f90e256717c",
+     "start": [
+      160,
+      380
+     ],
+     "end": [
+      210,
+      380
+     ]
+    },
+    {
+     "id": "2afa41a4c5c94fecba5c546c63564938",
+     "start": [
+      210,
+      200
+     ],
+     "end": [
+      210,
+      380
+     ]
+    },
+    {
+     "id": "0bab944fa1854d2b9b90cdb6a9390bd8",
+     "start": [
+      -20,
+      320
+     ],
+     "end": [
+      -20,
+      380
+     ]
+    }
+   ],
+   "labels": [
+    {
+     "id": "9ccc4f1e551248e9a1ee1790753307f8",
+     "name": "vcc",
+     "at": [
+      40,
+      -340
+     ],
+     "port": null,
+     "attributes": {
+      "_qspice": "{\"scale\":\"1/10\",\"style\":[\"1\",\"7\"]}"
+     }
+    },
+    {
+     "id": "feffc91a31294dc5923445b038ce7b07",
+     "name": "vcc",
+     "at": [
+      20,
+      70
+     ],
+     "port": null,
+     "attributes": {
+      "_qspice": "{\"scale\":\"1/10\",\"style\":[\"1\",\"7\"]}"
+     }
+    },
+    {
+     "id": "01e112a059fd45a4a032cae45f7a6774",
+     "name": "vcc",
+     "at": [
+      120,
+      70
+     ],
+     "port": null,
+     "attributes": {
+      "_qspice": "{\"scale\":\"1/10\",\"style\":[\"1\",\"7\"]}"
+     }
+    },
+    {
+     "id": "d4be3c193e36420bbdcc29f7fd76ba66",
+     "name": "vcc",
+     "at": [
+      -100,
+      70
+     ],
+     "port": null,
+     "attributes": {
+      "_qspice": "{\"scale\":\"1/10\",\"style\":[\"1\",\"7\"]}"
+     }
+    },
+    {
+     "id": "8714a428cc53460588fd0a64de8b89b9",
+     "name": "vcc",
+     "at": [
+      240,
+      70
+     ],
+     "port": null,
+     "attributes": {
+      "_qspice": "{\"scale\":\"1/10\",\"style\":[\"1\",\"7\"]}"
+     }
+    },
+    {
+     "id": "0d9225ed4a3342088ea36cfd8358f0b6",
+     "name": "c1",
+     "at": [
+      20,
+      290
+     ],
+     "port": null,
+     "attributes": {
+      "_qspice": "{\"scale\":\"1/10\",\"style\":[\"1\",\"7\"]}"
+     }
+    },
+    {
+     "id": "f84d7cca25f048c5a1c7c96991851d26",
+     "name": "b2",
+     "at": [
+      120,
+      150
+     ],
+     "port": null,
+     "attributes": {
+      "_qspice": "{\"scale\":\"1/10\",\"style\":[\"1\",\"7\"]}"
+     }
+    },
+    {
+     "id": "436af0a016d64086b48d1fdf400a4ab3",
+     "name": "b1",
+     "at": [
+      -100,
+      320
+     ],
+     "port": null,
+     "attributes": {
+      "_qspice": "{\"scale\":\"1/10\",\"style\":[\"1\",\"7\"]}"
+     }
+    },
+    {
+     "id": "12aefcd0d7e5433aae6b62226739f2a9",
+     "name": "c2",
+     "at": [
+      240,
+      200
+     ],
+     "port": null,
+     "attributes": {
+      "_qspice": "{\"scale\":\"1/10\",\"style\":[\"1\",\"7\"]}"
+     }
+    }
+   ],
+   "texts": [
+    {
+     "id": "c17f7a2d0d8748588a76f6b9a4ba6c22",
+     "text": "Two transistors that take turns: the period is about 2 ln(2) R C = 651 us",
+     "at": [
+      -108,
+      460
+     ],
+     "kind": "comment",
+     "attributes": {
+      "_qspice": "{\"scale\":\"1/10\",\"item\":\"text (-1080,-4600) 1 7 1 0x1000000 -1 -1 \\\"Two transistors that take turns: the period is about 2 ln(2) R C = 651 us\\\"\",\"text\":\"Two transistors that take turns: the period is about 2 ln(2) R C = 651 us\",\"kind\":\"comment\"}"
+     }
+    },
+    {
+     "id": "6e07d97ba1f14d4587d2fef0891d60fc",
+     "text": ".model QN NPN(IS=1e-14 BF=200 VAF=100 CJE=8p CJC=4p TF=0.4n)\n.ic V(b1)=0 V(c1)=5\n.options method=gear reltol=1e-4\n.tran 1u 8m\n.meas tran period TRIG V(b1) VAL=-1 RISE=4 TARG V(b1) VAL=-1 RISE=5",
+     "at": [
+      -108,
+      490
+     ],
+     "kind": "directive",
+     "attributes": {
+      "_qspice": "{\"scale\":\"1/10\",\"item\":\"text (-1080,-4900) 1 7 0 0x1000000 -1 -1 \\\".model QN NPN(IS=1e-14 BF=200 VAF=100 CJE=8p CJC=4p TF=0.4n)\\\\n.ic V(b1)=0 V(c1)=5\\\\n.options method=gear reltol=1e-4\\\\n.tran 1u 8m\\\\n.meas tran period TRIG V(b1) VAL=-1 RISE=4 TARG V(b1) VAL=-1 RISE=5\\\"\",\"text\":\".model QN NPN(IS=1e-14 BF=200 VAF=100 CJE=8p CJC=4p TF=0.4n)\\n.ic V(b1)=0 V(c1)=5\\n.options method=gear reltol=1e-4\\n.tran 1u 8m\\n.meas tran period TRIG V(b1) VAL=-1 RISE=4 TARG V(b1) VAL=-1 RISE=5\",\"kind\":\"directive\"}"
+     }
+    }
+   ]
+  }
+ ]
+}

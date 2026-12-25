@@ -1,0 +1,10 @@
+02_rlc_resonance
+V1 in 0 DC 0 AC 1
+L1 in mid 1m
+C1 mid out 1u
+R1 out 0 10
+.ac dec 200 500 50k
+.meas ac peak MAX vm(out)
+.meas ac resonance WHEN vp(out)=0
+* Series resonance at 1/(2 pi sqrt(L C)) = 5.03 kHz, where all of the voltage is across R
+.end

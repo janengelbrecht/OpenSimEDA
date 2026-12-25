@@ -1,0 +1,11 @@
+** 08_diode_curve **
+*
+* The current through a diode grows by a factor of ten for each 60 mV
+* Netlist for NI Multisim
+*
+V1 a 0 DC 0
+D1 a 0 DX
+.model DX D(IS=1e-14)
+.dc V1 0.4 0.8 0.01
+.meas dc current FIND I(V1) AT=0.7
+.end

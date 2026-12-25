@@ -1,0 +1,465 @@
+{
+ "format": "opensimeda-project",
+ "version": 1,
+ "root": "08_diode_curve",
+ "library_paths": [],
+ "scripts": {},
+ "sheets": [
+  {
+   "name": "08_diode_curve",
+   "symbols": {
+    "voltage": {
+     "name": "voltage",
+     "prefix": "V",
+     "kind": "device",
+     "description": "Voltage source",
+     "category": "Sources",
+     "default_value": "DC 5",
+     "default_params": {},
+     "spice_template": "",
+     "reference_prefix": "",
+     "models": {},
+     "behavior": "",
+     "pins": [
+      {
+       "number": 1,
+       "name": "+",
+       "at": [
+        0,
+        -30
+       ],
+       "type": "passive"
+      },
+      {
+       "number": 2,
+       "name": "-",
+       "at": [
+        0,
+        30
+       ],
+       "type": "passive"
+      }
+     ],
+     "graphics": [
+      {
+       "kind": "polyline",
+       "points": [
+        [
+         0,
+         -30
+        ],
+        [
+         0,
+         -20
+        ]
+       ],
+       "text": "",
+       "filled": false
+      },
+      {
+       "kind": "polyline",
+       "points": [
+        [
+         0,
+         20
+        ],
+        [
+         0,
+         30
+        ]
+       ],
+       "text": "",
+       "filled": false
+      },
+      {
+       "kind": "ellipse",
+       "points": [
+        [
+         -20,
+         -20
+        ],
+        [
+         20,
+         20
+        ]
+       ],
+       "text": "",
+       "filled": false
+      },
+      {
+       "kind": "polyline",
+       "points": [
+        [
+         -4,
+         -9
+        ],
+        [
+         4,
+         -9
+        ]
+       ],
+       "text": "",
+       "filled": false
+      },
+      {
+       "kind": "polyline",
+       "points": [
+        [
+         0,
+         -13
+        ],
+        [
+         0,
+         -5
+        ]
+       ],
+       "text": "",
+       "filled": false
+      },
+      {
+       "kind": "polyline",
+       "points": [
+        [
+         -4,
+         9
+        ],
+        [
+         4,
+         9
+        ]
+       ],
+       "text": "",
+       "filled": false
+      }
+     ]
+    },
+    "diode": {
+     "name": "diode",
+     "prefix": "D",
+     "kind": "device",
+     "description": "Diode",
+     "category": "Diodes",
+     "default_value": "D_DEFAULT",
+     "default_params": {},
+     "spice_template": "",
+     "reference_prefix": "",
+     "models": {
+      "D_DEFAULT": ".model D_DEFAULT D(IS=1e-14 RS=0.1 CJO=1p)"
+     },
+     "behavior": "",
+     "pins": [
+      {
+       "number": 1,
+       "name": "A",
+       "at": [
+        0,
+        -30
+       ],
+       "type": "passive"
+      },
+      {
+       "number": 2,
+       "name": "K",
+       "at": [
+        0,
+        30
+       ],
+       "type": "passive"
+      }
+     ],
+     "graphics": [
+      {
+       "kind": "polyline",
+       "points": [
+        [
+         0,
+         -30
+        ],
+        [
+         0,
+         -8
+        ]
+       ],
+       "text": "",
+       "filled": false
+      },
+      {
+       "kind": "polyline",
+       "points": [
+        [
+         0,
+         8
+        ],
+        [
+         0,
+         30
+        ]
+       ],
+       "text": "",
+       "filled": false
+      },
+      {
+       "kind": "polyline",
+       "points": [
+        [
+         -10,
+         -8
+        ],
+        [
+         10,
+         -8
+        ],
+        [
+         0,
+         8
+        ],
+        [
+         -10,
+         -8
+        ]
+       ],
+       "text": "",
+       "filled": true
+      },
+      {
+       "kind": "polyline",
+       "points": [
+        [
+         -10,
+         8
+        ],
+        [
+         10,
+         8
+        ]
+       ],
+       "text": "",
+       "filled": false
+      }
+     ]
+    },
+    "ground": {
+     "name": "ground",
+     "prefix": "",
+     "kind": "ground",
+     "description": "Ground, node 0",
+     "category": "Sources",
+     "default_value": "",
+     "default_params": {},
+     "spice_template": "",
+     "reference_prefix": "GND",
+     "models": {},
+     "behavior": "",
+     "pins": [
+      {
+       "number": 1,
+       "name": "0",
+       "at": [
+        0,
+        0
+       ],
+       "type": "passive"
+      }
+     ],
+     "graphics": [
+      {
+       "kind": "polyline",
+       "points": [
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         10
+        ]
+       ],
+       "text": "",
+       "filled": false
+      },
+      {
+       "kind": "polyline",
+       "points": [
+        [
+         -10,
+         10
+        ],
+        [
+         10,
+         10
+        ]
+       ],
+       "text": "",
+       "filled": false
+      },
+      {
+       "kind": "polyline",
+       "points": [
+        [
+         -6,
+         14
+        ],
+        [
+         6,
+         14
+        ]
+       ],
+       "text": "",
+       "filled": false
+      },
+      {
+       "kind": "polyline",
+       "points": [
+        [
+         -2,
+         18
+        ],
+        [
+         2,
+         18
+        ]
+       ],
+       "text": "",
+       "filled": false
+      }
+     ]
+    }
+   },
+   "components": [
+    {
+     "id": "28f056e5ae1b4d00835fa5002e8c4be2",
+     "symbol": "voltage",
+     "reference": "V1",
+     "at": [
+      40,
+      90
+     ],
+     "rotation": 0,
+     "mirrored": false,
+     "value": "DC 0",
+     "params": {},
+     "attributes": {},
+     "sheet": "",
+     "enabled": true
+    },
+    {
+     "id": "09de2e7e485f441f9a81dc58b13fce49",
+     "symbol": "diode",
+     "reference": "D1",
+     "at": [
+      140,
+      90
+     ],
+     "rotation": 0,
+     "mirrored": false,
+     "value": "DX",
+     "params": {},
+     "attributes": {},
+     "sheet": "",
+     "enabled": true
+    },
+    {
+     "id": "44c3ea6f2c6048f0ac696e1d6ef6eda5",
+     "symbol": "ground",
+     "reference": "GND1",
+     "at": [
+      40,
+      140
+     ],
+     "rotation": 0,
+     "mirrored": false,
+     "value": "",
+     "params": {},
+     "attributes": {},
+     "sheet": "",
+     "enabled": true
+    },
+    {
+     "id": "367f0c8368f54787b5ef5b1f86e82f47",
+     "symbol": "ground",
+     "reference": "GND2",
+     "at": [
+      140,
+      140
+     ],
+     "rotation": 0,
+     "mirrored": false,
+     "value": "",
+     "params": {},
+     "attributes": {},
+     "sheet": "",
+     "enabled": true
+    }
+   ],
+   "wires": [
+    {
+     "id": "354598063fd84d3589ca368429779896",
+     "start": [
+      40,
+      120
+     ],
+     "end": [
+      40,
+      140
+     ]
+    },
+    {
+     "id": "79d9027ef1c1490ea8d2ca5d4f3365d8",
+     "start": [
+      140,
+      120
+     ],
+     "end": [
+      140,
+      140
+     ]
+    },
+    {
+     "id": "2db65e2918734c488f5178b6e76eb1fb",
+     "start": [
+      40,
+      60
+     ],
+     "end": [
+      140,
+      60
+     ]
+    }
+   ],
+   "labels": [
+    {
+     "id": "1722ed2b5eae453abe5def7c632b8934",
+     "name": "a",
+     "at": [
+      140,
+      60
+     ],
+     "port": null,
+     "attributes": {}
+    }
+   ],
+   "texts": [
+    {
+     "id": "74ee7a0782774108a0502d13fbc589ae",
+     "text": "The current through a diode grows by a factor of ten for each 60 mV",
+     "at": [
+      0,
+      220
+     ],
+     "kind": "comment",
+     "attributes": {}
+    },
+    {
+     "id": "275332773b4e4f799052e9843f9c5037",
+     "text": ".model DX D(IS=1e-14)\n.dc V1 0.4 0.8 0.01\n.meas dc current FIND I(V1) AT=0.7",
+     "at": [
+      0,
+      250
+     ],
+     "kind": "directive",
+     "attributes": {}
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,745 @@
+{
+ "format": "opensimeda-project",
+ "version": 1,
+ "root": "Pulse-width modulator in C",
+ "library_paths": [],
+ "scripts": {},
+ "sheets": [
+  {
+   "name": "Pulse-width modulator in C",
+   "symbols": {
+    "PWM": {
+     "name": "PWM",
+     "prefix": "",
+     "kind": "device",
+     "description": "A block of your own code",
+     "category": "Code",
+     "default_value": "",
+     "default_params": {},
+     "spice_template": "$nodes",
+     "reference_prefix": "U",
+     "models": {},
+     "behavior": "code",
+     "pins": [
+      {
+       "number": 1,
+       "name": "control",
+       "at": [
+        -100,
+        0
+       ],
+       "type": "input"
+      },
+      {
+       "number": 2,
+       "name": "gate",
+       "at": [
+        100,
+        0
+       ],
+       "type": "output"
+      }
+     ],
+     "graphics": [
+      {
+       "kind": "rectangle",
+       "points": [
+        [
+         -80,
+         -20
+        ],
+        [
+         80,
+         20
+        ]
+       ],
+       "text": "",
+       "filled": false
+      },
+      {
+       "kind": "text",
+       "points": [
+        [
+         0,
+         -30
+        ]
+       ],
+       "text": "PWM",
+       "filled": false
+      },
+      {
+       "kind": "polyline",
+       "points": [
+        [
+         -80,
+         0
+        ],
+        [
+         -100,
+         0
+        ]
+       ],
+       "text": "",
+       "filled": false
+      },
+      {
+       "kind": "text",
+       "points": [
+        [
+         -55,
+         0
+        ]
+       ],
+       "text": "control",
+       "filled": false
+      },
+      {
+       "kind": "polyline",
+       "points": [
+        [
+         80,
+         0
+        ],
+        [
+         100,
+         0
+        ]
+       ],
+       "text": "",
+       "filled": false
+      },
+      {
+       "kind": "text",
+       "points": [
+        [
+         64,
+         0
+        ]
+       ],
+       "text": "gate",
+       "filled": false
+      }
+     ]
+    },
+    "voltage": {
+     "name": "voltage",
+     "prefix": "V",
+     "kind": "device",
+     "description": "Voltage source",
+     "category": "Sources",
+     "default_value": "DC 5",
+     "default_params": {},
+     "spice_template": "",
+     "reference_prefix": "",
+     "models": {},
+     "behavior": "",
+     "pins": [
+      {
+       "number": 1,
+       "name": "+",
+       "at": [
+        0,
+        -30
+       ],
+       "type": "passive"
+      },
+      {
+       "number": 2,
+       "name": "-",
+       "at": [
+        0,
+        30
+       ],
+       "type": "passive"
+      }
+     ],
+     "graphics": [
+      {
+       "kind": "polyline",
+       "points": [
+        [
+         0,
+         -30
+        ],
+        [
+         0,
+         -20
+        ]
+       ],
+       "text": "",
+       "filled": false
+      },
+      {
+       "kind": "polyline",
+       "points": [
+        [
+         0,
+         20
+        ],
+        [
+         0,
+         30
+        ]
+       ],
+       "text": "",
+       "filled": false
+      },
+      {
+       "kind": "ellipse",
+       "points": [
+        [
+         -20,
+         -20
+        ],
+        [
+         20,
+         20
+        ]
+       ],
+       "text": "",
+       "filled": false
+      },
+      {
+       "kind": "polyline",
+       "points": [
+        [
+         -4,
+         -9
+        ],
+        [
+         4,
+         -9
+        ]
+       ],
+       "text": "",
+       "filled": false
+      },
+      {
+       "kind": "polyline",
+       "points": [
+        [
+         0,
+         -13
+        ],
+        [
+         0,
+         -5
+        ]
+       ],
+       "text": "",
+       "filled": false
+      },
+      {
+       "kind": "polyline",
+       "points": [
+        [
+         -4,
+         9
+        ],
+        [
+         4,
+         9
+        ]
+       ],
+       "text": "",
+       "filled": false
+      }
+     ]
+    },
+    "ground": {
+     "name": "ground",
+     "prefix": "",
+     "kind": "ground",
+     "description": "Ground, node 0",
+     "category": "Sources",
+     "default_value": "",
+     "default_params": {},
+     "spice_template": "",
+     "reference_prefix": "GND",
+     "models": {},
+     "behavior": "",
+     "pins": [
+      {
+       "number": 1,
+       "name": "0",
+       "at": [
+        0,
+        0
+       ],
+       "type": "passive"
+      }
+     ],
+     "graphics": [
+      {
+       "kind": "polyline",
+       "points": [
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         10
+        ]
+       ],
+       "text": "",
+       "filled": false
+      },
+      {
+       "kind": "polyline",
+       "points": [
+        [
+         -10,
+         10
+        ],
+        [
+         10,
+         10
+        ]
+       ],
+       "text": "",
+       "filled": false
+      },
+      {
+       "kind": "polyline",
+       "points": [
+        [
+         -6,
+         14
+        ],
+        [
+         6,
+         14
+        ]
+       ],
+       "text": "",
+       "filled": false
+      },
+      {
+       "kind": "polyline",
+       "points": [
+        [
+         -2,
+         18
+        ],
+        [
+         2,
+         18
+        ]
+       ],
+       "text": "",
+       "filled": false
+      }
+     ]
+    },
+    "resistor": {
+     "name": "resistor",
+     "prefix": "R",
+     "kind": "device",
+     "description": "Resistor",
+     "category": "Passive",
+     "default_value": "1k",
+     "default_params": {},
+     "spice_template": "",
+     "reference_prefix": "",
+     "models": {},
+     "behavior": "",
+     "pins": [
+      {
+       "number": 1,
+       "name": "1",
+       "at": [
+        0,
+        -30
+       ],
+       "type": "passive"
+      },
+      {
+       "number": 2,
+       "name": "2",
+       "at": [
+        0,
+        30
+       ],
+       "type": "passive"
+      }
+     ],
+     "graphics": [
+      {
+       "kind": "polyline",
+       "points": [
+        [
+         0,
+         -30
+        ],
+        [
+         0,
+         -20
+        ],
+        [
+         8,
+         -17
+        ],
+        [
+         -8,
+         -10
+        ],
+        [
+         8,
+         -3
+        ],
+        [
+         -8,
+         4
+        ],
+        [
+         8,
+         11
+        ],
+        [
+         -8,
+         17
+        ],
+        [
+         0,
+         20
+        ],
+        [
+         0,
+         30
+        ]
+       ],
+       "text": "",
+       "filled": false
+      }
+     ]
+    },
+    "capacitor": {
+     "name": "capacitor",
+     "prefix": "C",
+     "kind": "device",
+     "description": "Capacitor",
+     "category": "Passive",
+     "default_value": "100n",
+     "default_params": {},
+     "spice_template": "",
+     "reference_prefix": "",
+     "models": {},
+     "behavior": "",
+     "pins": [
+      {
+       "number": 1,
+       "name": "1",
+       "at": [
+        0,
+        -30
+       ],
+       "type": "passive"
+      },
+      {
+       "number": 2,
+       "name": "2",
+       "at": [
+        0,
+        30
+       ],
+       "type": "passive"
+      }
+     ],
+     "graphics": [
+      {
+       "kind": "polyline",
+       "points": [
+        [
+         0,
+         -30
+        ],
+        [
+         0,
+         -4
+        ]
+       ],
+       "text": "",
+       "filled": false
+      },
+      {
+       "kind": "polyline",
+       "points": [
+        [
+         -12,
+         -4
+        ],
+        [
+         12,
+         -4
+        ]
+       ],
+       "text": "",
+       "filled": false
+      },
+      {
+       "kind": "polyline",
+       "points": [
+        [
+         -12,
+         4
+        ],
+        [
+         12,
+         4
+        ]
+       ],
+       "text": "",
+       "filled": false
+      },
+      {
+       "kind": "polyline",
+       "points": [
+        [
+         0,
+         4
+        ],
+        [
+         0,
+         30
+        ]
+       ],
+       "text": "",
+       "filled": false
+      }
+     ]
+    }
+   },
+   "components": [
+    {
+     "id": "71d98aecb0ab488d9d4a83aa02348af3",
+     "symbol": "PWM",
+     "reference": "U1",
+     "at": [
+      200,
+      0
+     ],
+     "rotation": 0,
+     "mirrored": false,
+     "value": "C",
+     "params": {
+      "frequency": "20e3",
+      "vdd": "5",
+      "edge": "1n",
+      "sample": "0",
+      "rout": "10"
+     },
+     "attributes": {
+      "_language": "c",
+      "_code": "// Pulse-width modulation: a control voltage from 0 to 1 V sets the duty cycle.\nPARAM(frequency, 20e3)\n\nstatic double start, duty;\n\nvoid step(double time, double control, bool *gate)\n{\n    double period = 1 / frequency;\n    if (time == 0 || time >= start + period * (1 - 1e-9)) {\n        if (time > 0)\n            start += period;\n        duty = fmax(0.0, fmin(1.0, control));\n    }\n    double edge = start + duty * period;\n    bool is_on = time < edge * (1 - 1e-12);\n    *gate = is_on;\n    max_step((is_on ? edge : start + period) - time);  // so that the next edge is met\n}\n"
+     },
+     "sheet": "",
+     "enabled": true
+    },
+    {
+     "id": "3082c9a9af234867b15ae61c77018c6c",
+     "symbol": "voltage",
+     "reference": "V1",
+     "at": [
+      0,
+      60
+     ],
+     "rotation": 0,
+     "mirrored": false,
+     "value": "DC 0.4",
+     "params": {},
+     "attributes": {},
+     "sheet": "",
+     "enabled": true
+    },
+    {
+     "id": "58d8d34fc91345db86c867158c67b922",
+     "symbol": "ground",
+     "reference": "GND1",
+     "at": [
+      0,
+      120
+     ],
+     "rotation": 0,
+     "mirrored": false,
+     "value": "",
+     "params": {},
+     "attributes": {},
+     "sheet": "",
+     "enabled": true
+    },
+    {
+     "id": "137882cef98b4014b6252974c1315bb6",
+     "symbol": "resistor",
+     "reference": "R1",
+     "at": [
+      360,
+      0
+     ],
+     "rotation": 90,
+     "mirrored": false,
+     "value": "1k",
+     "params": {},
+     "attributes": {},
+     "sheet": "",
+     "enabled": true
+    },
+    {
+     "id": "1094583f6afd460082a6665bbb5e0eed",
+     "symbol": "capacitor",
+     "reference": "C1",
+     "at": [
+      430,
+      60
+     ],
+     "rotation": 0,
+     "mirrored": false,
+     "value": "1u",
+     "params": {},
+     "attributes": {},
+     "sheet": "",
+     "enabled": true
+    },
+    {
+     "id": "c360a7c45b984fb2bbaec1e0710b7d77",
+     "symbol": "ground",
+     "reference": "GND2",
+     "at": [
+      430,
+      120
+     ],
+     "rotation": 0,
+     "mirrored": false,
+     "value": "",
+     "params": {},
+     "attributes": {},
+     "sheet": "",
+     "enabled": true
+    }
+   ],
+   "wires": [
+    {
+     "id": "e4375b7b628f48baa8ae8ddf1ac14316",
+     "start": [
+      0,
+      0
+     ],
+     "end": [
+      100,
+      0
+     ]
+    },
+    {
+     "id": "b9c01acfa5ce4a8db6cf1bc621c5fec2",
+     "start": [
+      300,
+      0
+     ],
+     "end": [
+      330,
+      0
+     ]
+    },
+    {
+     "id": "10a204629afa4459bcf5c30686b53ab3",
+     "start": [
+      390,
+      0
+     ],
+     "end": [
+      430,
+      0
+     ]
+    },
+    {
+     "id": "5912c78b7e8f4211aeeb931e3a92616a",
+     "start": [
+      0,
+      0
+     ],
+     "end": [
+      0,
+      30
+     ]
+    },
+    {
+     "id": "1aeec4c6fbaf460da21325b963b66b5b",
+     "start": [
+      0,
+      90
+     ],
+     "end": [
+      0,
+      120
+     ]
+    },
+    {
+     "id": "9b48aa07077642458fac274f1fce3f09",
+     "start": [
+      430,
+      0
+     ],
+     "end": [
+      430,
+      30
+     ]
+    },
+    {
+     "id": "74e8f58710894ac59365c644548509e1",
+     "start": [
+      430,
+      90
+     ],
+     "end": [
+      430,
+      120
+     ]
+    }
+   ],
+   "labels": [
+    {
+     "id": "53ff183733c34b51a9c9512204792042",
+     "name": "gate",
+     "at": [
+      330,
+      0
+     ],
+     "port": null,
+     "attributes": {}
+    },
+    {
+     "id": "77a8cdea0b2f422ea4816fcdec447970",
+     "name": "out",
+     "at": [
+      430,
+      0
+     ],
+     "port": null,
+     "attributes": {}
+    }
+   ],
+   "texts": [
+    {
+     "id": "8a78dd1805be4b8991f42e2a9188eaa4",
+     "text": "Needs a C compiler. The mean value is 0.4 times the 5 V of the pulses.",
+     "at": [
+      -40,
+      -90
+     ],
+     "kind": "comment",
+     "attributes": {}
+    },
+    {
+     "id": "a9e9c2a747e6426297535215995aefbb",
+     "text": ".tran 1u 10m\n.meas tran mean AVG V(out) FROM=8m TO=10m",
+     "at": [
+      -40,
+      180
+     ],
+     "kind": "directive",
+     "attributes": {}
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,11 @@
+** 01_rc_lowpass **
+*
+* RC low-pass filter: the corner is at 1/(2 pi R C) = 1 kHz
+* Netlist for NI Multisim
+*
+V1 in 0 DC 0 AC 1
+R1 in out 1k
+C1 out 0 159.155n
+.ac dec 50 10 100k
+.meas ac corner WHEN vdb(out)=-3.0103
+.end

@@ -1,0 +1,745 @@
+{
+ "format": "opensimeda-project",
+ "version": 1,
+ "root": "02_rlc_resonance",
+ "library_paths": [],
+ "scripts": {},
+ "sheets": [
+  {
+   "name": "02_rlc_resonance",
+   "symbols": {
+    "voltage": {
+     "name": "voltage",
+     "prefix": "V",
+     "kind": "device",
+     "description": "Voltage source",
+     "category": "Sources",
+     "default_value": "DC 5",
+     "default_params": {},
+     "spice_template": "",
+     "reference_prefix": "",
+     "models": {},
+     "behavior": "",
+     "pins": [
+      {
+       "number": 1,
+       "name": "+",
+       "at": [
+        0,
+        -30
+       ],
+       "type": "passive"
+      },
+      {
+       "number": 2,
+       "name": "-",
+       "at": [
+        0,
+        30
+       ],
+       "type": "passive"
+      }
+     ],
+     "graphics": [
+      {
+       "kind": "polyline",
+       "points": [
+        [
+         0,
+         -30
+        ],
+        [
+         0,
+         -20
+        ]
+       ],
+       "text": "",
+       "filled": false
+      },
+      {
+       "kind": "polyline",
+       "points": [
+        [
+         0,
+         20
+        ],
+        [
+         0,
+         30
+        ]
+       ],
+       "text": "",
+       "filled": false
+      },
+      {
+       "kind": "ellipse",
+       "points": [
+        [
+         -20,
+         -20
+        ],
+        [
+         20,
+         20
+        ]
+       ],
+       "text": "",
+       "filled": false
+      },
+      {
+       "kind": "polyline",
+       "points": [
+        [
+         -4,
+         -9
+        ],
+        [
+         4,
+         -9
+        ]
+       ],
+       "text": "",
+       "filled": false
+      },
+      {
+       "kind": "polyline",
+       "points": [
+        [
+         0,
+         -13
+        ],
+        [
+         0,
+         -5
+        ]
+       ],
+       "text": "",
+       "filled": false
+      },
+      {
+       "kind": "polyline",
+       "points": [
+        [
+         -4,
+         9
+        ],
+        [
+         4,
+         9
+        ]
+       ],
+       "text": "",
+       "filled": false
+      }
+     ]
+    },
+    "inductor": {
+     "name": "inductor",
+     "prefix": "L",
+     "kind": "device",
+     "description": "Inductor",
+     "category": "Passive",
+     "default_value": "1m",
+     "default_params": {},
+     "spice_template": "",
+     "reference_prefix": "",
+     "models": {},
+     "behavior": "",
+     "pins": [
+      {
+       "number": 1,
+       "name": "1",
+       "at": [
+        0,
+        -30
+       ],
+       "type": "passive"
+      },
+      {
+       "number": 2,
+       "name": "2",
+       "at": [
+        0,
+        30
+       ],
+       "type": "passive"
+      }
+     ],
+     "graphics": [
+      {
+       "kind": "polyline",
+       "points": [
+        [
+         0,
+         -30
+        ],
+        [
+         0,
+         -20
+        ]
+       ],
+       "text": "",
+       "filled": false
+      },
+      {
+       "kind": "arc",
+       "points": [
+        [
+         -7,
+         -20
+        ],
+        [
+         7,
+         -7
+        ],
+        [
+         0,
+         -7
+        ],
+        [
+         0,
+         -20
+        ]
+       ],
+       "text": "",
+       "filled": false
+      },
+      {
+       "kind": "arc",
+       "points": [
+        [
+         -7,
+         -7
+        ],
+        [
+         7,
+         7
+        ],
+        [
+         0,
+         7
+        ],
+        [
+         0,
+         -7
+        ]
+       ],
+       "text": "",
+       "filled": false
+      },
+      {
+       "kind": "arc",
+       "points": [
+        [
+         -7,
+         7
+        ],
+        [
+         7,
+         20
+        ],
+        [
+         0,
+         20
+        ],
+        [
+         0,
+         7
+        ]
+       ],
+       "text": "",
+       "filled": false
+      },
+      {
+       "kind": "polyline",
+       "points": [
+        [
+         0,
+         20
+        ],
+        [
+         0,
+         30
+        ]
+       ],
+       "text": "",
+       "filled": false
+      }
+     ]
+    },
+    "capacitor": {
+     "name": "capacitor",
+     "prefix": "C",
+     "kind": "device",
+     "description": "Capacitor",
+     "category": "Passive",
+     "default_value": "100n",
+     "default_params": {},
+     "spice_template": "",
+     "reference_prefix": "",
+     "models": {},
+     "behavior": "",
+     "pins": [
+      {
+       "number": 1,
+       "name": "1",
+       "at": [
+        0,
+        -30
+       ],
+       "type": "passive"
+      },
+      {
+       "number": 2,
+       "name": "2",
+       "at": [
+        0,
+        30
+       ],
+       "type": "passive"
+      }
+     ],
+     "graphics": [
+      {
+       "kind": "polyline",
+       "points": [
+        [
+         0,
+         -30
+        ],
+        [
+         0,
+         -4
+        ]
+       ],
+       "text": "",
+       "filled": false
+      },
+      {
+       "kind": "polyline",
+       "points": [
+        [
+         -12,
+         -4
+        ],
+        [
+         12,
+         -4
+        ]
+       ],
+       "text": "",
+       "filled": false
+      },
+      {
+       "kind": "polyline",
+       "points": [
+        [
+         -12,
+         4
+        ],
+        [
+         12,
+         4
+        ]
+       ],
+       "text": "",
+       "filled": false
+      },
+      {
+       "kind": "polyline",
+       "points": [
+        [
+         0,
+         4
+        ],
+        [
+         0,
+         30
+        ]
+       ],
+       "text": "",
+       "filled": false
+      }
+     ]
+    },
+    "resistor": {
+     "name": "resistor",
+     "prefix": "R",
+     "kind": "device",
+     "description": "Resistor",
+     "category": "Passive",
+     "default_value": "1k",
+     "default_params": {},
+     "spice_template": "",
+     "reference_prefix": "",
+     "models": {},
+     "behavior": "",
+     "pins": [
+      {
+       "number": 1,
+       "name": "1",
+       "at": [
+        0,
+        -30
+       ],
+       "type": "passive"
+      },
+      {
+       "number": 2,
+       "name": "2",
+       "at": [
+        0,
+        30
+       ],
+       "type": "passive"
+      }
+     ],
+     "graphics": [
+      {
+       "kind": "polyline",
+       "points": [
+        [
+         0,
+         -30
+        ],
+        [
+         0,
+         -20
+        ],
+        [
+         8,
+         -17
+        ],
+        [
+         -8,
+         -10
+        ],
+        [
+         8,
+         -3
+        ],
+        [
+         -8,
+         4
+        ],
+        [
+         8,
+         11
+        ],
+        [
+         -8,
+         17
+        ],
+        [
+         0,
+         20
+        ],
+        [
+         0,
+         30
+        ]
+       ],
+       "text": "",
+       "filled": false
+      }
+     ]
+    },
+    "ground": {
+     "name": "ground",
+     "prefix": "",
+     "kind": "ground",
+     "description": "Ground, node 0",
+     "category": "Sources",
+     "default_value": "",
+     "default_params": {},
+     "spice_template": "",
+     "reference_prefix": "GND",
+     "models": {},
+     "behavior": "",
+     "pins": [
+      {
+       "number": 1,
+       "name": "0",
+       "at": [
+        0,
+        0
+       ],
+       "type": "passive"
+      }
+     ],
+     "graphics": [
+      {
+       "kind": "polyline",
+       "points": [
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         10
+        ]
+       ],
+       "text": "",
+       "filled": false
+      },
+      {
+       "kind": "polyline",
+       "points": [
+        [
+         -10,
+         10
+        ],
+        [
+         10,
+         10
+        ]
+       ],
+       "text": "",
+       "filled": false
+      },
+      {
+       "kind": "polyline",
+       "points": [
+        [
+         -6,
+         14
+        ],
+        [
+         6,
+         14
+        ]
+       ],
+       "text": "",
+       "filled": false
+      },
+      {
+       "kind": "polyline",
+       "points": [
+        [
+         -2,
+         18
+        ],
+        [
+         2,
+         18
+        ]
+       ],
+       "text": "",
+       "filled": false
+      }
+     ]
+    }
+   },
+   "components": [
+    {
+     "id": "fe0f0a51cbb641faba769af2b538a710",
+     "symbol": "voltage",
+     "reference": "V1",
+     "at": [
+      40,
+      90
+     ],
+     "rotation": 0,
+     "mirrored": false,
+     "value": "DC 0 AC 1",
+     "params": {},
+     "attributes": {},
+     "sheet": "",
+     "enabled": true
+    },
+    {
+     "id": "2fc2dd385f80459889a0e6b330e64edf",
+     "symbol": "inductor",
+     "reference": "L1",
+     "at": [
+      70,
+      20
+     ],
+     "rotation": 270,
+     "mirrored": false,
+     "value": "1m",
+     "params": {},
+     "attributes": {},
+     "sheet": "",
+     "enabled": true
+    },
+    {
+     "id": "3f043038d679443bb7ff31e4d0864451",
+     "symbol": "capacitor",
+     "reference": "C1",
+     "at": [
+      130,
+      -60
+     ],
+     "rotation": 270,
+     "mirrored": false,
+     "value": "1u",
+     "params": {},
+     "attributes": {},
+     "sheet": "",
+     "enabled": true
+    },
+    {
+     "id": "16a9fa3bab0e42199ad3832f77289370",
+     "symbol": "resistor",
+     "reference": "R1",
+     "at": [
+      200,
+      -30
+     ],
+     "rotation": 0,
+     "mirrored": false,
+     "value": "10",
+     "params": {},
+     "attributes": {},
+     "sheet": "",
+     "enabled": true
+    },
+    {
+     "id": "7c09b6ccb869496483cfc0c2ce731a28",
+     "symbol": "ground",
+     "reference": "GND1",
+     "at": [
+      40,
+      140
+     ],
+     "rotation": 0,
+     "mirrored": false,
+     "value": "",
+     "params": {},
+     "attributes": {},
+     "sheet": "",
+     "enabled": true
+    },
+    {
+     "id": "a163eca97a924101b13396f0951549b9",
+     "symbol": "ground",
+     "reference": "GND2",
+     "at": [
+      200,
+      20
+     ],
+     "rotation": 0,
+     "mirrored": false,
+     "value": "",
+     "params": {},
+     "attributes": {},
+     "sheet": "",
+     "enabled": true
+    }
+   ],
+   "wires": [
+    {
+     "id": "1ef28e06cffd41ef8da000e6e55c34cc",
+     "start": [
+      40,
+      120
+     ],
+     "end": [
+      40,
+      140
+     ]
+    },
+    {
+     "id": "efe3031eb0d34394abc81d321de65d30",
+     "start": [
+      200,
+      0
+     ],
+     "end": [
+      200,
+      20
+     ]
+    },
+    {
+     "id": "bbadcc6c99ac48f49154152bb5c9e382",
+     "start": [
+      40,
+      60
+     ],
+     "end": [
+      40,
+      20
+     ]
+    },
+    {
+     "id": "267acb0758c4469ead9592849f93ca08",
+     "start": [
+      160,
+      -60
+     ],
+     "end": [
+      200,
+      -60
+     ]
+    },
+    {
+     "id": "26a7d3d83a83429bb92866c60823d14d",
+     "start": [
+      100,
+      20
+     ],
+     "end": [
+      100,
+      -60
+     ]
+    }
+   ],
+   "labels": [
+    {
+     "id": "12fd3ce73b354fa4af54d8fd30ff3ba7",
+     "name": "in",
+     "at": [
+      40,
+      20
+     ],
+     "port": null,
+     "attributes": {}
+    },
+    {
+     "id": "b27e7cdc123b47879ca2be26c50c4c54",
+     "name": "mid",
+     "at": [
+      100,
+      -60
+     ],
+     "port": null,
+     "attributes": {}
+    },
+    {
+     "id": "db3d10f9b7ca4196bb728a50b58ef953",
+     "name": "out",
+     "at": [
+      200,
+      -60
+     ],
+     "port": null,
+     "attributes": {}
+    }
+   ],
+   "texts": [
+    {
+     "id": "98f7e92fc570408c82feb1f0384a0bf6",
+     "text": "Series resonance at 1/(2 pi sqrt(L C)) = 5.03 kHz, where all of the voltage is across R",
+     "at": [
+      0,
+      220
+     ],
+     "kind": "comment",
+     "attributes": {}
+    },
+    {
+     "id": "6545cac42edb42a581877fc4740d2d29",
+     "text": ".ac dec 200 500 50k\n.meas ac peak MAX vm(out)\n.meas ac resonance WHEN vp(out)=0",
+     "at": [
+      0,
+      250
+     ],
+     "kind": "directive",
+     "attributes": {}
+    }
+   ]
+  }
+ ]
+}

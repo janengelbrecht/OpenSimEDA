@@ -1,0 +1,773 @@
+{
+ "format": "opensimeda-project",
+ "version": 1,
+ "root": "Counter in Verilog",
+ "library_paths": [],
+ "scripts": {},
+ "sheets": [
+  {
+   "name": "Counter in Verilog",
+   "symbols": {
+    "counter": {
+     "name": "counter",
+     "prefix": "",
+     "kind": "device",
+     "description": "A block of your own code",
+     "category": "Code",
+     "default_value": "",
+     "default_params": {},
+     "spice_template": "$nodes",
+     "reference_prefix": "U",
+     "models": {},
+     "behavior": "code",
+     "pins": [
+      {
+       "number": 1,
+       "name": "clk",
+       "at": [
+        -80,
+        -40
+       ],
+       "type": "input"
+      },
+      {
+       "number": 2,
+       "name": "reset",
+       "at": [
+        -80,
+        -20
+       ],
+       "type": "input"
+      },
+      {
+       "number": 3,
+       "name": "q3",
+       "at": [
+        80,
+        -40
+       ],
+       "type": "output"
+      },
+      {
+       "number": 4,
+       "name": "q2",
+       "at": [
+        80,
+        -20
+       ],
+       "type": "output"
+      },
+      {
+       "number": 5,
+       "name": "q1",
+       "at": [
+        80,
+        0
+       ],
+       "type": "output"
+      },
+      {
+       "number": 6,
+       "name": "q0",
+       "at": [
+        80,
+        20
+       ],
+       "type": "output"
+      },
+      {
+       "number": 7,
+       "name": "carry",
+       "at": [
+        80,
+        40
+       ],
+       "type": "output"
+      }
+     ],
+     "graphics": [
+      {
+       "kind": "rectangle",
+       "points": [
+        [
+         -60,
+         -60
+        ],
+        [
+         60,
+         60
+        ]
+       ],
+       "text": "",
+       "filled": false
+      },
+      {
+       "kind": "text",
+       "points": [
+        [
+         0,
+         -70
+        ]
+       ],
+       "text": "counter",
+       "filled": false
+      },
+      {
+       "kind": "polyline",
+       "points": [
+        [
+         -60,
+         -40
+        ],
+        [
+         -80,
+         -40
+        ]
+       ],
+       "text": "",
+       "filled": false
+      },
+      {
+       "kind": "text",
+       "points": [
+        [
+         -47,
+         -40
+        ]
+       ],
+       "text": "clk",
+       "filled": false
+      },
+      {
+       "kind": "polyline",
+       "points": [
+        [
+         -60,
+         -20
+        ],
+        [
+         -80,
+         -20
+        ]
+       ],
+       "text": "",
+       "filled": false
+      },
+      {
+       "kind": "text",
+       "points": [
+        [
+         -41,
+         -20
+        ]
+       ],
+       "text": "reset",
+       "filled": false
+      },
+      {
+       "kind": "polyline",
+       "points": [
+        [
+         60,
+         -40
+        ],
+        [
+         80,
+         -40
+        ]
+       ],
+       "text": "",
+       "filled": false
+      },
+      {
+       "kind": "text",
+       "points": [
+        [
+         50,
+         -40
+        ]
+       ],
+       "text": "q3",
+       "filled": false
+      },
+      {
+       "kind": "polyline",
+       "points": [
+        [
+         60,
+         -20
+        ],
+        [
+         80,
+         -20
+        ]
+       ],
+       "text": "",
+       "filled": false
+      },
+      {
+       "kind": "text",
+       "points": [
+        [
+         50,
+         -20
+        ]
+       ],
+       "text": "q2",
+       "filled": false
+      },
+      {
+       "kind": "polyline",
+       "points": [
+        [
+         60,
+         0
+        ],
+        [
+         80,
+         0
+        ]
+       ],
+       "text": "",
+       "filled": false
+      },
+      {
+       "kind": "text",
+       "points": [
+        [
+         50,
+         0
+        ]
+       ],
+       "text": "q1",
+       "filled": false
+      },
+      {
+       "kind": "polyline",
+       "points": [
+        [
+         60,
+         20
+        ],
+        [
+         80,
+         20
+        ]
+       ],
+       "text": "",
+       "filled": false
+      },
+      {
+       "kind": "text",
+       "points": [
+        [
+         50,
+         20
+        ]
+       ],
+       "text": "q0",
+       "filled": false
+      },
+      {
+       "kind": "polyline",
+       "points": [
+        [
+         60,
+         40
+        ],
+        [
+         80,
+         40
+        ]
+       ],
+       "text": "",
+       "filled": false
+      },
+      {
+       "kind": "text",
+       "points": [
+        [
+         41,
+         40
+        ]
+       ],
+       "text": "carry",
+       "filled": false
+      }
+     ]
+    },
+    "voltage": {
+     "name": "voltage",
+     "prefix": "V",
+     "kind": "device",
+     "description": "Voltage source",
+     "category": "Sources",
+     "default_value": "DC 5",
+     "default_params": {},
+     "spice_template": "",
+     "reference_prefix": "",
+     "models": {},
+     "behavior": "",
+     "pins": [
+      {
+       "number": 1,
+       "name": "+",
+       "at": [
+        0,
+        -30
+       ],
+       "type": "passive"
+      },
+      {
+       "number": 2,
+       "name": "-",
+       "at": [
+        0,
+        30
+       ],
+       "type": "passive"
+      }
+     ],
+     "graphics": [
+      {
+       "kind": "polyline",
+       "points": [
+        [
+         0,
+         -30
+        ],
+        [
+         0,
+         -20
+        ]
+       ],
+       "text": "",
+       "filled": false
+      },
+      {
+       "kind": "polyline",
+       "points": [
+        [
+         0,
+         20
+        ],
+        [
+         0,
+         30
+        ]
+       ],
+       "text": "",
+       "filled": false
+      },
+      {
+       "kind": "ellipse",
+       "points": [
+        [
+         -20,
+         -20
+        ],
+        [
+         20,
+         20
+        ]
+       ],
+       "text": "",
+       "filled": false
+      },
+      {
+       "kind": "polyline",
+       "points": [
+        [
+         -4,
+         -9
+        ],
+        [
+         4,
+         -9
+        ]
+       ],
+       "text": "",
+       "filled": false
+      },
+      {
+       "kind": "polyline",
+       "points": [
+        [
+         0,
+         -13
+        ],
+        [
+         0,
+         -5
+        ]
+       ],
+       "text": "",
+       "filled": false
+      },
+      {
+       "kind": "polyline",
+       "points": [
+        [
+         -4,
+         9
+        ],
+        [
+         4,
+         9
+        ]
+       ],
+       "text": "",
+       "filled": false
+      }
+     ]
+    },
+    "ground": {
+     "name": "ground",
+     "prefix": "",
+     "kind": "ground",
+     "description": "Ground, node 0",
+     "category": "Sources",
+     "default_value": "",
+     "default_params": {},
+     "spice_template": "",
+     "reference_prefix": "GND",
+     "models": {},
+     "behavior": "",
+     "pins": [
+      {
+       "number": 1,
+       "name": "0",
+       "at": [
+        0,
+        0
+       ],
+       "type": "passive"
+      }
+     ],
+     "graphics": [
+      {
+       "kind": "polyline",
+       "points": [
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         10
+        ]
+       ],
+       "text": "",
+       "filled": false
+      },
+      {
+       "kind": "polyline",
+       "points": [
+        [
+         -10,
+         10
+        ],
+        [
+         10,
+         10
+        ]
+       ],
+       "text": "",
+       "filled": false
+      },
+      {
+       "kind": "polyline",
+       "points": [
+        [
+         -6,
+         14
+        ],
+        [
+         6,
+         14
+        ]
+       ],
+       "text": "",
+       "filled": false
+      },
+      {
+       "kind": "polyline",
+       "points": [
+        [
+         -2,
+         18
+        ],
+        [
+         2,
+         18
+        ]
+       ],
+       "text": "",
+       "filled": false
+      }
+     ]
+    }
+   },
+   "components": [
+    {
+     "id": "33247cc388514f99a3de144f05cf456f",
+     "symbol": "counter",
+     "reference": "U1",
+     "at": [
+      200,
+      0
+     ],
+     "rotation": 0,
+     "mirrored": false,
+     "value": "Verilog",
+     "params": {
+      "LAST": "9",
+      "vdd": "5",
+      "edge": "1n",
+      "rout": "10"
+     },
+     "attributes": {
+      "_language": "verilog",
+      "_code": "`timescale 1ns/1ps\n// Counts rising edges of the clock.\nmodule counter #(parameter LAST = 9) (\n    input clk,\n    input reset,\n    output reg [3:0] q,\n    output carry\n);\n    assign carry = (q == LAST);\n\n    initial q = 0;\n\n    always @(posedge clk or posedge reset)\n        if (reset)\n            q <= 0;\n        else if (carry)\n            q <= 0;\n        else\n            q <= q + 1;\nendmodule\n"
+     },
+     "sheet": "",
+     "enabled": true
+    },
+    {
+     "id": "8f28f99717c04693973fcd637eeda892",
+     "symbol": "voltage",
+     "reference": "V1",
+     "at": [
+      -160,
+      20
+     ],
+     "rotation": 0,
+     "mirrored": false,
+     "value": "PULSE(0 5 50u 10n 10n 50u 100u)",
+     "params": {},
+     "attributes": {},
+     "sheet": "",
+     "enabled": true
+    },
+    {
+     "id": "e78eefd9cee64f6cbac4de68f9583718",
+     "symbol": "ground",
+     "reference": "GND1",
+     "at": [
+      -160,
+      80
+     ],
+     "rotation": 0,
+     "mirrored": false,
+     "value": "",
+     "params": {},
+     "attributes": {},
+     "sheet": "",
+     "enabled": true
+    },
+    {
+     "id": "3f72fd7eb83649abbb62a48bb9c6fb82",
+     "symbol": "ground",
+     "reference": "GND2",
+     "at": [
+      100,
+      60
+     ],
+     "rotation": 0,
+     "mirrored": false,
+     "value": "",
+     "params": {},
+     "attributes": {},
+     "sheet": "",
+     "enabled": true
+    }
+   ],
+   "wires": [
+    {
+     "id": "601b21b38bde4700ac3a52252edbc5de",
+     "start": [
+      -160,
+      -40
+     ],
+     "end": [
+      120,
+      -40
+     ]
+    },
+    {
+     "id": "6a1a2b83d7804fa68333304ddd115eaf",
+     "start": [
+      280,
+      -40
+     ],
+     "end": [
+      320,
+      -40
+     ]
+    },
+    {
+     "id": "b266f2b9e8534b579a77e1acb5e08be3",
+     "start": [
+      -160,
+      -40
+     ],
+     "end": [
+      -160,
+      -10
+     ]
+    },
+    {
+     "id": "ce0a66fd9c84466a8cfc45ea8acdc11d",
+     "start": [
+      -160,
+      50
+     ],
+     "end": [
+      -160,
+      80
+     ]
+    },
+    {
+     "id": "d079fc18b50a480bb6475cc8ebf6eb62",
+     "start": [
+      100,
+      -20
+     ],
+     "end": [
+      120,
+      -20
+     ]
+    },
+    {
+     "id": "642f95c12afb484295170ddc8c178ea6",
+     "start": [
+      280,
+      -20
+     ],
+     "end": [
+      320,
+      -20
+     ]
+    },
+    {
+     "id": "ef144d3d3b554ba9b1f76c3edba5c640",
+     "start": [
+      100,
+      -20
+     ],
+     "end": [
+      100,
+      60
+     ]
+    },
+    {
+     "id": "e00f971af5c4446086bb8f5fef82e351",
+     "start": [
+      280,
+      0
+     ],
+     "end": [
+      320,
+      0
+     ]
+    },
+    {
+     "id": "d52aabb4147941d88caa750d70036405",
+     "start": [
+      280,
+      20
+     ],
+     "end": [
+      320,
+      20
+     ]
+    },
+    {
+     "id": "a497459af41f45e3b600187d2c6a15c4",
+     "start": [
+      280,
+      40
+     ],
+     "end": [
+      320,
+      40
+     ]
+    }
+   ],
+   "labels": [
+    {
+     "id": "561e8d0324534de88352bb9050c008c8",
+     "name": "q3",
+     "at": [
+      320,
+      -40
+     ],
+     "port": null,
+     "attributes": {}
+    },
+    {
+     "id": "212dc274296d416995b2883b46cf7144",
+     "name": "q2",
+     "at": [
+      320,
+      -20
+     ],
+     "port": null,
+     "attributes": {}
+    },
+    {
+     "id": "081c6d7d2c544866a965cd96b835e2e6",
+     "name": "q1",
+     "at": [
+      320,
+      0
+     ],
+     "port": null,
+     "attributes": {}
+    },
+    {
+     "id": "b0049aa3f27f4e159868362580c346a5",
+     "name": "q0",
+     "at": [
+      320,
+      20
+     ],
+     "port": null,
+     "attributes": {}
+    },
+    {
+     "id": "a54802f07067450cb4dadf1f683ed9d5",
+     "name": "carry",
+     "at": [
+      320,
+      40
+     ],
+     "port": null,
+     "attributes": {}
+    }
+   ],
+   "texts": [
+    {
+     "id": "fc5dbc00b81447639eccb33b3d783f31",
+     "text": "Counts the edges of V1 from 0 to 9. After 13 edges it stands at 3.",
+     "at": [
+      -40,
+      -110
+     ],
+     "kind": "comment",
+     "attributes": {}
+    },
+    {
+     "id": "1ad923a87931472194da8928b8e603a5",
+     "text": ".tran 1u 2m\n.meas tran low FIND V(q0) AT=1.3m\n.meas tran high FIND V(q1) AT=1.3m",
+     "at": [
+      -40,
+      170
+     ],
+     "kind": "directive",
+     "attributes": {}
+    }
+   ]
+  }
+ ]
+}
