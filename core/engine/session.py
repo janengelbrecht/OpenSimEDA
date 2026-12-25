@@ -644,6 +644,7 @@ class NgspiceSession:
         if self._library.call("ngSpice_Init", *functions, None) != 0:
             raise NgspiceError("ngspice could not be initialized")
         self._library.callbacks = functions
+        self._library.owner = self._callbacks
         self._callbacks.exit_requested = False
         self._modules.clear()
         self._threads = 0
@@ -744,9 +745,17 @@ class NgspiceSession:
             self._is_synchronized = True
         return code.deck
 
+    @property
+    def _is_owner(self) -> bool:
+        """Whether ngspice reports to this session. It has one circuit, and reports to the latest session only."""
+        return self._library.owner is self._callbacks
+
     def _recover(self) -> None:
-        """Start ngspice afresh if it has given up, or if the last circuit left something behind."""
-        if self._callbacks.exit_requested or self._leaves_traces:
+        """Start ngspice afresh if it has given up, if the last circuit left something behind, or if another session had it."""
+        owner = self._library.owner
+        if not self._is_owner and isinstance(owner, _Callbacks) and not owner.stopped.is_set():
+            raise NgspiceError("ngspice is busy with another simulation")
+        if self._callbacks.exit_requested or self._leaves_traces or not self._is_owner:
             self._leaves_traces = self._is_synchronized = False
             self._release_plots()
             self._has_circuit = False
@@ -774,7 +783,7 @@ class NgspiceSession:
 
         The data of the previous run is released.
         """
-        if not self._has_circuit:
+        if not self._has_circuit or not self._is_owner:
             raise NgspiceError("no circuit is loaded")
         self.stop()
         self._release_plots()
@@ -945,7 +954,10 @@ class NgspiceSession:
         """Stop, and release the circuit and all data."""
         self._finalizer()
         self.stop()
-        self._recover()  # for the next session
+        if self._is_owner:
+            self._recover()  # for the next session
+        else:
+            self._has_circuit = False  # ngspice has that of another session
         self._discard_circuit()
         if self._callbacks.code is not None:
             self._callbacks.code.close()

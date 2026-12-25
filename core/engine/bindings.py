@@ -237,6 +237,7 @@ class NgspiceLibrary:
     ) -> None:
         self.codemodels = codemodels
         self.callbacks: tuple[Any, ...] = ()
+        self.owner: object = None  # whose callbacks ngspice calls, as set by the session
         """Keeps the registered callbacks alive for as long as ngspice may call them."""
         self._load = load
         self._bind(dll)
