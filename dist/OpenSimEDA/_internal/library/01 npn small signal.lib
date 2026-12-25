@@ -1,0 +1,85 @@
+* NPN small signal. Made by tools/build_library.py; changes are lost when it is run again.
+
+*# {"name": "BC546", "category": "NPN small signal", "symbol": "npn", "model": "BC546", "note": "From modelos_subckt/spice_complete/BJTN.LIB"}
+.MODEL BC546 NPN (IS=50.7F NF=1 BF=318 VAF=145 IKF=.3
++ ISE=15.9P NE=2 BR=4 NR=1 VAR=24 IKR=.45 RE=1.54 RB=6.17
++ RC=.617 XTB=1.5 CJE=20.8P CJC=8.33P TF=611P TR=138N)
+
+*# {"name": "BC547", "category": "NPN small signal", "symbol": "npn", "model": "BC547", "note": "From modelos_subckt/spice_complete/BJTN.LIB"}
+.MODEL BC547 NPN (IS=50.7F NF=1 BF=325 VAF=155 IKF=.3
++ ISE=15.6P NE=2 BR=4 NR=1 VAR=24 IKR=.45 RE=.907 RB=3.63
++ RC=.363 XTB=1.5 CJE=20.8P CJC=8.33P TF=611P TR=138N)
+
+*# {"name": "BC548", "category": "NPN small signal", "symbol": "npn", "model": "BC548", "note": "From modelos_subckt/spice_complete/BJTN.LIB"}
+.MODEL BC548 NPN (IS=50.7F NF=1 BF=162 VAF=80.4 IKF=.3
++ ISE=31.2P NE=2 BR=4 NR=1 VAR=20 IKR=.45 RE=2.81 RB=11.2
++ RC=1.12 XTB=1.5 CJE=20.8P CJC=8.33P TF=611P TR=138N)
+
+*# {"name": "BC549", "category": "NPN small signal", "symbol": "npn", "model": "BC549", "note": "From cmp/standard.bjt, BC549B"}
+.MODEL BC549 NPN(IS=4.679E-14 ISE=2.642f ISC=2.337E-14 XTI=3 BF=458.7 BR=11.57 IKF=0.1371 IKR=0.1144 XTB=1.5 VAF=52.64 VAR=364.5 VJE=0.5591 VJC=0.1994 RE=0.2598 RC=1 RB=1 RBM=1 IRB=1E-06 CJE=1.229E-11 CJC=4.42p XCJC=0.6193 FC=0.7936 NF=1.01 NR=1.019 NE=1.581 NC=1.164 MJE=0.3385 MJC=0.2782 TF=4.689E-10 TR=1m2 ITF=0.8842 VTF=2.828 XTF=160 EG=1.11 VCEO=30 ICRATING=100m MFG=PHILIPS)
+
+*# {"name": "BC550", "category": "NPN small signal", "symbol": "npn", "model": "BC550", "note": "From modelos_subckt/spice_complete/BJTN.LIB"}
+.MODEL BC550 NPN (IS=50.7F NF=1 BF=312 VAF=127 IKF=.3
++ ISE=16.2P NE=2 BR=4 NR=1 VAR=20 IKR=.45 RE=2.81 RB=11.2
++ RC=1.12 XTB=1.5 CJE=20.8P CJC=8.33P TF=611P TR=138N)
+
+*# {"name": "BC107", "category": "NPN small signal", "symbol": "npn", "model": "BC107", "note": "From cmp/standard.bjt"}
+.model BC107 NPN(Is=40.72f Vaf=21.03 Bf=407 Ise=40.72f Ne=1.305 Ikf=1 Xtb=1.5 Isc=594.8p Nc=2.033 Ikr=3.726 Rc=1.393 Cjc=6p Mjc=.3821 Cje=12.5p Mje=.4869 Vje=.5391 Tr=114n Tf=441.1p )
+
+*# {"name": "BC108", "category": "NPN small signal", "symbol": "npn", "model": "BC108", "note": "From modelos_subckt/spice_complete/zmodels.lib"}
+.MODEL BC108 NPN IS =1.8E-14 ISE=5.0E-14 NF =.9955 NE =1.46 BF =400
++            BR =35.5 IKF=.14 IKR=.03 ISC=1.72E-13 NC =1.27 NR =1.005
++            RB =.56 RE =.6 RC =.25 VAF=80 VAR=12.5
++            CJE=13E-12 CJC=4E-12 VJC=.54 MJC=.33
++            TF =.64E-9 TR =50.72E-9
+
+*# {"name": "BC109", "category": "NPN small signal", "symbol": "npn", "model": "BC109", "note": "From cmp/standard.bjt, BC109B"}
+.model BC109 NPN(Is=7.049f Xti=3 Eg=1.11 Vaf=59.59 Bf=381.7 Ise=59.74f Ne=1.522 Ikf=3.289 Nk=.5 Xtb=1.5 Br=2.359 Isc=192.9p Nc=1.954 Ikr=7.807 Rc=1.427 Cjc=5.38p Mjc=.329 Vjc=.6218 Fc=.5 Cje=11.5p Mje=.2718 Vje=.5 Tr=10n Tf=438p Itf=5.716 Xtf=14.51 Vtf=10 Vceo=30 Icrating=100m mfg=Philips)
+
+*# {"name": "BC237", "category": "NPN small signal", "symbol": "npn", "model": "BC237", "note": "From cmp/standard.bjt, BC237B"}
+.MODEL BC237 NPN(IS=1.8E-14 ISE=5.0E-14 ISC=1.72E-13 XTI=3 BF=400 BR=35.5 IKF=0.14 IKR=0.03 XTB=1.5 VAF=80 VAR=12.5 VJE=0.58 VJC=0.54 RE=0.6 RC=0.25 RB=0.56 CJE=13p CJC=4p XCJC=0.75 FC=0.5 NF=0.9955 NR=1.005 NE=1.46 NC=1.27 MJE=0.33 MJC=0.33 TF=0.64n TR=50.72n EG=1.11 VCEO=45V ICRATING=100M MFG=ZETEX)
+
+*# {"name": "BC337", "category": "NPN small signal", "symbol": "npn", "model": "BC337", "note": "From cmp/standard.bjt"}
+.MODEL BC337 NPN IS=9.198E-14 NF=1.003 ISE=4.468E-16 NE=1.65 BF=338.8 IKF=0.4913 VAF=107.9 NR=1.002 ISC=5.109f NC=1.071 BR=29.48 IKR=0.193 VAR=25 RB=1 IRB=1000 RBM=1 RE=0.2126 RC=0.143 XTB=0 EG=1.11 XTI=3 CJE=3.825E-11 VJE=0.7004 MJE=0.364 TF=5.229E-10 XTF=219.7 VTF=3.502 ITF=7.257 PTF=0 CJC=1.27E-11 VJC=0.4431 MJC=0.3983 XCJC=0.4555 TR=7E-11 CJS=0 VJS=0.75 MJS=0.333 FC=0.905 Vceo=45 Icrating=500m mfg=NXP
+
+*# {"name": "BC846", "category": "NPN small signal", "symbol": "npn", "model": "BC846", "note": "From cmp/standard.bjt"}
+.MODEL BC846 NPN IS=1.822E-14 NF=0.9932 ISE=2.894E-16 NE=1.4 BF=324.4 IKF=0.109 VAF=82 NR=0.9931 ISC=9.982p NC=1.763 BR=8.29 IKR=0.09 VAR=17.9 RB=10 IRB=5E-06 RBM=5 RE=0.649 RC=0.7014 XTB=0 EG=1.11 XTI=3 CJE=1.244E-11 VJE=0.7579 MJE=0.3656 TF=4.908E-10 XTF=9.51 VTF=2.927 ITF=0.3131 PTF=0 CJC=3.347p VJC=0.5463 MJC=0.391 XCJC=0.6193 TR=9E-08 CJS=0 VJS=0.75 MJS=0.333 FC=0.979 Vceo=65 Icrating=100m mfg=NXP
+
+*# {"name": "BC847", "category": "NPN small signal", "symbol": "npn", "model": "BC847", "note": "From cmp/standard.bjt"}
+.MODEL BC847 NPN IS=1.822E-14 NF=0.9932 ISE=2.894E-16 NE=1.4 BF=324.4 IKF=0.109 VAF=82 NR=0.9931 ISC=9.982p NC=1.763 BR=8.29 IKR=0.09 VAR=17.9 RB=10 IRB=5E-06 RBM=5 RE=0.649 RC=0.7014 XTB=0 EG=1.11 XTI=3 CJE=1.244E-11 VJE=0.7579 MJE=0.3656 TF=4.908E-10 XTF=9.51 VTF=2.927 ITF=0.3131 PTF=0 CJC=3.347p VJC=0.5463 MJC=0.391 XCJC=0.6193 TR=9E-08 CJS=0 VJS=0.75 MJS=0.333 FC=0.979 Vceo=45 Icrating=100m mfg=NXP
+
+*# {"name": "2N2222", "category": "NPN small signal", "symbol": "npn", "model": "2N2222", "note": "From cmp/standard.bjt"}
+.model 2N2222 NPN(IS=1E-14 VAF=100 BF=200 IKF=0.3 XTB=1.5 BR=3 CJC=8E-12 CJE=25E-12 TR=100E-9 TF=400E-12 ITF=1 VTF=2 XTF=3 RB=10 RC=.3 RE=.2 Vceo=30 Icrating=800m mfg=NXP)
+
+*# {"name": "2N2222A", "category": "NPN small signal", "symbol": "npn", "model": "2N2222A", "note": "From cmp/standard.bjt"}
+.model 2N2222A NPN (Is=14.34f Xti=3 Eg=1.11 Vaf=74.03 Bf=255.9 Ne=1.307 Ise=14.34f Ikf=.2847 Xtb=1.5 Br=6.092 Nc=2 Isc=0 Ikr=0 Rc=1 Cjc=7.306p Mjc=.3416 Vjc=.75 Fc=.5 Cje=22.01p Mje=.377 Vje=.75 Tr=46.91n Tf=411.1p Itf=.6 Vtf=1.7 Xtf=3 Rb=10 Vceo=40 Icrating=800m mfg=Fairchild)
+
+*# {"name": "2N3904", "category": "NPN small signal", "symbol": "npn", "model": "2N3904", "note": "From cmp/standard.bjt"}
+.model 2N3904 NPN(IS=1E-14 VAF=100 Bf=300 IKF=0.4 XTB=1.5 BR=4 CJC=4E-12 CJE=8E-12 RB=20 RC=0.1 RE=0.1 TR=250E-9 TF=350E-12 ITF=1 VTF=2 XTF=3 Vceo=40 Icrating=200m mfg=NXP)
+
+*# {"name": "2N4401", "category": "NPN small signal", "symbol": "npn", "model": "2N4401", "note": "From cmp/standard.bjt"}
+.model 2N4401 NPN(Is=26.03f Xti=3 Eg=1.11 Vaf=90.7 Bf=4.292K Ne=1.244 Ise=26.03f Ikf=.2061 Xtb=1.5 Br=1.01 Nc=2 Isc=0 Ikr=0 Rc=.5 Cjc=11.01p Mjc=.3763 Vjc=.75 Fc=.5 Cje=24.07p Mje=.3641 Vje=.75 Tr=233.7n Tf=466.5p Itf=0 Vtf=0 Xtf=0 Rb=10 Vceo=40 Icrating=600m mfg=Fairchild)
+
+*# {"name": "2N5088", "category": "NPN small signal", "symbol": "npn", "model": "2N5088", "note": "From cmp/standard.bjt"}
+.MODEL 2N5088 NPN(IS=5.911f ISE=5.911f ISC=0 XTI=3 BF=1122 BR=1.271 IKF=14.92m IKR=0 XTB=1.5 VAF=62.37 VAR=21.5 VJE=0.65 VJC=0.65 RE=0.15 RC=1.61 RB=10 CJE=4.973p CJC=4.017p XCJC=0.75 FC=0.5 NF=1 NR=1 NE=1.394 NC=2 MJE=0.4146 MJC=0.3174 TF=821.7p TR=4.673n ITF=0.35 VTF=4 XTF=7 EG=1.11 VCEO=35 ICRATING=50m MFG=NSC)
+
+*# {"name": "2N5089", "category": "NPN small signal", "symbol": "npn", "model": "2N5089", "note": "From cmp/standard.bjt"}
+.model 2N5089 NPN(Is=5.911f Xti=3 Eg=1.11 Vaf=62.37 Bf=1.434K Ne=1.421 Ise=5.911f Ikf=15.4m Xtb=1.5 Br=1.262 Nc=2 Isc=0 Ikr=0 Rc=1.61 Cjc=4.017p Mjc=.3174 Vjc=.75 Fc=.5 Cje=4.973p Mje=.4146 Vje=.75 Tr=4.671n Tf=822.3p Itf=.35 Vtf=4 Xtf=7 Rb=10 Vceo=25 Icrating=100m mfg=Fairchild)
+
+*# {"name": "MPS2222A", "category": "NPN small signal", "symbol": "npn", "model": "MPS2222A", "note": "The same chip as 2N2222A. From cmp/standard.bjt"}
+.model MPS2222A NPN (Is=14.34f Xti=3 Eg=1.11 Vaf=74.03 Bf=255.9 Ne=1.307 Ise=14.34f Ikf=.2847 Xtb=1.5 Br=6.092 Nc=2 Isc=0 Ikr=0 Rc=1 Cjc=7.306p Mjc=.3416 Vjc=.75 Fc=.5 Cje=22.01p Mje=.377 Vje=.75 Tr=46.91n Tf=411.1p Itf=.6 Vtf=1.7 Xtf=3 Rb=10 Vceo=40 Icrating=800m mfg=Fairchild)
+
+*# {"name": "PN2222A", "category": "NPN small signal", "symbol": "npn", "model": "PN2222A", "note": "From cmp/standard.bjt"}
+.MODEL PN2222A NPN (IS=14.34F XTI=3 EG=1.11 VAF=74.03 BF=255.9 NE=1.307 ISE=14.34F IKF=.2847 XTB=1.5 BR=6.092 NC=2 ISC=0 IKR=0 RC=1 CJC=7.306P MJC=.3416 VJC=.75 FC=.5 CJE=22.01P MJE=.377 VJE=.75 TR=46.91N TF=411.1P ITF=.6 VTF=1.7 XTF=3 RB=10)
+
+*# {"name": "MMBT3904", "category": "NPN small signal", "symbol": "npn", "model": "MMBT3904", "note": "From cmp/standard.bjt"}
+.MODEL MMBT3904 NPN IS=4.639f NF=0.9995 ISE=2.091E-14 NE=1.6 BF=160.1 IKF=0.12 VAF=98.69 NR=1.001 ISC=3.257p NC=1.394 BR=5.944 IKR=0.06 VAR=19.29 RB=1 RE=0.3614 RC=1.755 XTB=0 EG=1.11 XTI=3 CJE=5.631p VJE=0.7002 MJE=0.3385 TF=3.001E-10 XTF=27 VTF=1.461 ITF=0.2723 CJC=4.949p VJC=0.5969 MJC=0.1928 XCJC=0.864 TR=9.4E-8 FC=0.5582 Vceo=40 Icrating=200m mfg=NXP
+
+*# {"name": "2SC945", "category": "NPN small signal", "symbol": "npn", "model": "2SC945", "note": "From cmp/standard.bjt"}
+.model 2SC945 npn IS=3.577E-14 BF=2.382E+02 NF=1.01 VAF=1.206E+02 IKF=3.332E-01 ISE=3.038E-16 NE=1.205 BR=1.289E+01 NR=1.015 VAR=1.533E+01 IKR=2.037E-01 ISC=3.972E-14 NC=1.115 RB=3.680E+01 IRB=1.004E-04 RBM=1 RE=8.338E-01 RC=1.557E+00 CJE=1.877E-11 VJE=7.211E-01 MJE=3.486E-01 TF=4.149E-10 XTF=1.000E+02 VTF=9.956 ITF=5.118E-01 CJC=6.876p VJC=3.645E-01 MJC=3.074E-01 TR=5.145E-08 XTB=1.5 EG=1.11 XTI=3 FC=0.5 Vceo=50 Icrating=100m MFG=NEC
+
+*# {"name": "2SC1815", "category": "NPN small signal", "symbol": "npn", "model": "2SC1815", "note": "From cmp/standard.bjt"}
+.model 2SC1815 NPN(Is=2.04f Xti=3 Eg=1.11 Vaf=6 Bf=400 Ikf=20m Xtb=1.5 Br=3.377 Rc=1 Cjc=1p Mjc=.3333 Vjc=.75 Fc=.5 Cje=25p Mje=.3333 Vje=.75 Tr=450n Tf=20n Itf=0 Vtf=0 Xtf=0 VCEO=45V ICrating=150M MFG=Toshiba)
+
+*# {"name": "2SC2458", "category": "NPN small signal", "symbol": "npn", "model": "2SC2458", "note": "Approximate: made from typical figures of a data sheet."}
+.model 2SC2458 NPN(IS=15f BF=220 BR=4 VAF=75 IKF=225m ISE=15f NE=2 RB=4.6821 RE=133.33m RC=333.33m CJC=5.4643p VJC=600m MJC=350m CJE=13.661p VJE=700m MJE=350m TF=1.9507n TR=39.789n XTB=1.5)

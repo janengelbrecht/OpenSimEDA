@@ -1,0 +1,238 @@
+* Zener diodes. Made by tools/build_library.py; changes are lost when it is run again.
+
+*# {"name": "BZX55C2V7", "category": "Zener diodes", "symbol": "zener", "model": "BZX55C2V7", "note": "Approximate: made from typical figures of a data sheet."}
+.model BZX55C2V7 D(IS=10f RS=1 CJO=199.57p BV=2.695 IBV=5m NBV=16.238)
+
+*# {"name": "BZX55C3V3", "category": "Zener diodes", "symbol": "zener", "model": "BZX55C3V3", "note": "Approximate: made from typical figures of a data sheet."}
+.model BZX55C3V3 D(IS=10f RS=1 CJO=173.42p BV=3.295 IBV=5m NBV=16.238)
+
+*# {"name": "BZX55C3V9", "category": "Zener diodes", "symbol": "zener", "model": "BZX55C3V9", "note": "From MicroCap-LIBRARY-for-ngspice/vishaydiode.lib"}
+.SUBCKT BZX55C3V9 1 2
+DF 1 2 DFMOD
+.MODEL DFMOD D(N=1.19275 IS=2.18787E-013 RS=1.03072 EG=1.11167 XTI=3.05573
++ TT=1E-006 CJO=2.98E-010 VJ=2.88 M=0.33)
+RL 1 2 RLMOD 500000
+.MODEL RLMOD RES(TC1=0.0076 TC2=0 t_measured=25)
+EZ 2 3 9 0 1
+VZC 4 3 9.22476
+D1 4 5 DMOD1
+.MODEL DMOD1 D(IS=1e-12 N=16.0012 RS=1.00186 t_measured=27 T_abs=27)
+VD 6 5 0.000690018
+D2 6 1 DMOD2
+.MODEL DMOD2 D(IS=1e-12 N=1.00517 t_measured=27 T_abs=27)
+ID 5 1 0.161192
+RD 5 1 0.0847951
+I1 0 9 0.001
+RVZ 9 0 RVZMOD 3900
+.MODEL RVZMOD RES(TC1=-0.0005 TC2=0 t_measured=25)
+.ends
+
+*# {"name": "BZX55C4V7", "category": "Zener diodes", "symbol": "zener", "model": "BZX55C4V7", "note": "Approximate: made from typical figures of a data sheet."}
+.model BZX55C4V7 D(IS=10f RS=1 CJO=135.39p BV=4.695 IBV=5m NBV=11.405)
+
+*# {"name": "BZX55C5V1", "category": "Zener diodes", "symbol": "zener", "model": "BZX55C5V1", "note": "From MicroCap-LIBRARY-for-ngspice/vishaydiode.lib"}
+.SUBCKT BZX55C5V1 a c
+DF a c DFOR
+DR c a DREV
+DB b a DBRE
+EB c b POLY(1) d 0 3.6 1
+IB 0 d 1m
+RB 0 d 1k TC=3m
+.MODEL DFOR D
++ IS = 1p RS = 3.5 N = 1.4 CJO= 178p
++ VJ = 610m M = 335m FC = 700m XTI= 3
++ EG =1.186
+.MODEL DREV D
++ IS = 100f N = 30 XTI= 3 EG =1.186
+.MODEL DBRE D
++ IS = 10f RS = 6 N = 1 XTI= 0
++ EG =1.186
+.ends
+
+*# {"name": "BZX55C5V6", "category": "Zener diodes", "symbol": "zener", "model": "BZX55C5V6", "note": "Approximate: made from typical figures of a data sheet."}
+.model BZX55C5V6 D(IS=10f RS=1 CJO=119.76p BV=5.595 IBV=5m NBV=4.6395)
+
+*# {"name": "BZX55C6V2", "category": "Zener diodes", "symbol": "zener", "model": "BZX55C6V2", "note": "From MicroCap-LIBRARY-for-ngspice/vishaydiode.lib"}
+.SUBCKT BZX55C6V2 a c
+DF a c DFOR
+DR c a DREV
+DB b a DBRE
+EB c b POLY(1) d 0 4.6 1
+IB 0 d 1m
+RB 0 d 1k TC=4m
+.MODEL DFOR D
++ IS = 32p RS = 0 N = 1.6 CJO= 128p
++ VJ = 685m M = 342m FC = 700m XTI= 3
++ EG =1.186
+.MODEL DREV D
++ IS = 100f N = 12 XTI= 3 EG =1.186
+.MODEL DBRE D
++ IS = 10f N = 1 XTI= 0 EG =1.186
+.ends
+
+*# {"name": "BZX55C6V8", "category": "Zener diodes", "symbol": "zener", "model": "BZX55C6V8", "note": "Approximate: made from typical figures of a data sheet."}
+.model BZX55C6V8 D(IS=10f RS=800m CJO=104.55p BV=6.796 IBV=5m NBV=1.3918)
+
+*# {"name": "BZX55C7V5", "category": "Zener diodes", "symbol": "zener", "model": "BZX55C7V5", "note": "Approximate: made from typical figures of a data sheet."}
+.model BZX55C7V5 D(IS=10f RS=700m CJO=97.615p BV=7.4965 IBV=5m NBV=1.2179)
+
+*# {"name": "BZX55C8V2", "category": "Zener diodes", "symbol": "zener", "model": "BZX55C8V2", "note": "Approximate: made from typical figures of a data sheet."}
+.model BZX55C8V2 D(IS=10f RS=700m CJO=91.704p BV=8.1965 IBV=5m NBV=1.2179)
+
+*# {"name": "BZX55C9V1", "category": "Zener diodes", "symbol": "zener", "model": "BZX55C9V1", "note": "From MicroCap-LIBRARY-for-ngspice/vishaydiode.lib"}
+.SUBCKT BZX55C9V1 1 2
+DF 1 2 DFMOD
+.MODEL DFMOD D(N=1.19275 IS=2.18787E-013 RS=1.03072 EG=1.11167 XTI=3.05573
++ TT=1E-006 CJO=8.57E-011 VJ=0.13 M=0.33)
+RL 1 2 RLMOD 7E+007
+.MODEL RLMOD RES(TC1=0.0076 TC2=0 t_measured=25)
+EZ 2 3 5 0 1
+R1 3 4 0.125478
+VD1 10 4 0.580266
+D1 10 1 DMOD1
+.MODEL DMOD1 D(IS=1e-12 N=1.40602 RS=4.13449 t_measured=27 T_abs=27)
+VD2 20 4 0.554183
+D2 20 1 DMOD2
+.MODEL DMOD2 D(IS=1e-12 N=1.00429 RS=0.481439 t_measured=27 T_abs=27)
+VD3 30 4 0.139582
+D3 30 1 DMOD3
+.MODEL DMOD3 D(IS=1e-12 N=0.212653 RS=5.87344 t_measured=27 T_abs=27)
+I1 0 5 0.001
+RVZ 5 0 RVZMOD 9100
+.MODEL RVZMOD RES(TC1=0.0006 TC2=0 t_measured=25)
+.ends
+
+*# {"name": "BZX55C10", "category": "Zener diodes", "symbol": "zener", "model": "BZX55C10", "note": "Approximate: made from typical figures of a data sheet."}
+.model BZX55C10 D(IS=10f RS=1 CJO=79.81p BV=9.995 IBV=5m NBV=2.7064)
+
+*# {"name": "BZX55C12", "category": "Zener diodes", "symbol": "zener", "model": "BZX55C12", "note": "Approximate: made from typical figures of a data sheet."}
+.model BZX55C12 D(IS=10f RS=1 CJO=70.248p BV=11.995 IBV=5m NBV=3.6729)
+
+*# {"name": "BZX55C15", "category": "Zener diodes", "symbol": "zener", "model": "BZX55C15", "note": "Approximate: made from typical figures of a data sheet."}
+.model BZX55C15 D(IS=10f RS=1 CJO=60.089p BV=14.995 IBV=5m NBV=5.606)
+
+*# {"name": "BZX55C18", "category": "Zener diodes", "symbol": "zener", "model": "BZX55C18", "note": "From MicroCap-LIBRARY-for-ngspice/vishaydiode.lib"}
+.SUBCKT BZX55C18 a c
+DF a c DFOR
+DR c a DREV
+DB b a DBRE
+EB c b POLY(1) d 0 16.2 1
+IB 0 d 1m
+RB 0 d 1k TC=19m
+.MODEL DFOR D
++ IS = 60p RS = 500m N = 1.6 CJO=43.6p
++ VJ = 700m M = 420m FC = 700m XTI= 3
++ EG =1.186
+.MODEL DREV D
++ IS = 100f N = 34 XTI= 3 EG =1.186
+.MODEL DBRE D
++ IS = 10f RS = 20 N = 1 XTI= 0
++ EG =1.186
+.ends
+
+*# {"name": "BZX55C24", "category": "Zener diodes", "symbol": "zener", "model": "BZX55C24", "note": "From MicroCap-LIBRARY-for-ngspice/vishaydiode.lib"}
+.SUBCKT BZX55C24 1 2
+DF 1 2 DFMOD
+.MODEL DFMOD D(N=1.19275 IS=2.18787E-013 RS=1.03072 EG=1.11167 XTI=3.05573
++ TT=1E-006 CJO=2.77E-011 VJ=0.6 M=0.33)
+RL 1 2 RLMOD 1.8E+008
+.MODEL RLMOD RES(TC1=0.0078 TC2=0 t_measured=25)
+EZ 2 3 5 0 1
+R1 3 4 0.0500369
+VD1 10 4 0.92297
+D1 10 1 DMOD1
+.MODEL DMOD1 D(IS=1e-12 N=1.44285 RS=18.4313 t_measured=27 T_abs=27)
+VD2 20 4 0.377868
+D2 20 1 DMOD2
+.MODEL DMOD2 D(IS=1e-12 N=0.997121 RS=273.693 t_measured=27 T_abs=27)
+I1 0 5 0.001
+RVZ 5 0 RVZMOD 24000
+.MODEL RVZMOD RES(TC1=0.00065 TC2=0 t_measured=25)
+.ends
+
+*# {"name": "1N4728A", "category": "Zener diodes", "symbol": "zener", "model": "1N4728A", "note": "From cmp/standard.dio"}
+.model 1N4728A d is=125p rs=1.24 n=1.10 cjo=364p vj=0.750 m=0.330 tt=50.1n BV=3.1 Nbv=3 ibv=20m Vpk=3.3 type=zener
+
+*# {"name": "1N4732A", "category": "Zener diodes", "symbol": "zener", "model": "1N4732A", "note": "From lib/sub/Zener_DiodesInc.lib"}
+.SUBCKT 1N4732A  1 2
+D1 1 2 DF
+DZ 3 1 DR
+VZ 2 3 2.99
+.MODEL DF D ( IS=87.7p RS=0.620 N=1.10 CJO=214p VJ=0.750 M=0.330 TT=50.1n )
+.MODEL DR D ( IS=17.5f RS=0.333 N=2.28 )
+.ends
+
+*# {"name": "1N4733A", "category": "Zener diodes", "symbol": "zener", "model": "1N4733A", "note": "From lib/sub/Zener_DiodesInc.lib"}
+.SUBCKT 1N4733A  1 2
+D1 1 2 DF
+DZ 3 1 DR
+VZ 2 3 3.69
+.MODEL DF D ( IS=80.8p RS=0.620 N=1.10 CJO=189p VJ=0.750 M=0.330 TT=50.1n )
+.MODEL DR D ( IS=16.2f RS=0.296 N=1.87 )
+.ends
+
+*# {"name": "1N4734A", "category": "Zener diodes", "symbol": "zener", "model": "1N4734A", "note": "From lib/sub/Zener_DiodesInc.lib"}
+.SUBCKT 1N4734A  1 2
+D1 1 2 DF
+DZ 3 1 DR
+VZ 2 3 4.48
+.MODEL DF D ( IS=73.6p RS=0.620 N=1.10 CJO=165p VJ=0.750 M=0.330 TT=50.1n )
+.MODEL DR D ( IS=14.7f RS=0.256 N=1.49 )
+.ends
+
+*# {"name": "1N4735A", "category": "Zener diodes", "symbol": "zener", "model": "1N4735A", "note": "From MicroCap-LIBRARY-for-ngspice/ph_diode.lib"}
+.MODEL 1N4735A D
++ IS = 1.803E-14
++ N = 1.167
++ BV = 6.2
++ IBV = 0.041
++ RS = 0.3264
++ CJO = 6.85E-11
++ VJ = 0.6947
++ M = 0.3439
++ FC = 0.5
+
+*# {"name": "1N4739A", "category": "Zener diodes", "symbol": "zener", "model": "1N4739A", "note": "From lib/sub/Zener_DiodesInc.lib"}
+.SUBCKT 1N4739A  1 2
+D1 1 2 DF
+DZ 3 1 DR
+VZ 2 3 8.16
+.MODEL DF D ( IS=45.3p RS=0.620 N=1.10 CJO=79.4p VJ=0.750 M=0.330 TT=50.1n )
+.MODEL DR D ( IS=9.05f RS=0.344 N=1.24 )
+.ends
+
+*# {"name": "1N4742A", "category": "Zener diodes", "symbol": "zener", "model": "1N4742A", "note": "From lib/sub/Zener_DiodesInc.lib"}
+.SUBCKT 1N4742A  1 2
+D1 1 2 DF
+DZ 3 1 DR
+VZ 2 3 10.9
+.MODEL DF D ( IS=34.3p RS=0.620 N=1.10 CJO=94.2p VJ=1.00 M=0.330 TT=50.1n )
+.MODEL DR D ( IS=6.87f RS=0.550 N=1.49 )
+.ends
+
+*# {"name": "1N4744A", "category": "Zener diodes", "symbol": "zener", "model": "1N4744A", "note": "From lib/sub/Zener_DiodesInc.lib"}
+.SUBCKT 1N4744A  1 2
+D1 1 2 DF
+DZ 3 1 DR
+VZ 2 3 13.7
+.MODEL DF D ( IS=27.5p RS=0.620 N=1.10 CJO=78.3p VJ=1.00 M=0.330 TT=50.1n )
+.MODEL DR D ( IS=5.49f RS=0.804 N=1.77 )
+.ends
+
+*# {"name": "1N4749A", "category": "Zener diodes", "symbol": "zener", "model": "1N4749A", "note": "From lib/sub/Zener_DiodesInc.lib"}
+.SUBCKT 1N4749A  1 2
+D1 1 2 DF
+DZ 3 1 DR
+VZ 2 3 22.2
+.MODEL DF D ( IS=17.2p RS=0.620 N=1.10 CJO=54.6p VJ=1.00 M=0.330 TT=50.1n )
+.MODEL DR D ( IS=3.43f RS=1.79 N=2.42 )
+.ends
+
+*# {"name": "1N4751A", "category": "Zener diodes", "symbol": "zener", "model": "1N4751A", "note": "From lib/sub/Zener_DiodesInc.lib"}
+.SUBCKT 1N4751A  1 2
+D1 1 2 DF
+DZ 3 1 DR
+VZ 2 3 27.8
+.MODEL DF D ( IS=13.7p RS=0.620 N=1.10 CJO=46.7p VJ=1.00 M=0.330 TT=50.1n )
+.MODEL DR D ( IS=2.75f RS=2.61 N=2.87 )
+.ends

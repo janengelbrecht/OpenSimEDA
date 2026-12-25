@@ -1,0 +1,44 @@
+* PNP HF. Made by tools/build_library.py; changes are lost when it is run again.
+
+*# {"name": "BF324", "category": "PNP HF", "symbol": "pnp", "model": "BF324", "note": "From cmp/standard.bjt"}
+.model BF324 PNP(IS=4.031E-16 NF=0.9847 ISE=9.187E-17 NE=1.24 BF=122.5 IKF=0.065 VAF=135 NR=0.991 ISC=4.1E-13 NC=1.37 BR=5.036 IKR=0.04 VAR=8 RB=16 IRB=0.0004 RBM=8 RE=0.402 RC=5 XTB=0 EG=1.11 XTI=3 CJE=2p VJE=0.444 MJE=0.136 TF=2.92E-10 XTF=8 VTF=8 ITF=0.14 PTF=20 CJC=8E-13 VJC=0.2488 MJC=0.1974 XCJC=0.86 TR=3.5E-08 CJS=0 VJS=0.75 MJS=0.333 FC=0.9001 Vceo=30 Icrating=25m mfg=Philips)
+
+*# {"name": "BF450", "category": "PNP HF", "symbol": "pnp", "model": "BF450", "note": "From cmp/standard.bjt"}
+.MODEL BF450 PNP(IS=8.083E-16 ISE=8.858E-16 ISC=2.382E-16 XTI=3 BF=114.1 BR=4.502 IKF=0.03 IKR=0.00056 XTB=1.5 VAF=37.65 VAR=10 VJE=0.6822 VJC=0.6482 RE=0.8 RC=2.28 RB=1 RBM=0.5 IRB=1E-06 CJE=1.86p CJC=1.19p XCJC=0.828 FC=0.9297 NF=0.9985 NR=0.9859 NE=1.45 NC=1 MJE=0.2643 MJC=0.3185 TF=1.633E-10 TR=1m2 ITF=0.07408 VTF=1.864 XTF=11.46 EG=1.11 VCEO=40 ICRATING=25m MFG=PHILIPS)
+
+*# {"name": "BF451", "category": "PNP HF", "symbol": "pnp", "model": "BF451", "note": "Approximate: made from typical figures of a data sheet."}
+.model BF451 PNP(IS=2.5f BF=66 BR=4 VAF=60 IKF=37.5m ISE=2.5f NE=2 RB=13.719 RE=800m RC=2 CJC=1.3661p VJC=600m MJC=350m CJE=3.4152p VJE=700m MJE=350m TF=431.53p TR=9.7942n XTB=1.5)
+
+*# {"name": "BF506", "category": "PNP HF", "symbol": "pnp", "model": "BF506", "note": "Approximate: made from typical figures of a data sheet."}
+.model BF506 PNP(IS=3f BF=49.5 BR=4 VAF=45 IKF=45m ISE=3f NE=2 RB=12.298 RE=666.67m RC=1.6667 CJC=1.6393p VJC=600m MJC=350m CJE=4.0982p VJE=700m MJE=350m TF=231.2p TR=5.7875n XTB=1.5)
+
+*# {"name": "BF509", "category": "PNP HF", "symbol": "pnp", "model": "BF509", "note": "Approximate: made from typical figures of a data sheet."}
+.model BF509 PNP(IS=3f BF=77 BR=4 VAF=52.5 IKF=45m ISE=3f NE=2 RB=12.298 RE=666.67m RC=1.6667 CJC=1.3661p VJC=600m MJC=350m CJE=3.4152p VJE=700m MJE=350m TF=163.73p TR=4.2441n XTB=1.5)
+
+*# {"name": "2N2905", "category": "PNP HF", "symbol": "pnp", "model": "2N2905", "note": "The same chip as 2N2907. From cmp/standard.bjt"}
+.model 2N2905 PNP(IS=1E-14 VAF=120 BF=250 IKF=0.3 XTB=1.5 BR=3 CJC=8E-12 CJE=30E-12 TR=100E-9 TF=400E-12 ITF=1 VTF=2 XTF=3 RB=10 RC=.3 RE=.2 Vceo=40 Icrating=600m mfg=NXP)
+
+*# {"name": "2N3638", "category": "PNP HF", "symbol": "pnp", "model": "2N3638", "note": "From cmp/standard.bjt, 2N3638A"}
+.MODEL 2N3638 PNP(IS=650.6E-18 ISE=200f ISC=0 XTI=3 BF=63.49 BR=4.254 IKF=1.079 IKR=0 XTB=1.5 VAF=115.7 VAR=35 VJE=0.65 VJC=0.65 RE=0.15 RC=0.715 RB=10 CJE=19.82p CJC=14.76p XCJC=0.75 FC=0.5 NF=1 NR=1 NE=1.829 NC=2 MJE=0.3357 MJC=0.5383 TF=761.3p TR=121.3n ITF=0.65 VTF=5 XTF=1.7 EG=1.11 VCEO=25 ICRATING=500m MFG=NSC)
+
+*# {"name": "2N4258", "category": "PNP HF", "symbol": "pnp", "model": "2N4258", "note": "From cmp/standard.bjt"}
+.MODEL 2N4258 PNP(IS=545.6E-18 ISE=0 ISC=0 XTI=3 BF=61.42 BR=1.426 IKF=50m IKR=0 XTB=1.5 VAF=100 VAR=30 VJE=0.65 VJC=0.65 RE=0.15 RC=3.75 RB=10 CJE=2.65p CJC=2.77p XCJC=0.75 FC=0.5 NF=1 NR=1 NE=1.5 NC=2 MJE=0.3083 MJC=0.1416 TF=118.5p TR=4.109n ITF=0.5 VTF=3 XTF=6 EG=1.11 VCEO=12 ICRATING=50m MFG=NSC)
+
+*# {"name": "2N5160", "category": "PNP HF", "symbol": "pnp", "model": "2N5160", "note": "From cmp/standard.bjt"}
+.model 2N5160 pnp IS=10f BF=150 NF=1 VAF=50 IKF=40m ISE=80f NE=1.5 BR=1 NR=1 ISC=0 NC=1 RB=10 IRB=10n RBM=0.1 RE=0.01 RC=20 CJE=12p VJE=0.6 MJE=0.6 TF=50p XTF=4.00 VTF=4.00 ITF=0.300 PTF=20 CJC=8.5p VJC=0.75 MJC=0.333 XCJC=0.5 TR=100p XTB=1.5 EG=1.11 XTI=3 KF=0 AF=1 FC=0.5
+
+*# {"name": "2SA1016", "category": "PNP HF", "symbol": "pnp", "model": "2SA1016", "note": "Approximate: made from typical figures of a data sheet."}
+.model 2SA1016 PNP(IS=5f BF=220 BR=4 VAF=150 IKF=75m ISE=5f NE=2 RB=9.0513 RE=400m RC=1 CJC=6.0107p VJC=600m MJC=350m CJE=15.027p VJE=700m MJE=350m TF=1.3189n TR=28.937n XTB=1.5)
+
+*# {"name": "MPSH81", "category": "PNP HF", "symbol": "pnp", "model": "MPSH81", "note": "From cmp/standard.bjt"}
+.model MPSH81 PNP(Is=10f Xti=3 Eg=1.11 Vaf=100 Bf=133.8 Ise=1.678p Ne=2.159 Ikf=.1658 Nk=.901 Xtb=1.5 Var=100 Br=1 Isc=9.519n Nc=3.88 Ikr=5.813 Rc=7.838 Cjc=2.81p Mjc=.1615 Vjc=.8282 Fc=.5 Cje=2.695p Mje=.3214 Vje=.7026 Tr=11.32n Tf=97.83p Itf=69.29 Xtf=599u Vtf=10 Vceo=20 Icrating=50m mfg=Fairchild)
+
+*# {"name": "BFT92", "category": "PNP HF", "symbol": "pnp", "model": "BFT92", "note": "From MicroCap-LIBRARY-for-ngspice/ph_rfdev.lib"}
+.MODEL  BFT92   PNP  IS = 4.3756E-016 BF = 33.5815 NF = 1.0097 VAF = 23.3946
++    IKF = 9.9538E-002 ISE = 8.7054E-014 NE = 1.94395 BR = 4.9472
++    NR = 1.00254 VAR = 3.90385 IKR = 5.2816E-003 ISC = 3.5886E-014
++    NC = 1.3933 RB = 5 IRB = 1E-006 RBM = 5 RE = 1 RC = 10 EG = 1.11
++    XTI = 3 CJE = 7.4666E-013 VJE = .6 MJE = .35683 TF = 1.7492E-011
++    XTF = 1.3546 VTF = .155654 ITF = 1E-003 PTF = 45 CJC = 9.371E-013
++    VJC = .396455 MJC = .19995 XCJC = .106 TR = 8.422E-009
++    VJS = .75 FC = .767856

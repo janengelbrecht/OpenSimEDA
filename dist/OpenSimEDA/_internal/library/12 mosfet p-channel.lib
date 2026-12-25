@@ -1,0 +1,253 @@
+* MOSFET P-channel. Made by tools/build_library.py; changes are lost when it is run again.
+
+*# {"name": "BS250", "category": "MOSFET P-channel", "symbol": "pmos", "model": "BS250", "note": "From modelos_subckt/spice_complete/MOSFET.LIB"}
+.MODEL BS250 PMOS (LEVEL=1 VTO=-2 KP=.125 GAMMA=2.98U
++ PHI=.75 LAMBDA=1.66M RD=.84 RS=.84 IS=50F PB=.8 MJ=.46
++ CBD=43.0P CBS=51.6P CGSO=84N CGDO=70N CGBO=26N)
+
+*# {"name": "BSS84", "category": "MOSFET P-channel", "symbol": "pmos", "model": "BSS84", "note": "From cmp/standard.mos"}
+.model BSS84 VDMOS(pchan Rg=3 Vto=-2.1 Rd=2.4 Rs=1.8 Rb=3 Kp=.2 Cgdmax=.04n Cgdmin=.001n Cgs=.02n Cjo=.01n Is=2p ksubthres=.1 mfg=NXP Vds=-50 Ron=6000m Qg=1n)
+
+*# {"name": "VP0106", "category": "MOSFET P-channel", "symbol": "pmos", "model": "VP0106", "note": "From cmp/standard.mos"}
+.MODEL VP0106 PMOS (LEVEL=3 RS=0.43 NSUB=5.0E14 KAPPA=0.0411 TPG=-1 CGDO=2.6106E-11 RD=4.23 VTO=-2.850 VMAX=3.0E6 ETA=0.12098 NFS=3.384E11 TOX=1.10E-7 LD=1.1400E-9 UO=865.45 XJ=6.5E-7 THETA=4.063E-5 CGSO=4.2666E-11 L=2.5E-6 W=0.9E-2)
+
+*# {"name": "IRLML6401", "category": "MOSFET P-channel", "symbol": "pmos", "model": "IRLML6401", "note": "From MicroCap-LIBRARY-for-ngspice/irf.lib"}
+.SUBCKT IRLML6401 1 2 3
+M1 9 7 8 8 MM L=100u W=100u
+.MODEL MM PMOS LEVEL=1 IS=1e-32
++VTO=-1 LAMBDA=0.263457 KP=29.6411
++CGSO=6.28652e-06 CGDO=3.1e-07
+RS 8 3 0.0272644
+D1 1 3 MD
+.MODEL MD D IS=8.06174e-08 RS=0.0356243 N=1.5 BV=12
++IBV=0.00025 EG=1 XTI=1 TT=0
++CJO=1.19641e-10 VJ=5 M=0.898693 FC=0.5
+RDS 3 1 1e+06
+RD 9 1 0.0001
+RG 2 7 6
+D2 5 4 MD1
+.MODEL MD1 D IS=1e-32 N=50
++CJO=2.19221e-10 VJ=8.26497 M=0.9 FC=1e-08
+D3 5 0 MD2
+.MODEL MD2 D IS=1e-10 N=0.4 RS=3e-06
+RL 5 10 1
+FI2 7 9 VFI2 -1
+VFI2 4 0 0
+EV16 10 0 9 7 1
+CAP 11 10 1.20397e-09
+FI1 7 9 VFI1 -1
+VFI1 11 6 0
+RCAP 6 10 1
+D4 6 0 MD3
+.MODEL MD3 D IS=1e-10 N=0.4
+.ends
+
+*# {"name": "IRLML6402", "category": "MOSFET P-channel", "symbol": "pmos", "model": "IRLML6402", "note": "From MicroCap-LIBRARY-for-ngspice/irf.lib"}
+.SUBCKT IRLML6402 1 2 3
+M1 9 7 8 8 MM L=100u W=100u
+.MODEL MM PMOS LEVEL=1 IS=1e-32
++VTO=-1 LAMBDA=0.0111358 KP=12.788
++CGSO=5.36099e-06 CGDO=5.54234e-08
+RS 8 3 0.0246704
+D1 1 3 MD
+.MODEL MD D IS=2.03395e-08 RS=0.0432758 N=1.5 BV=20
++IBV=0.00025 EG=1 XTI=4 TT=1e-07
++CJO=1.11974e-10 VJ=0.5 M=0.3 FC=0.5
+RDS 3 1 5e+07
+RD 9 1 0.0001
+RG 2 7 29.2227
+D2 5 4 MD1
+.MODEL MD1 D IS=1e-32 N=50
++CJO=1.68841e-10 VJ=1.50027 M=0.3 FC=1e-08
+D3 5 0 MD2
+.MODEL MD2 D IS=1e-10 N=0.4 RS=3e-06
+RL 5 10 1
+FI2 7 9 VFI2 -1
+VFI2 4 0 0
+EV16 10 0 9 7 1
+CAP 11 10 9.68769e-10
+FI1 7 9 VFI1 -1
+VFI1 11 6 0
+RCAP 6 10 1
+D4 6 0 MD3
+.MODEL MD3 D IS=1e-10 N=0.4
+.ends
+
+*# {"name": "NDS356AP", "category": "MOSFET P-channel", "symbol": "pmos", "model": "NDS356AP", "note": "From MicroCap-LIBRARY-for-ngspice/On_Semi.lib"}
+.SUBCKT NDS356AP 20 10 30
+Rg 10 1 1
+M1 2 1 3 3 DMOS L=1u W=1u
+.MODEL DMOS PMOS(VTO=-1.62 KP=3.09
++THETA=0.25 VMAX=2.3E5 LEVEL=3)
+Cgs 1 3 206p
+Rd 20 4 9.54E-3 TC=.004
+Dds 4 3 DDS
+.MODEL DDS D(BV=30 M=3.31E-1 VJ=4.95E-1 CJO=286p)
+Dbody 20 3 DBODY
+.MODEL DBODY D(IS=5.9E-8 N=1.871288 RS=0.004605 TT=25n)
+Ra 4 2 9.54E-3 TC=.004
+Rs 3 5 0.5m
+Ls 5 30 0.5n
+M2 1 8 6 6 INTER
+E2 8 6 4 1 2
+.MODEL INTER PMOS(VTO=0 KP=10 LEVEL=1)
+Cgdmax 7 4 320p
+Rcgd 7 4 10meg
+Dgd 4 6 DGD
+Rdgd 4 6 10meg
+.MODEL DGD D(M=3.66E-1 VJ=1.68E-1 CJO=320p)
+M3 7 9 1 1 INTER
+E3 9 1 4 1 -2
+.MODEL M1 NMOS VTO=2.3 KP=100
+.model pmos VSWITCH Roff=1e6 Ron=0.3 Voff=0.0 Von=1.0
+.MODEL   RD     R        ( TC1    = 13.8374E-3      TC2    = 6.38887E-5                    )
+.MODEL   RS     R        ( TC1    = -4.71836E-3     TC2    = -1.39768E-5                   )
+.ends
+
+*# {"name": "IRF9510", "category": "MOSFET P-channel", "symbol": "pmos", "model": "IRF9510", "note": "From modelos_subckt/spice_complete/POWMOS3.LIB"}
+.SUBCKT IRF9510  10 20 40
+M1   1  2  3  3  DMOS L=1U W=1U
+RD  10  1  0.569
+RS  30  3  31M
+RG  20  2  37.5
+CGS  2  3  182P
+EGD 12  0  1  2  1
+VFB 14  0  0
+FFB  1  2  VFB  1
+CGD 13 14  231P
+R1  13  0  1
+D1  12 13  DLIM
+DDG 15 14  DCGD
+R2  12 15  1
+D2  15  0  DLIM
+DSD 10  3  DSUB
+LS  30 40  7.5N
+.MODEL DMOS PMOS (LEVEL=3 VMAX=208K THETA=58.1M ETA=2M VTO=-3.1 KP=0.469)
+.MODEL DCGD D (CJO=231P VJ=0.6 M=0.68)
+.MODEL DSUB D (IS=16.6N N=1.5 RS=1.19 BV=100 CJO=327P VJ=0.8 M=0.42 TT=82N)
+.MODEL DLIM D (IS=100U)
+.ends
+
+*# {"name": "IRF9520", "category": "MOSFET P-channel", "symbol": "pmos", "model": "IRF9520", "note": "From modelos_subckt/spice_complete/POWMOS3.LIB"}
+.SUBCKT IRF9520  10 20 40
+M1   1  2  3  3  DMOS L=1U W=1U
+RD  10  1  0.284
+RS  30  3  16M
+RG  20  2  22.1
+CGS  2  3  345P
+EGD 12  0  1  2  1
+VFB 14  0  0
+FFB  1  2  VFB  1
+CGD 13 14  578P
+R1  13  0  1
+D1  12 13  DLIM
+DDG 15 14  DCGD
+R2  12 15  1
+D2  15  0  DLIM
+DSD 10  3  DSUB
+LS  30 40  7.5N
+.MODEL DMOS PMOS (LEVEL=3 VMAX=208K THETA=58.1M ETA=2M VTO=-3.1 KP=1.1)
+.MODEL DCGD D (CJO=578P VJ=0.6 M=0.68)
+.MODEL DSUB D (IS=28.2N N=1.5 RS=0.816 BV=100 CJO=538P VJ=0.8 M=0.42 TT=98N)
+.MODEL DLIM D (IS=100U)
+.ends
+
+*# {"name": "IRF9530", "category": "MOSFET P-channel", "symbol": "pmos", "model": "IRF9530", "note": "From modelos_subckt/spice_complete/POWMOS.LIB"}
+.SUBCKT IRF9530  10 20 30
+M1   4  1  5  5  DMOS L=1U W=1U
+RG  20  1  21.4
+RD  10  4  .117
+RDS  4  5  2.54MEG
+CGD  7  4  787P
+RCG  7  4  10MEG
+MCG  7  9  1  1  SW
+ECG  9  1  1  4  1
+DGD  6  1  DCGD
+MDG  6  8  4  4  SW
+EDG  8  4  4  1  1
+DDS  4  5  DSUB
+LS   5 30  7.5N
+.MODEL DMOS PMOS (LEVEL=3 VMAX=6.6MEG THETA=220M VTO=-3.2
++ KP=3.2 RS=8.25M IS=504F CGSO=400U)
+.MODEL SW   PMOS (LEVEL=3 VTO=0 KP=20)
+.MODEL DCGD D (CJO=787P M=.5 VJ=.41)
+.MODEL DSUB D (IS=504F RS=.513 BV=100 IBV=.001
++ VJ=.8 M=.4 CJO=802P TT=432N)
+.ends
+
+*# {"name": "IRF9540N", "category": "MOSFET P-channel", "symbol": "pmos", "model": "IRF9540N", "note": "From lib/sym/ZZZ/IGBT/IRF/LIB/irf9540n.spi"}
+.SUBCKT IRF9540N 1 2 3
+M1 9 7 8 8 MM L=100u W=100u
+.MODEL MM PMOS LEVEL=1 IS=1e-32
++VTO=-3.76841 LAMBDA=0 KP=7.07146
++CGSO=1.11762e-05 CGDO=1e-11
+RS 8 3 0.0425484
+D1 1 3 MD
+.MODEL MD D IS=9.2473e-11 RS=0.00815502 N=1.22578 BV=100
++IBV=-0.00025 EG=1.2 XTI=4 TT=6.92199e-07
++CJO=7.99077e-10 VJ=1.46806 M=0.554057 FC=0.499996
+RDS 3 1 1e+06
+RD 9 1 0.0462318
+RG 2 7 7.07132
+D2 5 4 MD1
+.MODEL MD1 D IS=1e-32 N=50
++CJO=2.43656e-09 VJ=1.23601 M=0.748171 FC=1e-08
+D3 5 0 MD2
+.MODEL MD2 D IS=1e-10 N=0.4 RS=3e-06
+RL 5 10 1
+FI2 7 9 VFI2 -1
+VFI2 4 0 0
+EV16 10 0 9 7 1
+CAP 11 10 3.41908e-09
+FI1 7 9 VFI1 -1
+VFI1 11 6 0
+RCAP 6 10 1
+D4 6 0 MD3
+.MODEL MD3 D IS=1e-10 N=0.4
+.ends
+
+*# {"name": "IRF9640", "category": "MOSFET P-channel", "symbol": "pmos", "model": "IRF9640", "note": "From cmp/standard.mos"}
+.model IRF9640 VDMOS(pchan Rg=3 Vto=-3.5 Rd=.15 Rs=.15 Rb=.15 Kp=8 lambda=.01 mtriode=.5 Cgdmax=1.5n Cgdmin=.07n Cgs=1n Cjo=1n Is=38p ksubthres=.1 mfg=International_Rectifier Vds=-200 Ron=.5 Qg=44n)
+
+*# {"name": "IRF4905", "category": "MOSFET P-channel", "symbol": "pmos", "model": "IRF4905", "note": "From lib/sym/ZZZ/IGBT/IRF/LIB/irf4905.spi"}
+.SUBCKT IRF4905 1 2 3
+M1 9 7 8 8 MM L=100u W=100u
+.MODEL MM PMOS LEVEL=1 IS=1e-32
++VTO=-3.53713 LAMBDA=0.00549383 KP=23.3701
++CGSO=2.84439e-05 CGDO=1e-11
+RS 8 3 0.0101265
+D1 1 3 MD
+.MODEL MD D IS=1.29014e-08 RS=0.00297795 N=1.46717 BV=55
++IBV=0.00025 EG=1.2 XTI=4 TT=0
++CJO=3.56968e-09 VJ=1.17553 M=0.500933 FC=0.5
+RDS 3 1 2.2e+06
+RD 9 1 0.0001
+RG 2 7 6
+D2 5 4 MD1
+.MODEL MD1 D IS=1e-32 N=50
++CJO=4.83772e-09 VJ=0.625334 M=0.543532 FC=1e-08
+D3 5 0 MD2
+.MODEL MD2 D IS=1e-10 N=0.4 RS=3e-06
+RL 5 10 1
+FI2 7 9 VFI2 -1
+VFI2 4 0 0
+EV16 10 0 9 7 1
+CAP 11 10 6.08035e-09
+FI1 7 9 VFI1 -1
+VFI1 11 6 0
+RCAP 6 10 1
+D4 6 0 MD3
+.MODEL MD3 D IS=1e-10 N=0.4
+.ends
+
+*# {"name": "FQP27P06", "category": "MOSFET P-channel", "symbol": "pmos", "model": "FQP27P06", "note": "Approximate: made from typical figures of a data sheet."}
+.model FQP27P06 VDMOS(pchan VTO=-3 KP=6.4935 LAMBDA=5m RD=27.5m RS=5.5m RG=3 CGS=980p CGDMAX=720p CGDMIN=72p A=500m CJO=1.8617n VJ=800m M=450m IS=1p RB=16.5m TT=50n BV=60 IBV=250u)
+
+*# {"name": "NDP6020P", "category": "MOSFET P-channel", "symbol": "pmos", "model": "NDP6020P", "note": "Approximate: made from typical figures of a data sheet."}
+.model NDP6020P VDMOS(pchan VTO=-900m KP=16.938 LAMBDA=5m RD=20.5m RS=4.1m RG=3 CGS=1.375n CGDMAX=1.29n CGDMIN=129p A=500m CJO=2.4345n VJ=800m M=450m IS=1p RB=12.3m TT=50n BV=20 IBV=250u)
+
+*# {"name": "SPP80P06P", "category": "MOSFET P-channel", "symbol": "pmos", "model": "SPP80P06P", "note": "Approximate: made from typical figures of a data sheet."}
+.model SPP80P06P VDMOS(pchan VTO=-3 KP=17.007 LAMBDA=5m RD=10.5m RS=2.1m RG=3 CGS=3.559n CGDMAX=2.802n CGDMIN=280.2p A=500m CJO=3.7472n VJ=800m M=450m IS=1p RB=6.3m TT=50n BV=60 IBV=250u)
+
+*# {"name": "DMP3098L", "category": "MOSFET P-channel", "symbol": "pmos", "model": "DMP3098L", "note": "Approximate: made from typical figures of a data sheet."}
+.model DMP3098L VDMOS(pchan VTO=-1.8 KP=5.4443 LAMBDA=5m RD=28m RS=5.6m RG=3 CGS=287p CGDMAX=294p CGDMIN=29.4p A=500m CJO=100.24p VJ=800m M=450m IS=1p RB=16.8m TT=50n BV=30 IBV=250u)

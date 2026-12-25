@@ -1,0 +1,412 @@
+* TTL logic. Made by tools/build_library.py; changes are lost when it is run again.
+
+*# {"name": "74LS00", "category": "TTL logic", "symbol": "logic_nand", "model": "74LS00", "description": "NAND gate, one of four", "note": "Made for OpenSimEDA. The supply pins must be connected."}
+.subckt 74LS00 a b y vcc gnd
+X_a a a_d vcc gnd IN
+X_b b b_d vcc gnd IN
+A1 [a_d b_d] y_q M1
+X_y y_q one y vcc gnd OUT
+A_one one PULL
+.model M1 d_nand(rise_delay=9n fall_delay=9n)
+.subckt IN in d vcc gnd
+Rin in vcc 20k
+Cin in gnd 3p
+B1 a 0 V=V(in,gnd)-1.3
+A1 [a] [d] ADC
+.model ADC adc_bridge(in_low=-20m in_high=20m)
+.ends
+.model PULL d_pullup(load=1p)
+.subckt OUT d e y vcc gnd
+A1 [d e] [a b] DAC
+B1 vcc y I=max(V(vcc,y)-1.2,-0.5)*V(a)*V(b)/(40)
+B2 y gnd I=V(y,gnd)*(1-V(a))*V(b)/(40)
+R1 y gnd 1g
+.model DAC dac_bridge(out_low=0 out_high=1 out_undef=0.5 t_rise=5n t_fall=5n)
+.ends
+.ends
+
+*# {"name": "74LS02", "category": "TTL logic", "symbol": "logic_nor", "model": "74LS02", "description": "NOR gate, one of four", "note": "Made for OpenSimEDA. The supply pins must be connected."}
+.subckt 74LS02 a b y vcc gnd
+X_a a a_d vcc gnd IN
+X_b b b_d vcc gnd IN
+A1 [a_d b_d] y_q M1
+X_y y_q one y vcc gnd OUT
+A_one one PULL
+.model M1 d_nor(rise_delay=9n fall_delay=9n)
+.subckt IN in d vcc gnd
+Rin in vcc 20k
+Cin in gnd 3p
+B1 a 0 V=V(in,gnd)-1.3
+A1 [a] [d] ADC
+.model ADC adc_bridge(in_low=-20m in_high=20m)
+.ends
+.model PULL d_pullup(load=1p)
+.subckt OUT d e y vcc gnd
+A1 [d e] [a b] DAC
+B1 vcc y I=max(V(vcc,y)-1.2,-0.5)*V(a)*V(b)/(40)
+B2 y gnd I=V(y,gnd)*(1-V(a))*V(b)/(40)
+R1 y gnd 1g
+.model DAC dac_bridge(out_low=0 out_high=1 out_undef=0.5 t_rise=5n t_fall=5n)
+.ends
+.ends
+
+*# {"name": "74LS04", "category": "TTL logic", "symbol": "logic_inverter", "model": "74LS04", "description": "Inverter, one of six", "note": "Made for OpenSimEDA. The supply pins must be connected."}
+.subckt 74LS04 a y vcc gnd
+X_a a a_d vcc gnd IN
+A1 a_d y_q M1
+X_y y_q one y vcc gnd OUT
+A_one one PULL
+.model M1 d_inverter(rise_delay=9n fall_delay=9n)
+.subckt IN in d vcc gnd
+Rin in vcc 20k
+Cin in gnd 3p
+B1 a 0 V=V(in,gnd)-1.3
+A1 [a] [d] ADC
+.model ADC adc_bridge(in_low=-20m in_high=20m)
+.ends
+.model PULL d_pullup(load=1p)
+.subckt OUT d e y vcc gnd
+A1 [d e] [a b] DAC
+B1 vcc y I=max(V(vcc,y)-1.2,-0.5)*V(a)*V(b)/(40)
+B2 y gnd I=V(y,gnd)*(1-V(a))*V(b)/(40)
+R1 y gnd 1g
+.model DAC dac_bridge(out_low=0 out_high=1 out_undef=0.5 t_rise=5n t_fall=5n)
+.ends
+.ends
+
+*# {"name": "74LS08", "category": "TTL logic", "symbol": "logic_and", "model": "74LS08", "description": "AND gate, one of four", "note": "Made for OpenSimEDA. The supply pins must be connected."}
+.subckt 74LS08 a b y vcc gnd
+X_a a a_d vcc gnd IN
+X_b b b_d vcc gnd IN
+A1 [a_d b_d] y_q M1
+X_y y_q one y vcc gnd OUT
+A_one one PULL
+.model M1 d_and(rise_delay=9n fall_delay=9n)
+.subckt IN in d vcc gnd
+Rin in vcc 20k
+Cin in gnd 3p
+B1 a 0 V=V(in,gnd)-1.3
+A1 [a] [d] ADC
+.model ADC adc_bridge(in_low=-20m in_high=20m)
+.ends
+.model PULL d_pullup(load=1p)
+.subckt OUT d e y vcc gnd
+A1 [d e] [a b] DAC
+B1 vcc y I=max(V(vcc,y)-1.2,-0.5)*V(a)*V(b)/(40)
+B2 y gnd I=V(y,gnd)*(1-V(a))*V(b)/(40)
+R1 y gnd 1g
+.model DAC dac_bridge(out_low=0 out_high=1 out_undef=0.5 t_rise=5n t_fall=5n)
+.ends
+.ends
+
+*# {"name": "74LS14", "category": "TTL logic", "symbol": "logic_inverter_schmitt", "model": "74LS14", "description": "Inverter with Schmitt trigger, one of six", "note": "Made for OpenSimEDA. The supply pins must be connected."}
+.subckt 74LS14 a y vcc gnd
+X_a a a_d vcc gnd SIN
+A1 a_d y_q M1
+X_y y_q one y vcc gnd OUT
+A_one one PULL
+.model M1 d_inverter(rise_delay=9n fall_delay=9n)
+.subckt SIN in d vcc gnd
+Rin in vcc 20k
+Cin in gnd 3p
+B1 h 0 V=V(in,gnd)-(V(a)>0.5 ? 0.8 : 1.6)>0 ? 1 : 0
+R1 h a 1k
+C1 a 0 1p
+A1 [a] [d] ADC
+.model ADC adc_bridge(in_low=0.4 in_high=0.6)
+.ends
+.model PULL d_pullup(load=1p)
+.subckt OUT d e y vcc gnd
+A1 [d e] [a b] DAC
+B1 vcc y I=max(V(vcc,y)-1.2,-0.5)*V(a)*V(b)/(40)
+B2 y gnd I=V(y,gnd)*(1-V(a))*V(b)/(40)
+R1 y gnd 1g
+.model DAC dac_bridge(out_low=0 out_high=1 out_undef=0.5 t_rise=5n t_fall=5n)
+.ends
+.ends
+
+*# {"name": "74LS32", "category": "TTL logic", "symbol": "logic_or", "model": "74LS32", "description": "OR gate, one of four", "note": "Made for OpenSimEDA. The supply pins must be connected."}
+.subckt 74LS32 a b y vcc gnd
+X_a a a_d vcc gnd IN
+X_b b b_d vcc gnd IN
+A1 [a_d b_d] y_q M1
+X_y y_q one y vcc gnd OUT
+A_one one PULL
+.model M1 d_or(rise_delay=9n fall_delay=9n)
+.subckt IN in d vcc gnd
+Rin in vcc 20k
+Cin in gnd 3p
+B1 a 0 V=V(in,gnd)-1.3
+A1 [a] [d] ADC
+.model ADC adc_bridge(in_low=-20m in_high=20m)
+.ends
+.model PULL d_pullup(load=1p)
+.subckt OUT d e y vcc gnd
+A1 [d e] [a b] DAC
+B1 vcc y I=max(V(vcc,y)-1.2,-0.5)*V(a)*V(b)/(40)
+B2 y gnd I=V(y,gnd)*(1-V(a))*V(b)/(40)
+R1 y gnd 1g
+.model DAC dac_bridge(out_low=0 out_high=1 out_undef=0.5 t_rise=5n t_fall=5n)
+.ends
+.ends
+
+*# {"name": "74LS86", "category": "TTL logic", "symbol": "logic_xor", "model": "74LS86", "description": "XOR gate, one of four", "note": "Made for OpenSimEDA. The supply pins must be connected."}
+.subckt 74LS86 a b y vcc gnd
+X_a a a_d vcc gnd IN
+X_b b b_d vcc gnd IN
+A1 [a_d b_d] y_q M1
+X_y y_q one y vcc gnd OUT
+A_one one PULL
+.model M1 d_xor(rise_delay=9n fall_delay=9n)
+.subckt IN in d vcc gnd
+Rin in vcc 20k
+Cin in gnd 3p
+B1 a 0 V=V(in,gnd)-1.3
+A1 [a] [d] ADC
+.model ADC adc_bridge(in_low=-20m in_high=20m)
+.ends
+.model PULL d_pullup(load=1p)
+.subckt OUT d e y vcc gnd
+A1 [d e] [a b] DAC
+B1 vcc y I=max(V(vcc,y)-1.2,-0.5)*V(a)*V(b)/(40)
+B2 y gnd I=V(y,gnd)*(1-V(a))*V(b)/(40)
+R1 y gnd 1g
+.model DAC dac_bridge(out_low=0 out_high=1 out_undef=0.5 t_rise=5n t_fall=5n)
+.ends
+.ends
+
+*# {"name": "74LS74", "category": "TTL logic", "model": "74LS74", "description": "D flip-flop, one of two", "order": [1, 2, 3, 4, 6, 7, 5, 8], "left": ["D", "CLK", "PRE", "CLR"], "right": ["vcc", "Q", "QN", "gnd"], "note": "Made for OpenSimEDA. The supply pins must be connected."}
+.subckt 74LS74 D CLK PRE CLR Q QN vcc gnd
+X_D D D_d vcc gnd IN
+X_CLK CLK CLK_d vcc gnd IN
+X_PRE PRE PRE_d vcc gnd IN
+X_CLR CLR CLR_d vcc gnd IN
+A1 PRE_d s M1
+A2 CLR_d r M1
+A3 D_d CLK_d s r Q_q QN_q M2
+X_Q Q_q one Q vcc gnd OUT
+X_QN QN_q one QN vcc gnd OUT
+A_one one PULL
+.model M1 d_inverter(rise_delay=1n fall_delay=1n)
+.model M2 d_dff(clk_delay=9n set_delay=9n reset_delay=9n ic=0 rise_delay=1n fall_delay=1n)
+.subckt IN in d vcc gnd
+Rin in vcc 20k
+Cin in gnd 3p
+B1 a 0 V=V(in,gnd)-1.3
+A1 [a] [d] ADC
+.model ADC adc_bridge(in_low=-20m in_high=20m)
+.ends
+.model PULL d_pullup(load=1p)
+.subckt OUT d e y vcc gnd
+A1 [d e] [a b] DAC
+B1 vcc y I=max(V(vcc,y)-1.2,-0.5)*V(a)*V(b)/(40)
+B2 y gnd I=V(y,gnd)*(1-V(a))*V(b)/(40)
+R1 y gnd 1g
+.model DAC dac_bridge(out_low=0 out_high=1 out_undef=0.5 t_rise=5n t_fall=5n)
+.ends
+.ends
+
+*# {"name": "74LS90", "category": "TTL logic", "model": "74LS90", "description": "Decade counter", "order": [1, 2, 3, 4, 5, 6, 8, 9, 10, 11, 7, 12], "left": ["CKA", "CKB", "R01", "R02", "R91", "R92"], "right": ["vcc", "QA", "QB", "QC", "QD", "gnd"], "note": "Made for OpenSimEDA. The supply pins must be connected."}
+.subckt 74LS90 CKA CKB R01 R02 R91 R92 QA QB QC QD vcc gnd
+X_CKA CKA CKA_d vcc gnd IN
+X_CKB CKB CKB_d vcc gnd IN
+X_R01 R01 R01_d vcc gnd IN
+X_R02 R02 R02_d vcc gnd IN
+X_R91 R91 R91_d vcc gnd IN
+X_R92 R92 R92_d vcc gnd IN
+A1 CKA_d ca M1
+A2 CKB_d cb M1
+A3 [R91_d R92_d] nine M2
+A4 [R91_d R92_d] not9 M3
+A5 [R01_d R02_d not9] zero M2
+A6 [zero nine] low M4
+A7 [QB_q QD_q] nb M5
+A8 [QB_q QC_q] nc M6
+A9 [QB_q QC_q] nd M2
+A10 QAn ca nine zero QA_q QAn M7
+A11 nb cb null low QB_q null M7
+A12 nc cb null low QC_q null M7
+A13 nd cb nine zero QD_q null M7
+X_QA QA_q one QA vcc gnd OUT
+X_QB QB_q one QB vcc gnd OUT
+X_QC QC_q one QC vcc gnd OUT
+X_QD QD_q one QD vcc gnd OUT
+A_one one PULL
+.model M1 d_inverter(rise_delay=1n fall_delay=1n)
+.model M2 d_and(rise_delay=1n fall_delay=1n)
+.model M3 d_nand(rise_delay=1n fall_delay=1n)
+.model M4 d_or(rise_delay=1n fall_delay=1n)
+.model M5 d_nor(rise_delay=1n fall_delay=1n)
+.model M6 d_xor(rise_delay=1n fall_delay=1n)
+.model M7 d_dff(clk_delay=9n set_delay=9n reset_delay=9n ic=0 rise_delay=1n fall_delay=1n)
+.subckt IN in d vcc gnd
+Rin in vcc 20k
+Cin in gnd 3p
+B1 a 0 V=V(in,gnd)-1.3
+A1 [a] [d] ADC
+.model ADC adc_bridge(in_low=-20m in_high=20m)
+.ends
+.model PULL d_pullup(load=1p)
+.subckt OUT d e y vcc gnd
+A1 [d e] [a b] DAC
+B1 vcc y I=max(V(vcc,y)-1.2,-0.5)*V(a)*V(b)/(40)
+B2 y gnd I=V(y,gnd)*(1-V(a))*V(b)/(40)
+R1 y gnd 1g
+.model DAC dac_bridge(out_low=0 out_high=1 out_undef=0.5 t_rise=5n t_fall=5n)
+.ends
+.ends
+
+*# {"name": "74LS138", "category": "TTL logic", "model": "74LS138", "description": "3-to-8 decoder", "order": [1, 2, 3, 4, 5, 6, 8, 9, 10, 11, 12, 13, 14, 15, 7, 16], "left": ["A", "B", "C", "G1", "G2A", "G2B"], "right": ["vcc", "Y0", "Y1", "Y2", "Y3", "Y4", "Y5", "Y6", "Y7", "gnd"], "note": "Made for OpenSimEDA. The supply pins must be connected."}
+.subckt 74LS138 A B C G1 G2A G2B Y0 Y1 Y2 Y3 Y4 Y5 Y6 Y7 vcc gnd
+X_A A A_d vcc gnd IN
+X_B B B_d vcc gnd IN
+X_C C C_d vcc gnd IN
+X_G1 G1 G1_d vcc gnd IN
+X_G2A G2A G2A_d vcc gnd IN
+X_G2B G2B G2B_d vcc gnd IN
+A1 A_d A_n M1
+A2 B_d B_n M1
+A3 C_d C_n M1
+A4 G2A_d G2A_n M1
+A5 G2B_d G2B_n M1
+A6 [A_n B_n C_n G1_d G2A_n G2B_n] Y0_q M2
+A7 [A_d B_n C_n G1_d G2A_n G2B_n] Y1_q M2
+A8 [A_n B_d C_n G1_d G2A_n G2B_n] Y2_q M2
+A9 [A_d B_d C_n G1_d G2A_n G2B_n] Y3_q M2
+A10 [A_n B_n C_d G1_d G2A_n G2B_n] Y4_q M2
+A11 [A_d B_n C_d G1_d G2A_n G2B_n] Y5_q M2
+A12 [A_n B_d C_d G1_d G2A_n G2B_n] Y6_q M2
+A13 [A_d B_d C_d G1_d G2A_n G2B_n] Y7_q M2
+X_Y0 Y0_q one Y0 vcc gnd OUT
+X_Y1 Y1_q one Y1 vcc gnd OUT
+X_Y2 Y2_q one Y2 vcc gnd OUT
+X_Y3 Y3_q one Y3 vcc gnd OUT
+X_Y4 Y4_q one Y4 vcc gnd OUT
+X_Y5 Y5_q one Y5 vcc gnd OUT
+X_Y6 Y6_q one Y6 vcc gnd OUT
+X_Y7 Y7_q one Y7 vcc gnd OUT
+A_one one PULL
+.model M1 d_inverter(rise_delay=1n fall_delay=1n)
+.model M2 d_nand(rise_delay=9n fall_delay=9n)
+.subckt IN in d vcc gnd
+Rin in vcc 20k
+Cin in gnd 3p
+B1 a 0 V=V(in,gnd)-1.3
+A1 [a] [d] ADC
+.model ADC adc_bridge(in_low=-20m in_high=20m)
+.ends
+.model PULL d_pullup(load=1p)
+.subckt OUT d e y vcc gnd
+A1 [d e] [a b] DAC
+B1 vcc y I=max(V(vcc,y)-1.2,-0.5)*V(a)*V(b)/(40)
+B2 y gnd I=V(y,gnd)*(1-V(a))*V(b)/(40)
+R1 y gnd 1g
+.model DAC dac_bridge(out_low=0 out_high=1 out_undef=0.5 t_rise=5n t_fall=5n)
+.ends
+.ends
+
+*# {"name": "74LS244", "category": "TTL logic", "model": "74LS244", "description": "Octal buffer with tri-state outputs", "order": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 12, 13, 14, 15, 16, 17, 18, 19, 11, 20], "left": ["1G", "1A1", "1A2", "1A3", "1A4", "2G", "2A1", "2A2", "2A3", "2A4"], "right": ["vcc", "1Y1", "1Y2", "1Y3", "1Y4", "2Y1", "2Y2", "2Y3", "2Y4", "gnd"], "note": "Made for OpenSimEDA. The supply pins must be connected."}
+.subckt 74LS244 1G 1A1 1A2 1A3 1A4 2G 2A1 2A2 2A3 2A4 1Y1 1Y2 1Y3 1Y4 2Y1 2Y2 2Y3 2Y4 vcc gnd
+X_1G 1G 1G_d vcc gnd IN
+X_2G 2G 2G_d vcc gnd IN
+X_1A1 1A1 1A1_d vcc gnd IN
+X_1A2 1A2 1A2_d vcc gnd IN
+X_1A3 1A3 1A3_d vcc gnd IN
+X_1A4 1A4 1A4_d vcc gnd IN
+X_2A1 2A1 2A1_d vcc gnd IN
+X_2A2 2A2 2A2_d vcc gnd IN
+X_2A3 2A3 2A3_d vcc gnd IN
+X_2A4 2A4 2A4_d vcc gnd IN
+A1 1G_d on1 M1
+A2 1A1_d 1Y1_q M2
+A3 1A2_d 1Y2_q M2
+A4 1A3_d 1Y3_q M2
+A5 1A4_d 1Y4_q M2
+X_1Y1 1Y1_q on1 1Y1 vcc gnd OUT
+X_1Y2 1Y2_q on1 1Y2 vcc gnd OUT
+X_1Y3 1Y3_q on1 1Y3 vcc gnd OUT
+X_1Y4 1Y4_q on1 1Y4 vcc gnd OUT
+A6 2G_d on2 M1
+A7 2A1_d 2Y1_q M2
+A8 2A2_d 2Y2_q M2
+A9 2A3_d 2Y3_q M2
+A10 2A4_d 2Y4_q M2
+X_2Y1 2Y1_q on2 2Y1 vcc gnd OUT
+X_2Y2 2Y2_q on2 2Y2 vcc gnd OUT
+X_2Y3 2Y3_q on2 2Y3 vcc gnd OUT
+X_2Y4 2Y4_q on2 2Y4 vcc gnd OUT
+.model M1 d_inverter(rise_delay=9n fall_delay=9n)
+.model M2 d_buffer(rise_delay=9n fall_delay=9n)
+.subckt IN in d vcc gnd
+Rin in vcc 20k
+Cin in gnd 3p
+B1 a 0 V=V(in,gnd)-1.3
+A1 [a] [d] ADC
+.model ADC adc_bridge(in_low=-20m in_high=20m)
+.ends
+.model PULL d_pullup(load=1p)
+.subckt OUT d e y vcc gnd
+A1 [d e] [a b] DAC
+B1 vcc y I=max(V(vcc,y)-1.2,-0.5)*V(a)*V(b)/(40)
+B2 y gnd I=V(y,gnd)*(1-V(a))*V(b)/(40)
+R1 y gnd 1g
+.model DAC dac_bridge(out_low=0 out_high=1 out_undef=0.5 t_rise=5n t_fall=5n)
+.ends
+.ends
+
+*# {"name": "74LS595", "category": "TTL logic", "model": "74LS595", "description": "8-bit shift register with latch", "order": [1, 2, 3, 4, 5, 7, 8, 9, 10, 11, 12, 13, 14, 15, 6, 16], "left": ["SER", "SRCLK", "SRCLR", "RCLK", "OE"], "right": ["vcc", "QA", "QB", "QC", "QD", "QE", "QF", "QG", "QH", "QH1", "gnd"], "note": "Made for OpenSimEDA. The supply pins must be connected."}
+.subckt 74LS595 SER SRCLK SRCLR RCLK OE QA QB QC QD QE QF QG QH QH1 vcc gnd
+X_SER SER SER_d vcc gnd IN
+X_SRCLK SRCLK SRCLK_d vcc gnd IN
+X_SRCLR SRCLR SRCLR_d vcc gnd IN
+X_RCLK RCLK RCLK_d vcc gnd IN
+X_OE OE OE_d vcc gnd IN
+A1 SRCLR_d clear M1
+A2 OE_d on M2
+A3 SER_d SRCLK_d null clear s0 null M3
+A4 s0 RCLK_d null null QA_q null M3
+A5 s0 SRCLK_d null clear s1 null M3
+A6 s1 RCLK_d null null QB_q null M3
+A7 s1 SRCLK_d null clear s2 null M3
+A8 s2 RCLK_d null null QC_q null M3
+A9 s2 SRCLK_d null clear s3 null M3
+A10 s3 RCLK_d null null QD_q null M3
+A11 s3 SRCLK_d null clear s4 null M3
+A12 s4 RCLK_d null null QE_q null M3
+A13 s4 SRCLK_d null clear s5 null M3
+A14 s5 RCLK_d null null QF_q null M3
+A15 s5 SRCLK_d null clear s6 null M3
+A16 s6 RCLK_d null null QG_q null M3
+A17 s6 SRCLK_d null clear s7 null M3
+A18 s7 RCLK_d null null QH_q null M3
+A19 s7 QH1_q M4
+X_QA QA_q on QA vcc gnd OUT
+X_QB QB_q on QB vcc gnd OUT
+X_QC QC_q on QC vcc gnd OUT
+X_QD QD_q on QD vcc gnd OUT
+X_QE QE_q on QE vcc gnd OUT
+X_QF QF_q on QF vcc gnd OUT
+X_QG QG_q on QG vcc gnd OUT
+X_QH QH_q on QH vcc gnd OUT
+X_QH1 QH1_q one QH1 vcc gnd OUT
+A_one one PULL
+.model M1 d_inverter(rise_delay=1n fall_delay=1n)
+.model M2 d_inverter(rise_delay=9n fall_delay=9n)
+.model M3 d_dff(clk_delay=9n set_delay=9n reset_delay=9n ic=0 rise_delay=1n fall_delay=1n)
+.model M4 d_buffer(rise_delay=1n fall_delay=1n)
+.subckt IN in d vcc gnd
+Rin in vcc 20k
+Cin in gnd 3p
+B1 a 0 V=V(in,gnd)-1.3
+A1 [a] [d] ADC
+.model ADC adc_bridge(in_low=-20m in_high=20m)
+.ends
+.model PULL d_pullup(load=1p)
+.subckt OUT d e y vcc gnd
+A1 [d e] [a b] DAC
+B1 vcc y I=max(V(vcc,y)-1.2,-0.5)*V(a)*V(b)/(40)
+B2 y gnd I=V(y,gnd)*(1-V(a))*V(b)/(40)
+R1 y gnd 1g
+.model DAC dac_bridge(out_low=0 out_high=1 out_undef=0.5 t_rise=5n t_fall=5n)
+.ends
+.ends

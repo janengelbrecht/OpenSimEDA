@@ -1,0 +1,94 @@
+* NPN HF. Made by tools/build_library.py; changes are lost when it is run again.
+
+*# {"name": "BF199", "category": "NPN HF", "symbol": "npn", "model": "BF199", "note": "From cmp/standard.bjt"}
+.MODEL BF199 NPN( IS=4.031E-16 NF=0.9847 ISE=9.187E-17 NE=1.24 BF=122.5 IKF=0.065 VAF=135 NR=0.991 ISC=4.1E-13 NC=1.37 BR=5.036 IKR=0.04 VAR=8 RB=16 IRB=0.0004 RBM=8 RE=0.402 RC=5 XTB=0 EG=1.11 XTI=3 CJE=2.258p VJE=0.444 MJE=0.136 TF=2.92E-10 XTF=8 VTF=8 ITF=0.14 PTF=20 CJC=9.333E-13 VJC=0.2488 MJC=0.1974 XCJC=0.86 TR=35n FC=0.9 Vceo=25 Icrating=25m mfg=Philips)
+
+*# {"name": "BF240", "category": "NPN HF", "symbol": "npn", "model": "BF240", "note": "From cmp/standard.bjt"}
+.MODEL BF240 NPN(IS=6.686E-16 ISE=1.84f ISC=9.197f XTI=3 BF=135 BR=6.24 IKF=0.06 IKR=0.05 XTB=1.5 VAF=116.5 VAR=5.34 VJE=0.55 VJC=0.1927 RE=0.6 RC=1.8 RB=1 RBM=0.5 IRB=0.01 CJE=2.288p CJC=9.099E-13 XCJC=0.811 FC=0.8999 NF=0.9934 NR=1.003 NE=1.632 NC=1.133 MJE=0.2019 MJC=0.1982 TF=2.911E-10 TR=1m2 ITF=0.1644 VTF=1.762 XTF=54.94 EG=1.11 VCEO=40 ICRATING=25m MFG=PHILIPS)
+
+*# {"name": "BF241", "category": "NPN HF", "symbol": "npn", "model": "BF241", "note": "Approximate: made from typical figures of a data sheet."}
+.model BF241 NPN(IS=2.5f BF=82.5 BR=4 VAF=60 IKF=37.5m ISE=2.5f NE=2 RB=13.719 RE=800m RC=2 CJC=1.0929p VJC=600m MJC=350m CJE=2.7321p VJE=700m MJE=350m TF=408.19p TR=9.0946n XTB=1.5)
+
+*# {"name": "BF254", "category": "NPN HF", "symbol": "npn", "model": "BF254", "note": "Approximate: made from typical figures of a data sheet."}
+.model BF254 NPN(IS=3f BF=126.5 BR=4 VAF=30 IKF=45m ISE=3f NE=2 RB=12.298 RE=666.67m RC=1.6667 CJC=2.4589p VJC=600m MJC=350m CJE=6.1473p VJE=700m MJE=350m TF=524.87p TR=12.243n XTB=1.5)
+
+*# {"name": "BF255", "category": "NPN HF", "symbol": "npn", "model": "BF255", "note": "Approximate: made from typical figures of a data sheet."}
+.model BF255 NPN(IS=3f BF=73.7 BR=4 VAF=30 IKF=45m ISE=3f NE=2 RB=12.298 RE=666.67m RC=1.6667 CJC=2.4589p VJC=600m MJC=350m CJE=6.1473p VJE=700m MJE=350m TF=708.51p TR=15.915n XTB=1.5)
+
+*# {"name": "BF494", "category": "NPN HF", "symbol": "npn", "model": "BF494", "note": "From cmp/standard.bjt"}
+.MODEL BF494 NPN (IS=3.0731e-10 BF=140 BR=1 CJE=2p CJC=2p VJE=0.75 VJC=0.75 TF=5.174e-10 TR=1e-08 MJE=0.33 MJC=0.33 VA=100 IKF=0.01 VAR=100 IKR=0.01 XTF=10 VTF=10 ITF=1 PTF=0 XTB=0 EG=1.11 XTI=3 FC=0.5)
+
+*# {"name": "BF495", "category": "NPN HF", "symbol": "npn", "model": "BF495", "note": "From cmp/standard.bjt"}
+.model BF495 NPN(IS=3.0731e-10 BF=80 BR=1 CJE=2p CJC=2p VJE=0.75 VJC=0.75 TF=5.174e-10 TR=1e-08 MJE=0.33 MJC=0.33 VA=100 IKF=0.01 VAR=100 IKR=0.01 XTF=10 VTF=10 ITF=1 XTB=0 EG=1.11 XTI=3)
+
+*# {"name": "2N2369", "category": "NPN HF", "symbol": "npn", "model": "2N2369", "note": "From cmp/standard.bjt"}
+.model 2N2369 NPN(Is=44.14f Xti=3 Eg=1.11 Vaf=100 Bf=78.32 Ne=1.389 Ise=91.95f Ikf=.3498 Xtb=1.5 Br=12.69m Nc=2 Isc=0 Ikr=0 Rc=.6 Cjc=2.83p Mjc=86.19m Vjc=.75 Fc=.5 Cje=4.5p Mje=.2418 Vje=.75 Tr=1.073u Tf=227.6p Itf=.3 Vtf=4 Xtf=4 Rb=10 Vceo=15 Icrating=200m mfg=NXP)
+
+*# {"name": "2N3866", "category": "NPN HF", "symbol": "npn", "model": "2N3866", "note": "From cmp/standard.bjt"}
+.MODEL 2N3866 NPN (BF=100 VAF=240 VAR=24 RC=4.9 RB=12.2 RE=0.132 IKF=0.28 ISE=3.6E-14 TF=7.1E-11 TR=8n ITF=0.12 VTF=9.9 CJC=2.7p CJE=3.5p XTI=3 NE=1.5 ISC=1.2E-14 EG=1.11 XTB=1.5 BR=1.5 VJC=0.75 VJE=0.75 IS=4f MJC=0.33 MJE=0.33 XTF=4.0 IKR=0.28 KF=1f NC=1.7 FC=0.5 RBM=9 IRB=0.04 XCJC=0.5 )
+
+*# {"name": "2N4427", "category": "NPN HF", "symbol": "npn", "model": "2N4427", "note": "From MicroCap-LIBRARY-for-ngspice/cs.lib"}
+.MODEL 2N4427  NPN (
++ IS=13.232E-12
++ BF=1.2948E3
++ VAF=100
++ IKF=.13116
++ ISE=785.43E-12
++ NE=1.7362
++ BR=1.0408
++ VAR=100
++ IKR=3.3880
++ ISC=13.232E-12
++ NC=1.4860
++ NK=.72187
++ RB=8.9057
++ RC=1.7862
++ CJE=31.375E-12
++ VJE=.87558
++ MJE=.31831
++ CJC=7.3111E-12
++ VJC=.76419
++ MJC=.30725
++ TF=178.96E-12
++ XTF=10.044
++ VTF=10.275
++ ITF=5.8742
++ TR=10.000E-9 )
+
+*# {"name": "2N5109", "category": "NPN HF", "symbol": "npn", "model": "2N5109", "note": "From cmp/standard.bjt"}
+.MODEL 2N5109 NPN (BF=44 VAF=160 VAR=16 RC=0.69 RB=1.57 RE=2.75 IKF=0.28 ISE=0.36E-13 TF=0.111n TR=8n ITF=0.82E-01 VTF=0.66E+01 CJC=3p CJE=2p XTI=3 NE=1.5 ISC=0.12E-13 EG=1.11 XTB=1.5 BR=1.14 VJC=0.75 VJE=0.75 IS=0.40E-14 MJC=0.33 MJE=0.33 XTF=4 IKR=0.28 KF=1f NC=1.7 FC=0.5 RBM=1.1 IRB=0.40E-01 XCJC=0.5 mfg=Motorola )
+
+*# {"name": "2SC1674", "category": "NPN HF", "symbol": "npn", "model": "2SC1674", "note": "Approximate: made from typical figures of a data sheet."}
+.model 2SC1674 NPN(IS=2f BF=99 BR=4 VAF=30 IKF=30m ISE=2f NE=2 RB=15.685 RE=1 RC=2.5 CJC=2.7321p VJC=600m MJC=350m CJE=6.8304p VJE=700m MJE=350m TF=119.83p TR=5.3052n XTB=1.5)
+
+*# {"name": "2SC3355", "category": "NPN HF", "symbol": "npn", "model": "2SC3355", "note": "From cmp/standard.bjt"}
+.model 2SC3355 npn IS=0.5345f BF=83 NF=1.0022 VAF=86 IKF=0.5 ISE=1.331p NE=2.2447 BR=10.2 NR=1.03 VAR=30 IKR=0.466 ISC=10.56p NC=1.055 RB=140 IRB=8u RBM=20 RE=0.56 RC=3.48 CJE=3.24p VJE=0.6 MJE=0.3014 TF=10p XTF=14 VTF=2 ITF=35m PTF=0 CJC=2.29p VJC=0.75 MJC=0.3004 XCJC=0.5 TR=3n XTB=1.5 EG=1.11 XTI=3.0 FC=0.5
+
+*# {"name": "BFR91", "category": "NPN HF", "symbol": "npn", "model": "BFR91", "note": "From modelos_subckt/spice_complete/RF.LIB"}
+.SUBCKT BFR91 1 2 3
+LC 1 4 0.109E-9
+LB 2 6 1.540E-9
+LE 5 3 1.980E-9
+CC 4 5 0.194E-12
+CB 4 6 0.150E-12
+Q1 4 6 5 QR02
+.MODEL QR02 NPN ( BF=101  VAF=96  VAR=9.6  RC=9 RB=5
++RE=.149  IKF=0.25E-01  ISE=0.32E-14  TF=0.178E-10
++TR=0.13E-08  ITF=0.40E-01  VTF=0.40E+01  CJC=1.271E-12
++CJE=2.361E-12  XTI=3.0  NE=1.5  ISC=0.11E-14  EG=1.11
++XTB=1.5  BR=2.63  VJC=0.75  VJE=0.75  IS=0.35E-15
++MJC=0.33  MJE=0.33  XTF=4.0  IKR=0.25E-01  KF=0.1E-14
++NC=1.7  FC=0.50  RBM=3.5  IRB=0.35E-02  XCJC=0.5 )
+.ends
+
+*# {"name": "BFR96", "category": "NPN HF", "symbol": "npn", "model": "BFR96", "note": "From MicroCap-LIBRARY-for-ngspice/ph_rfdev.lib"}
+.MODEL  BFR96   NPN  IS = 2.4446E-015 BF = 98 NF = .987224 VAF = 26.695
++    IKF = 2 ISE = 3.957E-014 NE = 1.4133 BR = 85.397 NR = .97818
++    VAR = 4.69684 IKR = 3.0874E-002 ISC = 3.0778E-015 NC = 1.1202 RB = 3
++    IRB = 1E-006 RBM = 3 RE = 7.1715E-002 RC = .662 EG = 1.11 XTI = 3
++    CJE = 5.15057E-012 VJE = .6 MJE = .37778 TF = 1.619E-011 XTF = .75
++    VTF = 2.83687E-002 ITF = .24803 CJC = 2.3839E-012 VJC = .298165
++    MJC = .214438 XCJC = .179 VJS = .75 FC = .707169
+
+*# {"name": "MPSH10", "category": "NPN HF", "symbol": "npn", "model": "MPSH10", "note": "From cmp/standard.bjt"}
+.MODEL MPSH10 NPN(IS=5.6E-16 ISE=6.367f ISC=1f XTI=3 BF=133 BR=8 IKF=2.5E-2 IKR=1E-2 XTB=1.5 VAF=40 VAR=6 VJE=1.195 VJC=0.5617 RE=0.65 RC=1.8 RB=150 RBM=0.5 IRB=5E-4 CJE=1.012p CJC=1.197p XCJC=0.75 FC=0.5 NF=1 NR=0.99 NE=1.75 NC=1.167 MJE=0.4496 MJC=0.2588 TF=6E-11 TR=40.5n ITF=0.27 VTF=10 XTF=30 EG=1.11 VCEO=30 ICRATING=50m MFG=ZETEX)

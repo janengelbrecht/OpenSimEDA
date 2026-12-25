@@ -1,0 +1,61 @@
+* Germanium diodes. Made by tools/build_library.py; changes are lost when it is run again.
+
+*# {"name": "1N34A", "category": "Germanium diodes", "symbol": "diode", "model": "1N34A", "note": "From cmp/standard.dio"}
+.MODEL 1N34A D(IS=2.6u RS=6.5 N=1.6 CJO=0.8p EG=0.67 BV=75 IBV=1m Type=GePunctualContact)
+
+*# {"name": "1N60", "category": "Germanium diodes", "symbol": "diode", "model": "1N60", "note": "From cmp/standard.dio"}
+.MODEL 1N60 D RS=50.0559 EG=1.11 XTI=3 VJ=0.8 M=0.1 FC=0.5 BV=40 CJO=1.75p IS=1.37773u N=2 TT=100n type=germanium
+
+*# {"name": "1N270", "category": "Germanium diodes", "symbol": "diode", "model": "1N270", "note": "From cmp/standard.dio"}
+.MODEL 1N270 D (IS=1.24u RS=2.42 N=1.6753 TT=2.11E-08 CJO=4p PB=0.5 M=0.5)
+
+*# {"name": "1N277", "category": "Germanium diodes", "symbol": "diode", "model": "1N277", "note": "Approximate: made from typical figures of a data sheet."}
+.model 1N277 D(IS=20.171n N=1.05 RS=6.3851 CJO=1p M=400m VJ=500m EG=690m XTI=2 BV=100 IBV=10u)
+
+*# {"name": "1N91", "category": "Germanium diodes", "symbol": "diode", "model": "1N91", "note": "Approximate: made from typical figures of a data sheet."}
+.model 1N91 D(IS=12.646u N=1.05 RS=965.91m CJO=1p M=400m VJ=500m EG=690m XTI=2 BV=100 IBV=126.46u)
+
+*# {"name": "AA112", "category": "Germanium diodes", "symbol": "diode", "model": "AA112", "note": "From cmp/standard.dio"}
+.model AA112 D is=1.2u n=1.4 rs=80 cjo=1.2p tt=18n eg=0.69 type=germanium
+
+*# {"name": "AA113", "category": "Germanium diodes", "symbol": "diode", "model": "AA113", "note": "Approximate: made from typical figures of a data sheet."}
+.model AA113 D(IS=387.52n N=1.3 RS=65.842 CJO=1p M=400m VJ=500m EG=690m XTI=2 BV=65 IBV=10u)
+
+*# {"name": "AA116", "category": "Germanium diodes", "symbol": "diode", "model": "AA116", "note": "Approximate: made from typical figures of a data sheet."}
+.model AA116 D(IS=143.77n N=1.05 RS=59.718 CJO=1p M=400m VJ=500m EG=690m XTI=2 BV=30 IBV=10u)
+
+*# {"name": "AA118", "category": "Germanium diodes", "symbol": "diode", "model": "AA118", "note": "Approximate: made from typical figures of a data sheet."}
+.model AA118 D(IS=885.71n N=1.3 RS=73.62 CJO=1p M=400m VJ=500m EG=690m XTI=2 BV=90 IBV=10u)
+
+*# {"name": "AA119", "category": "Germanium diodes", "symbol": "diode", "model": "AA119", "note": "Approximate: made from typical figures of a data sheet."}
+.model AA119 D(IS=387.52n N=1.3 RS=95.842 CJO=1p M=400m VJ=500m EG=690m XTI=2 BV=45 IBV=10u)
+
+*# {"name": "AA143", "category": "Germanium diodes", "symbol": "diode", "model": "AA143", "note": "Approximate: made from typical figures of a data sheet."}
+.model AA143 D(IS=20.171n N=1.05 RS=6.3851 CJO=1p M=400m VJ=500m EG=690m XTI=2 BV=30 IBV=10u)
+
+*# {"name": "OA47", "category": "Germanium diodes", "symbol": "diode", "model": "OA47", "note": "Approximate: made from typical figures of a data sheet."}
+.model OA47 D(IS=26.861n N=1.05 RS=4.1629 CJO=1p M=400m VJ=500m EG=690m XTI=2 BV=25 IBV=10u)
+
+*# {"name": "OA70", "category": "Germanium diodes", "symbol": "diode", "model": "OA70", "note": "Approximate: made from typical figures of a data sheet."}
+.model OA70 D(IS=539.36n N=1.3 RS=86.953 CJO=1p M=400m VJ=500m EG=690m XTI=2 BV=22 IBV=10u)
+
+*# {"name": "OA79", "category": "Germanium diodes", "symbol": "diode", "model": "OA79", "note": "Approximate: made from typical figures of a data sheet."}
+.model OA79 D(IS=539.36n N=1.3 RS=76.953 CJO=1p M=400m VJ=500m EG=690m XTI=2 BV=45 IBV=10u)
+
+*# {"name": "OA81", "category": "Germanium diodes", "symbol": "diode", "model": "OA81", "note": "Approximate: made from typical figures of a data sheet."}
+.model OA81 D(IS=636.32n N=1.3 RS=82.509 CJO=1p M=400m VJ=500m EG=690m XTI=2 BV=115 IBV=10u)
+
+*# {"name": "OA85", "category": "Germanium diodes", "symbol": "diode", "model": "OA85", "note": "Approximate: made from typical figures of a data sheet."}
+.model OA85 D(IS=539.36n N=1.3 RS=66.953 CJO=1p M=400m VJ=500m EG=690m XTI=2 BV=115 IBV=10u)
+
+*# {"name": "OA90", "category": "Germanium diodes", "symbol": "diode", "model": "OA90", "note": "Approximate: made from typical figures of a data sheet."}
+.model OA90 D(IS=387.52n N=1.3 RS=65.842 CJO=1p M=400m VJ=500m EG=690m XTI=2 BV=30 IBV=10u)
+
+*# {"name": "OA91", "category": "Germanium diodes", "symbol": "diode", "model": "OA91", "note": "From cmp/standard.dio"}
+.model OA91 D(Is=19.43u N=2.986 Rs=65.98 Xti=3 Eg=1.11 Cjo=1.326p M=.3333 Vj=.75 Fc=.5 Isr=2.787u Nr=1.954 Bv=100 Ibv=100u Tt=5n type=germanium)
+
+*# {"name": "OA95", "category": "Germanium diodes", "symbol": "diode", "model": "OA95", "note": "From cmp/standard.dio"}
+.model OA95 D is=68.06u N=4.056 Rs=45.41 Ikf=78.67 Xti=3 Cjo=1.326p M=.3333 Vj=.75 Fc=.5 Isr=10.42E-21 Nr=4.612 Bv=100 Ibv=100u Tt=5n type=germanium
+
+*# {"name": "D9E", "category": "Germanium diodes", "symbol": "diode", "model": "D9E", "note": "Approximate: made from typical figures of a data sheet."}
+.model D9E D(IS=328.49n N=1.3 RS=60.286 CJO=1p M=400m VJ=500m EG=690m XTI=2 BV=50 IBV=10u)

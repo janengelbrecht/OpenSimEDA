@@ -1,0 +1,113 @@
+* Silicon diodes. Made by tools/build_library.py; changes are lost when it is run again.
+
+*# {"name": "1N4148", "category": "Silicon diodes", "symbol": "diode", "model": "1N4148", "note": "From cmp/standard.dio"}
+.model 1N4148 D(Is=2.52n Rs=.568 N=1.752 Cjo=4p M=.4 tt=20n Iave=200m Vpk=75 mfg=OnSemi type=silicon)
+
+*# {"name": "1N914", "category": "Silicon diodes", "symbol": "diode", "model": "1N914", "note": "From cmp/standard.dio"}
+.model 1N914 D(Is=2.52n Rs=.568 N=1.752 Cjo=4p M=.4 tt=20n Iave=200m Vpk=75 mfg=OnSemi type=silicon)
+
+*# {"name": "1N4448", "category": "Silicon diodes", "symbol": "diode", "model": "1N4448", "note": "From MicroCap-LIBRARY-for-ngspice/fairch.lib"}
+.model 1N4448  D(Is=0.1p Rs=2 CJO=2p Tt=12n Bv=100 Ibv=0.1p)
+
+*# {"name": "BAV21", "category": "Silicon diodes", "symbol": "diode", "model": "BAV21", "note": "From modelos_subckt/spice_complete/DIODE.LIB"}
+.MODEL BAV21 D (IS=4.31N RS=.491 N=2 BV=266 IBV=100N
++ CJO=1.5P VJ=.65 M=.233 TT=43.2N)
+
+*# {"name": "BAV99", "category": "Silicon diodes", "symbol": "diode", "model": "BAV99", "note": "From MicroCap-LIBRARY-for-ngspice/On_Semi.lib"}
+.MODEL  BAV99  D
++ IS = 7.25E-09
++ RS = 0.85
++ N = 1.92
++ XTI = 3.0
++ EG = 1.11
++ CJO = 1.13E-12
++ M = 0.33
++ VJ = 0.75
++ FC = 0.5
++ TT = 3.62E-09
++ ISR = 7.74E-09
++ NR = 1.99
++ BV = 70.0
++ IBV = 1.0E-04
+
+*# {"name": "BAS16", "category": "Silicon diodes", "symbol": "diode", "model": "BAS16", "note": "From MicroCap-LIBRARY-for-ngspice/On_Semi.lib"}
+.MODEL BAS16 D
++ IS=1.0213e-10     RS=6.8230e-1     NR=2.0
++ N=1.5                  ISR=1.55e-8        CJO=1.15e-12
++ VJ=0.58               M=0.021              FC=0.5
++ BV=85                IBV=5.0e-6          TT=6.0835e-9
++ EG=1.11
+
+*# {"name": "BAT54", "category": "Silicon diodes", "symbol": "schottky", "model": "BAT54", "note": "From cmp/standard.dio"}
+.model BAT54 D(Is=.1u Rs=2.2 N=1 Cjo=12p M=.3 Eg=.69 Xti=2 Iave=300m Vpk=30 mfg=Vishay type=Schottky)
+
+*# {"name": "1N5711", "category": "Silicon diodes", "symbol": "schottky", "model": "1N5711", "note": "From cmp/standard.dio"}
+.MODEL 1N5711 D (IS=19.7n N=1.51 BV=93.3 IBV=50n RS=6.27 CJO=1.8p VJ=.75 M=.333 XTI=2 EG=.69 TT=10.8p type=Schottky)
+
+*# {"name": "1N4001", "category": "Silicon diodes", "symbol": "diode", "model": "1N4001", "note": "From cmp/standard.dio"}
+.model 1N4001 D(Is=14.11n N=1.984 Rs=33.89m Ikf=94.81 Xti=3 Eg=1.11 Cjo=25.89p M=.44 Vj=.3245 Fc=.5 Bv=75 Ibv=10u Tt=5.7u Iave=1 Vpk=50 mfg=GI type=silicon Vp=25m)
+
+*# {"name": "1N4002", "category": "Silicon diodes", "symbol": "diode", "model": "1N4002", "note": "From cmp/standard.dio"}
+.model 1N4002 D (Is=14.11n N=1.984 Rs=33.89m Ikf=94.81 Xti=3 Eg=1.110 Cjo=51.17p M=.2762 Vj=.3905 Fc=.5 Isr=100.0p Nr=2 Bv=100.1 Ibv=10 Tt=4.761u Iave=1 Vpk=100 mfg=GI type=silicon Vp=25m)
+
+*# {"name": "1N4004", "category": "Silicon diodes", "symbol": "diode", "model": "1N4004", "note": "From MicroCap-LIBRARY-for-ngspice/diode.lib"}
+.MODEL 1N4004 D (BV=400 CJO=47.636p IBV=100p IS=3.507n M=449.723m N=1.695
++ RL=80.056MEG RS=121.233m TT=4.933u VJ=700m)
+
+*# {"name": "1N4007", "category": "Silicon diodes", "symbol": "diode", "model": "1N4007", "note": "From cmp/standard.dio"}
+.model 1N4007 D(IS=7.02767n RS=0.0341512 N=1.80803 EG=1.05743 XTI=5 BV=1100 IBV=5e-08 CJO=1e-11 VJ=0.7 M=0.5 FC=0.5 TT=8u Vp=25m mfg=OnSemi type=silicon Vp=25m)
+
+*# {"name": "1N5401", "category": "Silicon diodes", "symbol": "diode", "model": "1N5401", "note": "From MicroCap-LIBRARY-for-ngspice/diode.lib"}
+.MODEL 1N5401 D (BV=100 CJO=50.372p IBV=100p IS=301.208f M=300m N=1.12 RL=20MEG
++ RS=9.924m TT=5u VJ=864.593m)
+
+*# {"name": "1N5404", "category": "Silicon diodes", "symbol": "diode", "model": "1N5404", "note": "From cmp/standard.dio"}
+.MODEL 1N5404 D ( IS=63.0n RS=14.1m BV=400 IBV=10.0u CJO=125p M=0.333 N=1.70 TT=4.32u Vpk=400V Iave=3 mfg=DiodesInc type=silicon Vp=25m )
+
+*# {"name": "1N5408", "category": "Silicon diodes", "symbol": "diode", "model": "1N5408", "note": "Approximate: made from typical figures of a data sheet."}
+.model 1N5408 D(IS=531.57p N=1.6056 RS=5.8353m CJO=50p M=400m VJ=700m TT=7.2135u BV=1k IBV=10u)
+
+*# {"name": "UF4007", "category": "Silicon diodes", "symbol": "diode", "model": "UF4007", "note": "From cmp/standard.dio"}
+.MODEL UF4007 D ikf=0.15 N=3.97671 IS=3.28772u RS=0.149734 EG=1.11 XTI=3 CJO=2.92655E-011 VJ=0.851862 M=0.334552 FC=0.5 TT=65n BV=1000 IBV=0.2 Iave=1 Vpk=1000 type=silicon Vp=60m
+
+*# {"name": "FR107", "category": "Silicon diodes", "symbol": "diode", "model": "FR107", "note": "From cmp/standard.dio"}
+.MODEL FR107 D( BV=1K CJO=38.7974P FC=500M IBV=100P IKF=0 IS=100P M=513.906M N=1.41301 RS=335.211M TT=600n VJ=769.972M Vp=90m Iave=1 Vpk=1000 )
+
+*# {"name": "1N4937", "category": "Silicon diodes", "symbol": "diode", "model": "1N4937", "note": "From cmp/standard.dio"}
+.MODEL 1N4937 D ( IS=830n RS=34.0m BV=600 IBV=5.00u CJO=26.5p M=0.333 N=2.46 TT=288n Vpk=600V Iave=1.00A mfg=DiodesInc type=silicon Vp=25m )
+
+*# {"name": "BYV26E", "category": "Silicon diodes", "symbol": "diode", "model": "BYV26E", "note": "From modelos_subckt/spice_complete/GenSemiUltraRect.lib"}
+.model BYV26E d (
++ Is=437.1n
++ N=2.406
++ Rs=.3711
++ Ikf=13.54m
++ Xti=1.2
++ Eg=1.11
++ Cjo=38.36p
++ M=.3906
++ Vj=.3905
++ Fc=.5
++ Isr=10.04E-21
++ Nr=4.506
++ Bv=1000
++ Ibv=100u Tt=128.2n)
+
+*# {"name": "1N5817", "category": "Silicon diodes", "symbol": "schottky", "model": "1N5817", "note": "From cmp/standard.dio"}
+.model 1N5817 D(Is=31.7u Rs=.051 N=1.373 Cjo=190p M=.3 Eg=.69 Xti=2 Iave=1 Vpk=20 mfg=OnSemi type=Schottky)
+
+*# {"name": "1N5819", "category": "Silicon diodes", "symbol": "schottky", "model": "1N5819", "note": "From cmp/standard.dio"}
+.model 1N5819 D(Is=31.7u Rs=.051 N=1.373 Cjo=110p M=.35 Eg=.69 Xti=2 Iave=1 Vpk=40 mfg=OnSemi type=Schottky)
+
+*# {"name": "1N5822", "category": "Silicon diodes", "symbol": "schottky", "model": "1N5822", "note": "From cmp/standard.dio"}
+.MODEL 1N5822 D IS=2.5069u N=1.0281 RS=11.15m IKF=403 CJO=980p M=.47978 VJ=.3905 ISR=5.226u NR=4.995 EG=.69 XTI=2 TT=0 FC=0.5 BV=40 IBV=100u Iave=3 Vpk=40 mfg=STM type=Schottky
+
+*# {"name": "SS14", "category": "Silicon diodes", "symbol": "schottky", "model": "SS14", "note": "From cmp/standard.dio"}
+.MODEL SS14 D IS=8.696e-05 N=1.5 RS=2.2030e-2 CJO=2.2854e-10 M=0.4517 VJ=0.4905 BV=40 IBV=2.5e-4 EG=0.68 TT=1.0e-8 Iave=1 Vpk=40 mfg=Fairchild type=Schottky
+
+*# {"name": "MBR1645", "category": "Silicon diodes", "symbol": "schottky", "model": "MBR1645", "note": "From MicroCap-LIBRARY-for-ngspice/on_diode.lib"}
+.MODEL MBR1645 d
++IS=3.47597e-05 RS=0.00960369 N=1.28962 EG=0.428428
++XTI=5 BV=45 IBV=0.0002 CJO=1e-11
++VJ=0.7 M=0.5 FC=0.5 TT=0
++KF=0 AF=1

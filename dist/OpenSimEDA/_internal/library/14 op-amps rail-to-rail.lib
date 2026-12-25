@@ -1,0 +1,1474 @@
+* Op-amps rail-to-rail. Made by tools/build_library.py; changes are lost when it is run again.
+
+*# {"name": "MCP6001", "category": "Op-amps rail-to-rail", "symbol": "opamp", "model": "MCP6001", "note": "Approximate: made from typical figures of a data sheet."}
+.subckt MCP6001 inp inn vcc vee out
+Rin inp inn 10meg
+Ibp inp vee 0
+Ibn inn vee 0
+Bgm 0 x I=60u*tanh(628.32u*(V(inp,inn)+0)/60u)
+Rx x 0 159.15Meg
+Cx x 0 100p
+Bclamp x 0 I=12.566m*(max(V(x)-V(vcc)+20m,0)+min(V(x)-V(vee)-20m,0))
+Bout 0 o I=25m*tanh((V(x)-V(o))/(50*25m))
+Rout o 0 1g
+Vout o out 0
+Bpos vcc 0 I=max(I(Vout),0)
+Bneg 0 vee I=max(-I(Vout),0)
+Iq vcc vee 100u
+.ends
+
+*# {"name": "MCP6002", "category": "Op-amps rail-to-rail", "symbol": "opamp", "model": "MCP6002", "description": "one of two", "note": "The same chip as MCP6001. Approximate: made from typical figures of a data sheet."}
+.subckt MCP6002 inp inn vcc vee out
+Rin inp inn 10meg
+Ibp inp vee 0
+Ibn inn vee 0
+Bgm 0 x I=60u*tanh(628.32u*(V(inp,inn)+0)/60u)
+Rx x 0 159.15Meg
+Cx x 0 100p
+Bclamp x 0 I=12.566m*(max(V(x)-V(vcc)+20m,0)+min(V(x)-V(vee)-20m,0))
+Bout 0 o I=25m*tanh((V(x)-V(o))/(50*25m))
+Rout o 0 1g
+Vout o out 0
+Bpos vcc 0 I=max(I(Vout),0)
+Bneg 0 vee I=max(-I(Vout),0)
+Iq vcc vee 100u
+.ends
+
+*# {"name": "MCP6004", "category": "Op-amps rail-to-rail", "symbol": "opamp", "model": "MCP6004", "description": "one of four", "note": "The same chip as MCP6001. Approximate: made from typical figures of a data sheet."}
+.subckt MCP6004 inp inn vcc vee out
+Rin inp inn 10meg
+Ibp inp vee 0
+Ibn inn vee 0
+Bgm 0 x I=60u*tanh(628.32u*(V(inp,inn)+0)/60u)
+Rx x 0 159.15Meg
+Cx x 0 100p
+Bclamp x 0 I=12.566m*(max(V(x)-V(vcc)+20m,0)+min(V(x)-V(vee)-20m,0))
+Bout 0 o I=25m*tanh((V(x)-V(o))/(50*25m))
+Rout o 0 1g
+Vout o out 0
+Bpos vcc 0 I=max(I(Vout),0)
+Bneg 0 vee I=max(-I(Vout),0)
+Iq vcc vee 100u
+.ends
+
+*# {"name": "MCP601", "category": "Op-amps rail-to-rail", "symbol": "opamp", "model": "MCP601", "note": "From MicroCap-LIBRARY-for-ngspice/mc.lib"}
+.SUBCKT MCP601 1 2 3 4 5
+V10  3 10 1.00
+R10 10 11 771K
+R11 10 12 771K
+G10 10 11 10 11 129U
+G11 10 12 10 12 129U
+C11 11 12 2P
+C12  1  0 6P
+E12 71 14 POLY(4) 20 0 21 0 26 0 27 0 1.00M 15 15 1 1
+G12 1 0 62 0 1m
+M12 11 14 15 15 NMI
+G13 1 2 62 0 .015m
+M14 12 2 15 15 NMI
+G14 2 0 62 0 1m
+C14  2  0 6P
+I15 15 4 40.0U
+V16 16 4 -300M
+GD16 16 1 TABLE {V(16,1)} ((-100,-1p)(0,0)(1m,1u)(2m,10m))
+V13 3 13 1.2
+GD13 2 13 TABLE {V(2,13)} ((-100,-1p)(0,0)(1m,1u)(2m,10m))
+R71  1  0 20.0E12
+R72  2  0 20.0E12
+R73  1  2 20.0E12
+I80  1  2 400F
+I20 21 20 423U
+D20 20  0 DN1
+D21  0 21 DN1
+G26  0 26 POLY(2) 3 0 4 0   0.00 -50.1U -63.0U
+R26 26  0 1
+E271 275 0 1 0 1
+E272 276 0 2 0 1
+R271 275 271 12k
+R272 276 272 12k
+R273 271 0 1k
+R274 272 0 1k
+C271 275 271 8.5p
+C272 276 272 8.5p
+G27  0 27 POLY(2) 271 0 272 0  -555U 100U 100U
+R27 27  0 1
+G30  0 30 12 11 1
+R30 30  0 1.00K
+I31 0 31 DC 109.7
+R31 31  0 1 TC=-3.87M,-2.12U
+GD31 30 0 TABLE {V(30,31)} ((-100,-1n)(0,0)(1m,0.1)(2m,2))
+I32 32 0 DC 120
+R32 32  0 1 TC=-3.71M,-4.74U
+GD32 0 30 TABLE {V(30,32)} ((-2m,2)(-1m,0.1)(0,0)(100,-1n))
+G33  0 33 30 0 1m
+R33  33 0 1K
+G34  0 34 33 0 334M
+R34  34 0 1K
+C34  34 0 17.4U
+G37  0 37 34 0 1m
+R37  37 0 1K
+C37  37 0 27P
+G38  0 38 37 0 1m
+R38  39 0 1K
+L38  38 39 44U
+E38  35 0 38 0 1
+G35 33 0 TABLE {V(35,3)} ((-1,-1n)(0,0)(5,1n)(6,1))
+G36 33 0 TABLE {V(35,4)} ((-5,-1)(-4,-1n)(0,0)(1,1n))
+R80 50 0 100MEG
+G50 0 50 57 96 2
+R58 57  96 0.50
+R57 57  0 500
+C58  5  0 2.00P
+G57  0 57 POLY(3) 3 0 4 0 35 0   0 0.2M 0.22M 2.00M
+GD55 55 57 TABLE {V(55,57)} ((-2m,-1)(-1m,-1m)(0,0)(10,1n))
+GD56 57 56 TABLE {V(57,56)} ((-2m,-1)(-1m,-1m)(0,0)(10,1n))
+E55 55  0 POLY(2) 3 0 51 0 -2.4M 1 -58.8M
+E56 56  0 POLY(2) 4 0 52 0 1.7M 1 -32.3M
+R51 51 0 1k
+R52 52 0 1k
+GD51 50 51 TABLE {V(50,51)} ((-10,-1n)(0,0)(1m,1m)(2m,1))
+GD52 50 52 TABLE {V(50,52)}  ((-2m,-1)(-1m,-1m)(0,0)(10,1n))
+G53  3  0 POLY(1) 51 0  -40.0U 1M
+G54  0  4 POLY(1) 52 0  -40.0U -1M
+G99 96 5 99 0 1
+R98 0 98 1 TC=-4.33M,9.53U
+G97 0 98 TABLE { V(96,5) } ((-11.0,-15.0M)(-1.00M,-14.8M)(0,0)(1.00M,14.8M)(11.0,15.0M))
+E97 99 0 VALUE { V(98)*((V(3)-V(4))*233M + 183M)}
+D98 4 5 DESD
+D99 5 3 DESD
+R61 0 61 1 TC=-3.20M,-8.90U
+G61 3 4 61 0 1
+G60 0 61 TABLE {V(3, 4)}
++ ((0,0)(900M,0.1U)(1.1,10.0U)(1.3,40.0U)
++ (1.6,60.0U)(2.5,200U)(5.5,220U))
+I73 0 70 DC 1uA
+R74 0 70 1 TC=2.5
+E75 1 71 70 0 1
+I62 0 62 DC 1uA
+R62 0 62 REXP 99U
+.MODEL NMI NMOS(L=2.00U W=42.0U KP=20.0U LEVEL=1 )
+.MODEL DESD  D   N=1 IS=1.00E-15
+.MODEL DN1 D   IS=1P KF=0.35F AF=1
+.MODEL REXP RES TCE= 9.1
+.ends
+
+*# {"name": "MCP602", "category": "Op-amps rail-to-rail", "symbol": "opamp", "model": "MCP602", "description": "one of two", "note": "The same chip as MCP601. From MicroCap-LIBRARY-for-ngspice/mc.lib"}
+.SUBCKT MCP602 1 2 3 4 5
+V10  3 10 1.00
+R10 10 11 771K
+R11 10 12 771K
+G10 10 11 10 11 129U
+G11 10 12 10 12 129U
+C11 11 12 2P
+C12  1  0 6P
+E12 71 14 POLY(4) 20 0 21 0 26 0 27 0 1.00M 15 15 1 1
+G12 1 0 62 0 1m
+M12 11 14 15 15 NMI
+G13 1 2 62 0 .015m
+M14 12 2 15 15 NMI
+G14 2 0 62 0 1m
+C14  2  0 6P
+I15 15 4 40.0U
+V16 16 4 -300M
+GD16 16 1 TABLE {V(16,1)} ((-100,-1p)(0,0)(1m,1u)(2m,10m))
+V13 3 13 1.2
+GD13 2 13 TABLE {V(2,13)} ((-100,-1p)(0,0)(1m,1u)(2m,10m))
+R71  1  0 20.0E12
+R72  2  0 20.0E12
+R73  1  2 20.0E12
+I80  1  2 400F
+I20 21 20 423U
+D20 20  0 DN1
+D21  0 21 DN1
+G26  0 26 POLY(2) 3 0 4 0   0.00 -50.1U -63.0U
+R26 26  0 1
+E271 275 0 1 0 1
+E272 276 0 2 0 1
+R271 275 271 12k
+R272 276 272 12k
+R273 271 0 1k
+R274 272 0 1k
+C271 275 271 8.5p
+C272 276 272 8.5p
+G27  0 27 POLY(2) 271 0 272 0  -555U 100U 100U
+R27 27  0 1
+G30  0 30 12 11 1
+R30 30  0 1.00K
+I31 0 31 DC 109.7
+R31 31  0 1 TC=-3.87M,-2.12U
+GD31 30 0 TABLE {V(30,31)} ((-100,-1n)(0,0)(1m,0.1)(2m,2))
+I32 32 0 DC 120
+R32 32  0 1 TC=-3.71M,-4.74U
+GD32 0 30 TABLE {V(30,32)} ((-2m,2)(-1m,0.1)(0,0)(100,-1n))
+G33  0 33 30 0 1m
+R33  33 0 1K
+G34  0 34 33 0 334M
+R34  34 0 1K
+C34  34 0 17.4U
+G37  0 37 34 0 1m
+R37  37 0 1K
+C37  37 0 27P
+G38  0 38 37 0 1m
+R38  39 0 1K
+L38  38 39 44U
+E38  35 0 38 0 1
+G35 33 0 TABLE {V(35,3)} ((-1,-1n)(0,0)(5,1n)(6,1))
+G36 33 0 TABLE {V(35,4)} ((-5,-1)(-4,-1n)(0,0)(1,1n))
+R80 50 0 100MEG
+G50 0 50 57 96 2
+R58 57  96 0.50
+R57 57  0 500
+C58  5  0 2.00P
+G57  0 57 POLY(3) 3 0 4 0 35 0   0 0.2M 0.22M 2.00M
+GD55 55 57 TABLE {V(55,57)} ((-2m,-1)(-1m,-1m)(0,0)(10,1n))
+GD56 57 56 TABLE {V(57,56)} ((-2m,-1)(-1m,-1m)(0,0)(10,1n))
+E55 55  0 POLY(2) 3 0 51 0 -2.4M 1 -58.8M
+E56 56  0 POLY(2) 4 0 52 0 1.7M 1 -32.3M
+R51 51 0 1k
+R52 52 0 1k
+GD51 50 51 TABLE {V(50,51)} ((-10,-1n)(0,0)(1m,1m)(2m,1))
+GD52 50 52 TABLE {V(50,52)}  ((-2m,-1)(-1m,-1m)(0,0)(10,1n))
+G53  3  0 POLY(1) 51 0  -40.0U 1M
+G54  0  4 POLY(1) 52 0  -40.0U -1M
+G99 96 5 99 0 1
+R98 0 98 1 TC=-4.33M,9.53U
+G97 0 98 TABLE { V(96,5) } ((-11.0,-15.0M)(-1.00M,-14.8M)(0,0)(1.00M,14.8M)(11.0,15.0M))
+E97 99 0 VALUE { V(98)*((V(3)-V(4))*233M + 183M)}
+D98 4 5 DESD
+D99 5 3 DESD
+R61 0 61 1 TC=-3.20M,-8.90U
+G61 3 4 61 0 1
+G60 0 61 TABLE {V(3, 4)}
++ ((0,0)(900M,0.1U)(1.1,10.0U)(1.3,40.0U)
++ (1.6,60.0U)(2.5,200U)(5.5,220U))
+I73 0 70 DC 1uA
+R74 0 70 1 TC=2.5
+E75 1 71 70 0 1
+I62 0 62 DC 1uA
+R62 0 62 REXP 99U
+.MODEL NMI NMOS(L=2.00U W=42.0U KP=20.0U LEVEL=1 )
+.MODEL DESD  D   N=1 IS=1.00E-15
+.MODEL DN1 D   IS=1P KF=0.35F AF=1
+.MODEL REXP RES TCE= 9.1
+.ends
+
+*# {"name": "LMV358", "category": "Op-amps rail-to-rail", "symbol": "opamp", "model": "LMV358", "description": "one of two", "note": "From lib/sub/Opamp5.Lib"}
+.SUBCKT  LMV358     3  2  4  5  6
+EOX 120 10 31 32 2.0
+RCX 120 121 1K
+RDX 121 10 1K
+RBX 120 122 1K
+GOS 10 57 122 121 1.0
+RVOS 31 32 1K
+RINB 2 18 1000
+RINA 3 19 1000
+DIN1 5 18 DMOD2
+DIN2 18 4 DMOD2
+DIN3 5 19 DMOD2
+DIN4 19 4 DMOD2
+EXX 10 5 17 5 1.0
+EEE 10 50 17 5 1.0
+ECC 40 10 4 17 1.0
+RAA 4 17 100MEG
+RBB 17 5 100MEG
+ISET 10 24 1e-3
+DA1 24 23 DMOD1
+RBAL 23 22 1000
+ESUPP 22 21 4 5 1.0
+VOFF 21 10 -1.25
+DA2 24 25 DMOD1
+VSENS1 25 26 DC 0
+RSET 26 10 1K
+CSET 26 10 1e-10
+FSET 10 31 VSENS1 1.0
+R001 34 10 1K
+FTEMP 10 27 VSENS1 1.0
+DTA 27 10 DMOD2
+DTB 28 29 DMOD2
+VTEMP 29 10 DC 0
+ECMR 38 10 11 10 1.0
+VCMX 38 39 DC 0
+RCM2 41 10 1MEG
+EPSR 42 10 4 10 1.0
+CDC1 43 42 10U
+VPSX 43 44 DC 0
+RPSR2 45 10 1MEG
+FCXX 57 10 VCXX 100
+DCX1 98 97 DMOD1
+DCX2 95 94 DMOD1
+RCX1 99 98 100
+RCX2 94 99 100
+VCXX 99 96 DC 0
+ECMX 96 10 11 10 1.0
+DLIM1 52 57 DMOD1
+DLIM2 57 51 DMOD1
+ELIMP 51 10 26 10 99.3
+GDM 10 57 3 2 1
+C1 58 59 1e-10
+DCLMP2 59 40 DMOD1
+DCLMP1 50 59 DMOD1
+RO2 59 10 1K
+GO3 10 71 59 10 1
+RO3 71 10 1
+DDN1 73 74 DMOD1
+DDN2 73 710 DMOD1
+DDP1 75 72 DMOD1
+DDP2 71 720 DMOD1
+RDN2 710 71 100
+RDP 720 72 100
+VOOP 40 76 DC 0
+VOON 77 50 DC 0
+QNO 76 73 78 NPN1
+QNP 77 72 79 PNP1
+RNO 78 81 1
+RPO 79 81 1
+VOX 86 6 DC 0
+RNT 76 81 100MEG
+RPT 81 77 1MEG
+FX 10 93 VOX 1.0
+DFX1 93 91 DMOD1
+VFX1 91 10 DC 0
+DFX2 92 93 DMOD1
+VFX2 10 92 DC 0
+FPX 4 10 VFX1 1.0
+FNX 10 5 VFX2 1.0
+RAX 122 10 MRAX 1.014000e+03
+.MODEL MRAX RES (TC1=1e-05)
+FIN1 18 5 VTEMP 0.833333
+FIN2 19 5 VTEMP 1.16667
+CIN1 2 10 1e-12
+CIN2 3 10 1e-12
+RD1 18 11 5e+08
+RD2 19 11 5e+08
+RCM 11 10 9.75e+09
+FCMR 10 57 VCMX 562.341
+FPSR 10 57 VPSX 2000
+RSLOPE 4 5 1e+12
+GPWR 4 5 26 10 0.000105
+ETEMP 27 28 32 33 0.286906
+RIB 32 33 MRIB 1K
+.MODEL MRIB RES (TC1=0.00283713)
+RISC 33 34 MRISC 1K
+.MODEL MRISC RES (TC1=-0.003)
+RCM1 39 41 17782.8
+CCM 41 10 5.30516e-12
+RPSR1 44 45 10000
+CPSR 45 10 5.30516e-11
+ELIMN 10 52 26 10 99.3
+RDM 57 10 725.52
+C2 57 10 1.09683e-10
+ECMP 40 97 26 10 0.8
+ECMN 95 50 26 10 0.2
+G2 58 10 57 10 1e-06
+R2 58 10 1378.32
+GO2 59 10 58 10 100
+EPOS 40 74 26 10 0
+ENEG 75 50 26 10 0.01
+GSOURCE 74 73 33 34 0.0006
+GSINK 72 75 33 34 0.0016
+ROO 81 86 8.5
+.MODEL DMOD1 D
+.MODEL DMOD2 D  (IS=1e-17)
+.MODEL NPN1 NPN (BF=100 IS=1e-15)
+.MODEL PNP1 PNP (BF=100 IS=1e-15)
+.MODEL DC D(IS=405FA)
+.MODEL NPN  NPN(BF=8.33e2 )
+.MODEL PNP PNP(BF=120 VAF=150 VAR=15 RB=2E3 RE=4 RC=900)
+.ends
+
+*# {"name": "LMV324", "category": "Op-amps rail-to-rail", "symbol": "opamp", "model": "LMV324", "description": "one of four", "note": "From lib/sub/OpAmp_NSC.lib"}
+.SUBCKT  LMV324     3  2  4  5  6
+EOX 120 10 31 32 2.0
+RCX 120 121 1K
+RDX 121 10 1K
+RBX 120 122 1K
+GOS 10 57 122 121 1.0
+RVOS 31 32 1K
+RINB 2 18 1000
+RINA 3 19 1000
+DIN1 5 18 DMOD2
+DIN2 18 4 DMOD2
+DIN3 5 19 DMOD2
+DIN4 19 4 DMOD2
+EXX 10 5 17 5 1.0
+EEE 10 50 17 5 1.0
+ECC 40 10 4 17 1.0
+RAA 4 17 100MEG
+RBB 17 5 100MEG
+ISET 10 24 1e-3
+DA1 24 23 DMOD1
+RBAL 23 22 1000
+ESUPP 22 21 4 5 1.0
+VOFF 21 10 -1.25
+DA2 24 25 DMOD1
+VSENS1 25 26 DC 0
+RSET 26 10 1K
+CSET 26 10 1e-10
+FSET 10 31 VSENS1 1.0
+R001 34 10 1K
+FTEMP 10 27 VSENS1 1.0
+DTA 27 10 DMOD2
+DTB 28 29 DMOD2
+VTEMP 29 10 DC 0
+ECMR 38 10 11 10 1.0
+VCMX 38 39 DC 0
+RCM2 41 10 1MEG
+EPSR 42 10 4 10 1.0
+CDC1 43 42 10U
+VPSX 43 44 DC 0
+RPSR2 45 10 1MEG
+FCXX 57 10 VCXX 100
+DCX1 98 97 DMOD1
+DCX2 95 94 DMOD1
+RCX1 99 98 100
+RCX2 94 99 100
+VCXX 99 96 DC 0
+ECMX 96 10 11 10 1.0
+DLIM1 52 57 DMOD1
+DLIM2 57 51 DMOD1
+ELIMP 51 10 26 10 99.3
+GDM 10 57 3 2 1
+C1 58 59 1e-10
+DCLMP2 59 40 DMOD1
+DCLMP1 50 59 DMOD1
+RO2 59 10 1K
+GO3 10 71 59 10 1
+RO3 71 10 1
+DDN1 73 74 DMOD1
+DDN2 73 710 DMOD1
+DDP1 75 72 DMOD1
+DDP2 71 720 DMOD1
+RDN2 710 71 100
+RDP 720 72 100
+VOOP 40 76 DC 0
+VOON 77 50 DC 0
+QNO 76 73 78 NPN1
+QNP 77 72 79 PNP1
+RNO 78 81 1
+RPO 79 81 1
+VOX 86 6 DC 0
+RNT 76 81 100MEG
+RPT 81 77 1MEG
+FX 10 93 VOX 1.0
+DFX1 93 91 DMOD1
+VFX1 91 10 DC 0
+DFX2 92 93 DMOD1
+VFX2 10 92 DC 0
+FPX 4 10 VFX1 1.0
+FNX 10 5 VFX2 1.0
+RAX 122 10 MRAX 1.014000e+03
+.MODEL MRAX R (TC1=1e-05)
+FIN1 18 5 VTEMP 0.833333
+FIN2 19 5 VTEMP 1.16667
+CIN1 2 10 1e-12
+CIN2 3 10 1e-12
+RD1 18 11 5e+08
+RD2 19 11 5e+08
+RCM 11 10 9.75e+09
+FCMR 10 57 VCMX 562.341
+FPSR 10 57 VPSX 2000
+RSLOPE 4 5 1e+12
+GPWR 4 5 26 10 0.000105
+ETEMP 27 28 32 33 0.286906
+RIB 32 33 MRIB 1K
+.MODEL MRIB R (TC1=0.00283713)
+RISC 33 34 MRISC 1K
+.MODEL MRISC R (TC1=-0.003)
+RCM1 39 41 17782.8
+CCM 41 10 5.30516e-12
+RPSR1 44 45 10000
+CPSR 45 10 5.30516e-11
+ELIMN 10 52 26 10 99.3
+RDM 57 10 725.52
+C2 57 10 1.09683e-10
+ECMP 40 97 26 10 0.8
+ECMN 95 50 26 10 0.2
+G2 58 10 57 10 1e-06
+R2 58 10 1378.32
+GO2 59 10 58 10 100
+EPOS 40 74 26 10 0
+ENEG 75 50 26 10 0.01
+GSOURCE 74 73 33 34 0.0006
+GSINK 72 75 33 34 0.0016
+ROO 81 86 8.5
+.MODEL DMOD1 D
+.MODEL DMOD2 D  (IS=1e-17)
+.MODEL NPN1 NPN (BF=100 IS=1e-15)
+.MODEL PNP1 PNP (BF=100 IS=1e-15)
+.MODEL  DC D    (IS=405FA)
+.ends
+
+*# {"name": "TLV2371", "category": "Op-amps rail-to-rail", "symbol": "opamp", "model": "TLV2371", "note": "From MicroCap-LIBRARY-for-ngspice/ti.lib"}
+.SUBCKT TLV2371 3 4 6 2 1
+VEN 5 2 2
+REN 5 2 1E12
+Q20 7 8 9 QLN
+R3 10 11 2
+R4 12 11 2
+R10 8 13 1E3
+R11 14 15 1E3
+R12 16 6 4
+R13 2 17 4
+R16 18 19 200
+R17 20 21 4
+R18 9 22 4
+D5 23 6 DD
+D6 2 23 DD
+D7 24 0 DIN
+D8 25 0 DIN
+I8 0 24 0.1E-3
+I9 0 25 0.1E-3
+E2 9 0 2 0 1
+E3 21 0 6 0 1
+D9 26 0 DVN
+D10 27 0 DVN
+I10 0 26 0.1E-3
+I11 0 27 0.1E-3
+E4 28 4 26 27 0.025
+G2 29 4 24 25 2.9E-7
+R22 2 6 100E6
+E5 30 0 21 0 1
+E6 31 0 9 0 1
+E7 32 0 33 0 1
+R30 30 34 1E5
+R31 31 35 1E5
+R32 32 36 1E5
+R33 0 34 10
+R34 0 35 10
+R35 0 36 10
+E10 37 3 36 0 0.01
+R36 38 33 1E3
+R37 33 39 1E3
+C6 30 34 0.2E-12
+C7 31 35 0.2E-12
+C8 32 36 0.2E-12
+E11 40 37 35 0 0.8
+E12 29 40 34 0 0.8
+E14 41 9 21 9 0.5
+D11 18 21 DD
+D12 9 18 DD
+M1 42 43 17 17 NOUT L=3U W=80U
+M2 44 45 16 16 POUT L=3U W=80U
+M3 46 46 20 20 POUT L=3U W=80U
+M4 47 48 10 10 PIN L=3U W=110U
+M5 49 50 12 12 PIN L=3U W=110U
+M8 51 51 22 22 NOUT L=3U W=80U
+R43 52 45 100
+R44 53 43 100
+G3 18 41 54 41 0.2E-3
+R45 41 18 120E6
+C12 19 23 10E-12
+R46 9 47 2E3
+R47 9 49 2E3
+C13 47 49 1E-12
+C14 29 0 4E-12
+C15 28 0 4E-12
+C16 23 0 0.5E-12
+D13 43 7 DD
+D14 55 45 DD
+Q15 55 15 21 QLP
+V18 29 56 0
+M19 57 58 21 21 PIN L=6U W=500U
+E17 39 0 29 0 1
+E18 38 0 4 0 1
+M23 58 58 21 21 PIN L=6U W=500U
+V21 57 11 0
+R59 23 44 1
+R60 42 23 1
+J1 59 29 59 JNC
+J2 59 28 59 JNC
+J3 28 60 28 JNC
+J4 29 60 29 JNC
+C21 29 61 2E-12
+E20 62 41 49 47 1
+R62 62 54 1E4
+C23 54 41 0.1E-12
+G7 63 41 18 41 -1E-3
+G8 41 64 18 41 1E-3
+G9 41 65 51 9 1E-3
+G10 66 41 21 46 1E-3
+D17 66 63 DD
+D18 64 65 DD
+R66 63 66 100E6
+R67 65 64 100E6
+R68 66 21 1E3
+R69 9 65 1E3
+E23 21 52 21 66 1
+E24 53 9 65 9 1
+R70 64 41 1E6
+R71 65 41 1E6
+R72 41 66 1E6
+R73 41 63 1E6
+G11 6 2 67 0 315E-6
+R75 40 29 1E9
+R76 37 40 1E9
+R77 3 37 1E9
+R78 4 28 1E9
+R79 41 54 1E9
+R81 52 21 1E9
+R82 9 53 1E9
+R83 33 0 1E9
+G14 58 9 67 0 55U
+G15 46 51 67 0 80U
+E48 68 18 67 0 30
+E49 69 41 67 0 -30
+V49 70 69 15
+V50 71 68 -15
+R127 68 0 1E12
+R128 69 0 1E12
+M41 41 71 18 72 PSW L=1.5U W=150U
+M42 18 70 41 73 NSW L=1.5U
+R129 72 0 1E12
+R130 73 0 1E12
+M43 74 5 9 9 NEN L=3U W=300U
+M44 75 76 9 9 NEN L=3U W=3000U
+R131 74 21 1E4
+R132 75 77 1E6
+V51 77 9 1
+M45 78 78 21 21 PEN L=6U W=60U
+M46 5 78 21 21 PEN L=6U W=60U
+I20 78 9 0.1E-6
+C26 5 0 1E-12
+E50 67 0 79 9 1
+V52 75 79 1.111E-6
+R133 9 79 1E12
+C32 21 74 3E-15
+C33 77 75 3E-15
+I21 6 2 30E-6
+L1 23 1 4E-9
+R150 23 1 400
+V78 21 59 0
+V79 60 9 0
+R155 46 21 1E8
+R156 9 51 1E8
+R157 17 43 1E8
+R158 16 45 1E8
+RG1 0 67 1E9
+R159 61 28 100
+R225 50 28 25E3
+R226 48 56 25E3
+M48 80 81 2 2 NIQS L=3U W=1000
+R297 80 6 61.5E3
+E94 81 2 67 0 2
+M49 82 74 9 9 NEN L=3U W=300U
+M50 76 82 9 9 NEN L=3U W=300U
+R298 82 77 1E4
+R299 76 77 1E4
+C35 77 82 40E-12
+M51 83 84 85 85 NIN L=3U W=110U
+M52 86 87 88 88 NIN L=3U W=110U
+R300 89 85 2
+R301 89 88 2
+R302 83 21 2E3
+R303 86 21 2E3
+C36 83 86 1E-12
+G36 18 41 90 41 0.2E-3
+R304 41 90 1E9
+C37 90 41 0.1E-12
+E97 91 41 86 83 1
+R305 91 90 1E4
+V115 92 56 1E-3
+R306 28 87 25E3
+R307 92 84 25E3
+M53 93 94 95 95 PIN L=6U W=500U
+R308 95 57 2E3
+V116 21 94 1.25
+M54 93 93 9 9 NIN L=3U W=500U
+M55 89 93 9 9 NIN L=3U W=500U
+E98 21 14 6 16 1
+E99 13 9 17 2 1
+C105 77 76 130E-12
+R233 78 21 1E12
+R334 93 9 1E12
+R335 58 21 1E12
+R336 94 21 1E12
+R337 2 81 1E12
+G37 28 0 96 0 6.6E-12
+I48 28 0 1E-12
+I49 0 97 1E-3
+D46 97 0 DD
+V119 97 98 0.7
+R633 0 98 1E6
+E100 99 0 98 0 -571
+R634 0 99 1E6
+D47 100 96 DD
+V120 99 100 83.5
+G38 29 0 96 0 6.6E-12
+I50 29 0 1E-12
+R635 0 96 1E6
+R636 96 100 1E11
+.MODEL DVN D KF=8E-12 IS=1E-16
+.MODEL DD D
+.MODEL DIN D
+.MODEL QLN NPN
+.MODEL QLP PNP
+.MODEL JNC NJF
+.MODEL POUT PMOS KP=200U VTO=-0.7
+.MODEL NOUT NMOS KP=200U VTO=0.7
+.MODEL PIN PMOS KP=200U VTO=-0.7
+.MODEL NIN NMOS KP=200U VTO=0.7
+.MODEL NIQS NMOS KP=200U VTO=0.7 IS=1E-18
+.MODEL NEN NMOS KP=200U VTO=0.5 IS=1E-18
+.MODEL PEN PMOS KP=200U VTO=-0.7 IS=1E-18
+.MODEL PSW PMOS KP=200U VTO=-7.5 IS=1E-18
+.MODEL NSW NMOS KP=200U VTO=7.5 IS=1E-18
+.MODEL D D
+.MODEL J1 NJF
+.MODEL NPN NPN
++IS=1FA      BF=250      VAF=1000
++CJE=.5PF    CJC=.2PF    TF=300PS
+.MODEL PNP LPNP
++IS=1.25FA     BF=250     VAF=1000
++CJE=.13PF     CJC=.6PF   TF=50NS
+.ends
+
+*# {"name": "TLV2372", "category": "Op-amps rail-to-rail", "symbol": "opamp", "model": "TLV2372", "description": "one of two", "note": "From MicroCap-LIBRARY-for-ngspice/ti.lib"}
+.SUBCKT TLV2372 3 4 6 2 1
+VEN 5 2 2
+REN 5 2 1E12
+Q20 7 8 9 QLN
+R3 10 11 2
+R4 12 11 2
+R10 8 13 1E3
+R11 14 15 1E3
+R12 16 6 4
+R13 2 17 4
+R16 18 19 200
+R17 20 21 4
+R18 9 22 4
+D5 23 6 DD
+D6 2 23 DD
+D7 24 0 DIN
+D8 25 0 DIN
+I8 0 24 0.1E-3
+I9 0 25 0.1E-3
+E2 9 0 2 0 1
+E3 21 0 6 0 1
+D9 26 0 DVN
+D10 27 0 DVN
+I10 0 26 0.1E-3
+I11 0 27 0.1E-3
+E4 28 4 26 27 0.025
+G2 29 4 24 25 2.9E-7
+R22 2 6 100E6
+E5 30 0 21 0 1
+E6 31 0 9 0 1
+E7 32 0 33 0 1
+R30 30 34 1E5
+R31 31 35 1E5
+R32 32 36 1E5
+R33 0 34 10
+R34 0 35 10
+R35 0 36 10
+E10 37 3 36 0 0.01
+R36 38 33 1E3
+R37 33 39 1E3
+C6 30 34 0.2E-12
+C7 31 35 0.2E-12
+C8 32 36 0.2E-12
+E11 40 37 35 0 0.8
+E12 29 40 34 0 0.8
+E14 41 9 21 9 0.5
+D11 18 21 DD
+D12 9 18 DD
+M1 42 43 17 17 NOUT L=3U W=80U
+M2 44 45 16 16 POUT L=3U W=80U
+M3 46 46 20 20 POUT L=3U W=80U
+M4 47 48 10 10 PIN L=3U W=110U
+M5 49 50 12 12 PIN L=3U W=110U
+M8 51 51 22 22 NOUT L=3U W=80U
+R43 52 45 100
+R44 53 43 100
+G3 18 41 54 41 0.2E-3
+R45 41 18 120E6
+C12 19 23 10E-12
+R46 9 47 2E3
+R47 9 49 2E3
+C13 47 49 1E-12
+C14 29 0 4E-12
+C15 28 0 4E-12
+C16 23 0 0.5E-12
+D13 43 7 DD
+D14 55 45 DD
+Q15 55 15 21 QLP
+V18 29 56 0
+M19 57 58 21 21 PIN L=6U W=500U
+E17 39 0 29 0 1
+E18 38 0 4 0 1
+M23 58 58 21 21 PIN L=6U W=500U
+V21 57 11 0
+R59 23 44 1
+R60 42 23 1
+J1 59 29 59 JNC
+J2 59 28 59 JNC
+J3 28 60 28 JNC
+J4 29 60 29 JNC
+C21 29 61 2E-12
+E20 62 41 49 47 1
+R62 62 54 1E4
+C23 54 41 0.1E-12
+G7 63 41 18 41 -1E-3
+G8 41 64 18 41 1E-3
+G9 41 65 51 9 1E-3
+G10 66 41 21 46 1E-3
+D17 66 63 DD
+D18 64 65 DD
+R66 63 66 100E6
+R67 65 64 100E6
+R68 66 21 1E3
+R69 9 65 1E3
+E23 21 52 21 66 1
+E24 53 9 65 9 1
+R70 64 41 1E6
+R71 65 41 1E6
+R72 41 66 1E6
+R73 41 63 1E6
+G11 6 2 67 0 315E-6
+R75 40 29 1E9
+R76 37 40 1E9
+R77 3 37 1E9
+R78 4 28 1E9
+R79 41 54 1E9
+R81 52 21 1E9
+R82 9 53 1E9
+R83 33 0 1E9
+G14 58 9 67 0 55U
+G15 46 51 67 0 80U
+E48 68 18 67 0 30
+E49 69 41 67 0 -30
+V49 70 69 15
+V50 71 68 -15
+R127 68 0 1E12
+R128 69 0 1E12
+M41 41 71 18 72 PSW L=1.5U W=150U
+M42 18 70 41 73 NSW L=1.5U
+R129 72 0 1E12
+R130 73 0 1E12
+M43 74 5 9 9 NEN L=3U W=300U
+M44 75 76 9 9 NEN L=3U W=3000U
+R131 74 21 1E4
+R132 75 77 1E6
+V51 77 9 1
+M45 78 78 21 21 PEN L=6U W=60U
+M46 5 78 21 21 PEN L=6U W=60U
+I20 78 9 0.1E-6
+C26 5 0 1E-12
+E50 67 0 79 9 1
+V52 75 79 1.111E-6
+R133 9 79 1E12
+C32 21 74 3E-15
+C33 77 75 3E-15
+I21 6 2 30E-6
+L1 23 1 4E-9
+R150 23 1 400
+V78 21 59 0
+V79 60 9 0
+R155 46 21 1E8
+R156 9 51 1E8
+R157 17 43 1E8
+R158 16 45 1E8
+RG1 0 67 1E9
+R159 61 28 100
+R225 50 28 25E3
+R226 48 56 25E3
+M48 80 81 2 2 NIQS L=3U W=1000
+R297 80 6 61.5E3
+E94 81 2 67 0 2
+M49 82 74 9 9 NEN L=3U W=300U
+M50 76 82 9 9 NEN L=3U W=300U
+R298 82 77 1E4
+R299 76 77 1E4
+C35 77 82 40E-12
+M51 83 84 85 85 NIN L=3U W=110U
+M52 86 87 88 88 NIN L=3U W=110U
+R300 89 85 2
+R301 89 88 2
+R302 83 21 2E3
+R303 86 21 2E3
+C36 83 86 1E-12
+G36 18 41 90 41 0.2E-3
+R304 41 90 1E9
+C37 90 41 0.1E-12
+E97 91 41 86 83 1
+R305 91 90 1E4
+V115 92 56 1E-3
+R306 28 87 25E3
+R307 92 84 25E3
+M53 93 94 95 95 PIN L=6U W=500U
+R308 95 57 2E3
+V116 21 94 1.25
+M54 93 93 9 9 NIN L=3U W=500U
+M55 89 93 9 9 NIN L=3U W=500U
+E98 21 14 6 16 1
+E99 13 9 17 2 1
+C105 77 76 130E-12
+R233 78 21 1E12
+R334 93 9 1E12
+R335 58 21 1E12
+R336 94 21 1E12
+R337 2 81 1E12
+G37 28 0 96 0 6.6E-12
+I48 28 0 1E-12
+I49 0 97 1E-3
+D46 97 0 DD
+V119 97 98 0.7
+R633 0 98 1E6
+E100 99 0 98 0 -571
+R634 0 99 1E6
+D47 100 96 DD
+V120 99 100 83.5
+G38 29 0 96 0 6.6E-12
+I50 29 0 1E-12
+R635 0 96 1E6
+R636 96 100 1E11
+.MODEL DVN D KF=8E-12 IS=1E-16
+.MODEL DD D
+.MODEL DIN D
+.MODEL QLN NPN
+.MODEL QLP PNP
+.MODEL JNC NJF
+.MODEL POUT PMOS KP=200U VTO=-0.7
+.MODEL NOUT NMOS KP=200U VTO=0.7
+.MODEL PIN PMOS KP=200U VTO=-0.7
+.MODEL NIN NMOS KP=200U VTO=0.7
+.MODEL NIQS NMOS KP=200U VTO=0.7 IS=1E-18
+.MODEL NEN NMOS KP=200U VTO=0.5 IS=1E-18
+.MODEL PEN PMOS KP=200U VTO=-0.7 IS=1E-18
+.MODEL PSW PMOS KP=200U VTO=-7.5 IS=1E-18
+.MODEL NSW NMOS KP=200U VTO=7.5 IS=1E-18
+.MODEL D D
+.MODEL J1 NJF
+.MODEL NPN NPN
++IS=1FA      BF=250      VAF=1000
++CJE=.5PF    CJC=.2PF    TF=300PS
+.MODEL PNP LPNP
++IS=1.25FA     BF=250     VAF=1000
++CJE=.13PF     CJC=.6PF   TF=50NS
+.ends
+
+*# {"name": "TLV2462", "category": "Op-amps rail-to-rail", "symbol": "opamp", "model": "TLV2462", "description": "one of two", "note": "Approximate: made from typical figures of a data sheet."}
+.subckt TLV2462 inp inn vcc vee out
+Rin inp inn 10meg
+Ibp inp vee 0
+Ibn inn vee 0
+Bgm 0 x I=160u*tanh(4.0212m*(V(inp,inn)+0)/160u)
+Rx x 0 24.868Meg
+Cx x 0 100p
+Bclamp x 0 I=80.425m*(max(V(x)-V(vcc)+20m,0)+min(V(x)-V(vee)-20m,0))
+Bout 0 o I=25m*tanh((V(x)-V(o))/(50*25m))
+Rout o 0 1g
+Vout o out 0
+Bpos vcc 0 I=max(I(Vout),0)
+Bneg 0 vee I=max(-I(Vout),0)
+Iq vcc vee 500u
+.ends
+
+*# {"name": "AD820", "category": "Op-amps rail-to-rail", "symbol": "opamp", "model": "AD820", "note": "From lib/sub/ADI1.lib"}
+.subckt AD820 1 2 3 4 5
+C1 N006 X {Cf}
+A1 N005 0 M M M M X M OTA g={Ga} Iout={Islew} en=13n enk=20 Vhigh=1e308 Vlow=-1e308
+D21 X 3 ESD
+D22 4 X ESD
+D5 N006 3 X1
+D6 4 N006 X2
+C2 3 N006 1p
+C3 N006 4 1p
+G2 0 M 3 0 500u
+R4 M 0 1K noiseless
+G3 0 M 4 0 500u
+S1 X M 4 3 SD
+A2 2 1 0 0 0 0 0 0 OTA g=0 in=.8f ink=1 incm=.08f incmk=1
+I1 1 4 2p load
+I2 2 4 2p load
+C11 3 1 .7p Rpar=40T noiseless
+C5 1 4 .7p Rpar=40T noiseless
+C10 2 4 .7p Rpar=40T noiseless
+C12 3 2 .7p Rpar=40T noiseless
+B3 0 N004 I=2m*dnlim(uplim(V(1),V(3)-1,.1), V(4)+-.2, .1)+100n*V(1)
+B4 N004 0 I=2m*dnlim(uplim(V(2),V(3)-1,.1), V(4)+-.2, .1)+100n*V(2)
+C4 N004 0 35p Rpar=1K noiseless
+D1 3 4 IQ
+L1 N004 N005 35u
+C6 N005 0 35p Rpar=1K noiseless
+C7 3 5 1p
+C8 5 4 1p
+R5 2 1 13.35T noiseless
+B1 3 N006 I=if(V(m,x)>=0, V(m,x)*(Gb+Gbx*V(m,x)),0)
+B2 N006 4 I=if(V(x,m)>0, V(x,m)*(Gb+Gbx*V(x,m)),0)
+D2 N006 N007 20Ohm
+D3 5 N007 45mA
+C9 3 N007 1p
+C13 N007 4 1p
+.param Cf = 1p
+.param Ro = 1Meg
+.param Avol  =  60K
+.param RL =  2K
+.param AVmid =  200
+.param FmidA = 10K
+.param Zomid = .3
+.param FmidZ  = 10K
+.param Iout = 25m
+.param Vslew  = 4Meg
+.param Vmin = 2.5
+.param Roe = 1/(1/RL+1/Ro)
+.param Gb = ((FmidZ/FmidA)*(Roe/(AVmid*Zomid))-1)/Roe
+.param Ga = 2*pi*FmidZ*Cf/(Zomid*gb)
+.param RH = Avol/(Ga*Gb*Roe)
+.param Islew = Vslew*Cf*(1+1/(Roe*Gb))
+.param Gbx = 50*Gb
+.model ESD D(Ron=10 Roff=1T Vfwd=0 epsilon=1 noiseless)
+.model X1 D(Ron=1m Roff={2*Ro} Vfwd=-3m epsilon=10m noiseless)
+.model X2 D(Ron=1m Roff={2*Ro} Vfwd=-6m epsilon=10m noiseless)
+.model SD SW(Ron=10m Roff={RH} Vt={-Vmin-100m} Vh=-100m noiseless)
+.model 20Ohm D(Ron=10 Roff=30 epsilon=10m noiseless)
+.model 45mA D(Ron=10 Vrev=0 Ilimit=45m revIlimit=45m)
+.model IQ D(Ron=2K Vfwd=2 epsilon=1 Ilimit=.7m noiseless)
+.model D D
+.model d1     d  is=1e-14, rs=10
+.model d2     d  is=1e-14, rs=1.0
+.MODEL	SW  VSWITCH(VON=1.3 VOFF=0.5 RON=1 ROFF=1E9)
+.model X D(Ron=5K Roff=100G Vfwd=-1.25 epsilon=.1 noiseless)
+.ends
+
+*# {"name": "AD822", "category": "Op-amps rail-to-rail", "symbol": "opamp", "model": "AD822", "description": "one of two", "note": "From lib/sub/OpAmp_AD.lib"}
+.SUBCKT AD822    1 2 99 50 25
+R3 5 99 2456
+R4 6 99 2456
+CIN 1 2 5E-12
+C2 5 6 6.48E-12
+I1 4 50 108E-6
+IOS 1 2 1E-12
+EOS 7 1 POLY(1) (12,98) 100E-6 1
+J1 5 2 4 JX
+J2 6 7 4 JX
+GB1 50 2 POLY(3) (2,4) (2,5) (2,50) 0 1E-12 1E-12 1E-12
+GB2 50 7 POLY(3) (7,4) (7,5) (7,50) 0 1E-12 1E-12 1E-12
+EREF 98 0 (30,0) 1
+R5 9 98 2.313E6
+C3 9 25 32E-12
+G1 98 9 (6,5) 4.07E-4
+V1 8 98 0
+V2 98 10 -1
+D1 9 10 DX
+D2 8 9 DX
+R21 11 12 1E6
+R22 12 98 100
+C14 11 12 159E-12
+E13 11 98 POLY(2) (2,98) (1,98) 0 0.5 0.5
+R23 18 98 1E6
+C15 18 98 15.9E-15
+G15 98 18 (9,98) 1E-6
+ES 26 51 POLY(1) (18,98) 1.72 1
+RS 26 22 500
+V3 23 51 1.03951
+V4 21 23 1.36
+C16 20 25 2E-12
+C17 24 25 2E-12
+RG1 20 97 1E8
+RG2 24 97 1E8
+Q1 20 20 97 PNP
+Q2 20 21 22 NPN
+Q3 24 23 22 PNP
+Q4 24 24 51 NPN
+Q5 25 20 97 PNP 20
+Q6 25 24 51 NPN 20
+VP 96 97 0
+VN 51 52 0
+EP 96 0 POLY(1) (99,0) 0.01 1
+EN 52 0 POLY(1) (50,0) -0.015 1
+R25 30 99 63.5E3
+R26 30 50 63.5E3
+FSY1 99 0 VP 1
+FSY2 0 50 VN 1
+.MODEL JX NJF(BETA=7.67E-4 VTO=-2.000 IS=1E-12)
+.MODEL NPN NPN(BF=120 VAF=150 VAR=15 RB=2E3 RE=4 RC=200)
+.MODEL PNP PNP(BF=120 VAF=150 VAR=15 RB=2E3 RE=4 RC=900)
+.MODEL DX D(IS=1E-15)
+.MODEL D D (CJO=30E-12 VJ=0.01 M=2 )
+.model d1  d()
+.ends
+
+*# {"name": "AD8605", "category": "Op-amps rail-to-rail", "symbol": "opamp", "model": "AD8605", "note": "From MicroCap-LIBRARY-for-ngspice/analog.lib"}
+.SUBCKT AD8605	1	2	99	50	45
+M1  14  7  8  8 PIX L=1E-6 W=1600E-6
+M2  16  2  8  8 PIX L=1E-6 W=1600E-6
+M3  17  7 10 10 NIX L=1E-6 W=1600E-6
+M4  18  2 10 10 NIX L=1E-6 W=1600E-6
+RC5 14 50 4E+3
+RC6 16 50 4E+3
+RC7 99 17 4E+3
+RC8 99 18 4E+3
+C1  14 16 0.6E-12
+C2  17 18 0.6E-12
+I1  99  8 100E-6
+I2  10 50 100E-6
+V1  99  9 0.3
+V2  13 50 0.3
+D1   8  9 DX
+D2  13 10 DX
+EOS  7  1 POLY(3) (22,98) (73,98) (81,98) 10E-6 1 1 1
+IOS  1  2 0.05E-12
+ECM1 21 98 POLY(2) (1,98) (2,98) 0 0.5 0.5
+CCM1 21 22 3.54E-10
+RCM1 21 22 100E3
+RCM2 22 98 1
+EPSY 98 72 POLY(1) (99,50) 0 1
+CPS3 72 73 5.30E-9
+RPS3 72 73 56234
+RPS4 73 98 1
+VN1 80 98 0
+RN1 80 98 16.45E-3
+HN  81 98 VN1 7
+RN2 81 98 1
+EREF 98  0 POLY(2) (99,0) (50,0) 0 .5 .5
+GSY  99 50 (99,50) 48E-6
+EVP  97 98 POLY(1) (99,50) -0.6 0.5
+EVN  51 98 POLY(1) (50,99) 0.6 0.5
+G1 98 30 POLY(2) (14,16) (17,18) 0 56.3E-6 56.3E-6
+R1 30 98 5.43E8
+CF 45 30 9E-12
+D3 30 97 DX
+D4 51 30 DX
+M5  45 46 99 99 POX L=1E-6 W=1.08E-3
+M6  45 47 50 50 NOX L=1E-6 W=1.61E-3
+EG1 99 46 POLY(1) (98,30) 0.4644 1
+EG2 47 50 POLY(1) (30,98) 0.4394 1
+.MODEL POX PMOS (LEVEL=2,KP=10E-6,VTO=-0.328,LAMBDA=0.01,RD=0)
+.MODEL NOX NMOS (LEVEL=2,KP=10E-6,VTO=+0.328,LAMBDA=0.01,RD=0)
+.MODEL PIX PMOS (LEVEL=2,KP=10E-6,VTO=-0.328,LAMBDA=0.01,KF=2.5E-31,AF=1,TOX=100E-3)
+.MODEL NIX NMOS (LEVEL=2,KP=10E-6,VTO=+0.328,LAMBDA=0.01,KF=2.5E-31,AF=1,TOX=100E-3)
+.MODEL DX D(IS=1E-14,RS=5)
+.MODEL D D (CJO=30E-12 VJ=0.01 M=2 )
+.model d1 d()
+.MODEL D2 D IS=1E-16 EG=0.6
+.ends
+
+*# {"name": "OPA340", "category": "Op-amps rail-to-rail", "symbol": "opamp", "model": "OPA340", "note": "From MicroCap-LIBRARY-for-ngspice/ti.lib"}
+.SUBCKT OPA340   +  -  V+  V-  OUT
+i1 V+ 5 150u
+m7 550 vswitch 5 5 pix l=6u w=25u m=4
+m8 550 550 V- V- nix l=6u w=25u m=4
+m9 553a 550 V- V- nix l=6u w=25u m=4
+m9c 66 nvsat 553a V- nix l=6u w=25u m=4
+Vpvsat V+ vswitch DC 1.3
+Vnvsat nvsat V- DC 1.37
+iin1 + 98 .2p
+iin2 - 98 .2p
+d3 5 V+ dx
+d4 V- 66 dx
+d5 - V+ dx
+d6 + V+ dx
+d7 V- - dx
+d8 V- + dx
+m1 33 - 66 V- nix l=6u w=25u
+m2 4 7 66 V- nix l=6u w=25u
+m3 8 - 5 5 pix l=6u w=25u
+m4 9 7 5 5 pix l=6u w=25u
+eos 7 + poly(1) 25 98 0 0
+ios - + 0p
+r1 V+ 33 4.833k
+r2 V+ 4 4.833k
+r3 8 V- 4.833k
+r4 9 V- 4.833k
+eref 98 0 poly(2) V+ 0 V- 0 0 0.5 0.5
+g1 98 21 poly(2) 4 33 9 8 0 145u 145u
+rg 21 98 18.078e6
+cc 21 OUT 10.5p
+d1 21 22 dx
+d2 23 21 dx
+v1 V+ 22 1.37
+v2 23 V- 1.37
+ecm 24 98 poly(2) + 98 - 98 0 0.5 0.5
+r5 24 25 1e6
+r6 25 98 10k
+c1 24 25 0.75p
+isy V+ V- 450.4u
+gsy V+ V- poly(1) V+ V- -3.334e-4 6.667e-5
+ep V+ 39 poly(1) 98 21 0.78925 1
+en 38 V- poly(1) 21 98 0.78925 1
+vh OUT 6h DC 1e-2
+vl 6l OUT DC 1e-2
+m113 6h 39 V+ V+ pox l=1.5u w=1500u
+m114 6l 38 V- V- nox l=1.5u w=1500u
+c15 OUT 39 50p
+c16 OUT 38 50p
+.model dx d(rs=1 cjo=0.1p)
+.model nix nmos(vto=0.75 kp=205.5u rd=1 rs=1 rg=1 rb=1 cgso=4e-9
++cgdo=4e-9 cgbo=16.667e-9 cbs=2.34e-13 cbd=2.34e-13)
+.model nox nmos(vto=0.75 kp=195u rd=.5 rs=.5 rg=1 rb=1 cgso=66.667e-12
++cgdo=66.667e-12 cgbo=125e-9 cbs=2.34e-13 cbd=2.34e-13)
+.model pix pmos(vto=-0.75 kp=205.5u rd=1 rs=1 rg=1 rb=1 cgso=4e-9
++cgdo=4e-9 cgbo=16.667e-9 cbs=2.34e-13 cbd=2.34e-13)
+.model pox pmos(vto=-0.75 kp=195u rd=.5 rs=.5 rg=1 rb=1 cgso=66.667e-12
++cgdo=66.667e-12 cgbo=125e-9 cbs=2.34e-13 cbd=2.34e-13)
+.MODEL D D
+.MODEL D1 D
++ EG=0.831 CJO=2.32E-16 RS=12.0K IS=3.850E-16 N=1.033 XTI=2.0
++ VJ=0.75 M=0.333
+.MODEL D2 D( IS=1p N=1.0 XTI=0 RS=10)
+.MODEL DC D IS=1E-13
+.ends
+
+*# {"name": "OPA2340", "category": "Op-amps rail-to-rail", "symbol": "opamp", "model": "OPA2340", "description": "one of two", "note": "The same chip as OPA340. From MicroCap-LIBRARY-for-ngspice/ti.lib"}
+.SUBCKT OPA2340   +  -  V+  V-  OUT
+i1 V+ 5 150u
+m7 550 vswitch 5 5 pix l=6u w=25u m=4
+m8 550 550 V- V- nix l=6u w=25u m=4
+m9 553a 550 V- V- nix l=6u w=25u m=4
+m9c 66 nvsat 553a V- nix l=6u w=25u m=4
+Vpvsat V+ vswitch DC 1.3
+Vnvsat nvsat V- DC 1.37
+iin1 + 98 .2p
+iin2 - 98 .2p
+d3 5 V+ dx
+d4 V- 66 dx
+d5 - V+ dx
+d6 + V+ dx
+d7 V- - dx
+d8 V- + dx
+m1 33 - 66 V- nix l=6u w=25u
+m2 4 7 66 V- nix l=6u w=25u
+m3 8 - 5 5 pix l=6u w=25u
+m4 9 7 5 5 pix l=6u w=25u
+eos 7 + poly(1) 25 98 0 0
+ios - + 0p
+r1 V+ 33 4.833k
+r2 V+ 4 4.833k
+r3 8 V- 4.833k
+r4 9 V- 4.833k
+eref 98 0 poly(2) V+ 0 V- 0 0 0.5 0.5
+g1 98 21 poly(2) 4 33 9 8 0 145u 145u
+rg 21 98 18.078e6
+cc 21 OUT 10.5p
+d1 21 22 dx
+d2 23 21 dx
+v1 V+ 22 1.37
+v2 23 V- 1.37
+ecm 24 98 poly(2) + 98 - 98 0 0.5 0.5
+r5 24 25 1e6
+r6 25 98 10k
+c1 24 25 0.75p
+isy V+ V- 450.4u
+gsy V+ V- poly(1) V+ V- -3.334e-4 6.667e-5
+ep V+ 39 poly(1) 98 21 0.78925 1
+en 38 V- poly(1) 21 98 0.78925 1
+vh OUT 6h DC 1e-2
+vl 6l OUT DC 1e-2
+m113 6h 39 V+ V+ pox l=1.5u w=1500u
+m114 6l 38 V- V- nox l=1.5u w=1500u
+c15 OUT 39 50p
+c16 OUT 38 50p
+.model dx d(rs=1 cjo=0.1p)
+.model nix nmos(vto=0.75 kp=205.5u rd=1 rs=1 rg=1 rb=1 cgso=4e-9
++cgdo=4e-9 cgbo=16.667e-9 cbs=2.34e-13 cbd=2.34e-13)
+.model nox nmos(vto=0.75 kp=195u rd=.5 rs=.5 rg=1 rb=1 cgso=66.667e-12
++cgdo=66.667e-12 cgbo=125e-9 cbs=2.34e-13 cbd=2.34e-13)
+.model pix pmos(vto=-0.75 kp=205.5u rd=1 rs=1 rg=1 rb=1 cgso=4e-9
++cgdo=4e-9 cgbo=16.667e-9 cbs=2.34e-13 cbd=2.34e-13)
+.model pox pmos(vto=-0.75 kp=195u rd=.5 rs=.5 rg=1 rb=1 cgso=66.667e-12
++cgdo=66.667e-12 cgbo=125e-9 cbs=2.34e-13 cbd=2.34e-13)
+.MODEL D D
+.MODEL D1 D
++ EG=0.831 CJO=2.32E-16 RS=12.0K IS=3.850E-16 N=1.033 XTI=2.0
++ VJ=0.75 M=0.333
+.MODEL D2 D( IS=1p N=1.0 XTI=0 RS=10)
+.MODEL DC D IS=1E-13
+.ends
+
+*# {"name": "OPA350", "category": "Op-amps rail-to-rail", "symbol": "opamp", "model": "OPA350", "note": "From MicroCap-LIBRARY-for-ngspice/ti.lib"}
+.SUBCKT OPA350   +  -  V+  V-  OUT
+i1 V+ 5 400u
+m7 550 vswitch 5 5 pix l=2u w=25u m=26
+m8 550 550 V- V- nix l=2u w=25u m=26
+m9 553a 550 V- V- nix l=2u w=25u m=26
+m9c 66 nvsat 553a V- nix l=2u w=25u m=26
+Vpvsat V+ vswitch DC 1.8
+Vnvsat nvsat V- DC 1.37
+iin1 + 98 .5p
+iin2 - 98 .5p
+d3 5 V+ dx
+d4 V- 66 dx
+d5 - V+ dx
+d6 + V+ dx
+d7 V- - dx
+d8 V- + dx
+rinp 7 7a 500
+rinn - 2a 500
+m1 33 2a 66 V- nix l=2u w=25u m=13
+m2 4 7a 66 V- nix l=2u w=25u m=13
+m3 8 2a 5 5 pix l=2u w=25u m=13
+m4 9 7a 5 5 pix l=2u w=25u m=13
+eos 7 + poly(1) 25 98 0 0
+ios - + 0p
+r1 V+ 33x 4.833k
+r2 V+ 4x 4.833k
+r3 8x V- 4.833k
+r4 9x V- 4.833k
+vr1 33 33x DC 2
+vr2 4 4x DC 2
+vr3 8x 8 DC 2
+vr4 9x 9 DC 2
+i1a V+ V- 2464u
+eref 98 0 poly(2) V+ 0 V- 0 0 0.5 0.5
+g1 98 21 poly(2) 4 33 9 8 0 145u 145u
+rg 21 98 2.3e6
+cc 21 6c 10.6pF
+rcc 6c OUT 2.4k
+d1 21 22 dx
+d2 23 21 dx
+v1 V+ 22 1.37
+v2 23 V- 1.37
+ecm 24 98 poly(2) + 98 - 98 0 0.5 0.5
+r5 24 25 1e6
+r6 25 98 10k
+c1 24 25 0.75p
+isy V+ V- 540.4u
+gsy V+ V- poly(1) V+ V- -3.334e-4 6.667e-5
+ep V+ 39 poly(1) 98 21 0.78925 1
+en 38 V- poly(1) 21 98 0.78925 1
+vh OUT 6h DC -2.4e-2
+vl 6l OUT DC -2.4e-2
+m113 6h 39 V+ V+ pox l=1.5u w=1500u m=12
+m114 6l 38 V- V- nox l=1.5u w=1500u m=12
+c15 OUT 39 15p
+c16 OUT 38 15p
+.model dx d(rs=1 cjo=0.1p)
+.model nix nmos(vto=0.75 kp=205.5u rd=1 rs=1 rg=1 rb=1 cgso=4e-9
++cgdo=4e-9 cgbo=16.667e-9 cbs=2.34e-13 cbd=2.34e-13)
+.model nox nmos(vto=0.75 kp=195u rd=.5 rs=.5 rg=1 rb=1 cgso=66.667e-12
++cgdo=66.667e-12 cgbo=125e-9 cbs=2.34e-13 cbd=2.34e-13)
+.model pix pmos(vto=-0.75 kp=205.5u rd=1 rs=1 rg=1 rb=1 cgso=4e-9
++cgdo=4e-9 cgbo=16.667e-9 cbs=2.34e-13 cbd=2.34e-13)
+.model pox pmos(vto=-0.75 kp=195u rd=.5 rs=.5 rg=1 rb=1 cgso=66.667e-12
++cgdo=66.667e-12 cgbo=125e-9 cbs=2.34e-13 cbd=2.34e-13)
+.MODEL D D
+.MODEL D1 D
++ EG=0.831 CJO=2.32E-16 RS=12.0K IS=3.850E-16 N=1.033 XTI=2.0
++ VJ=0.75 M=0.333
+.MODEL D2 D( IS=1p N=1.0 XTI=0 RS=10)
+.MODEL DC D IS=1E-13
+.ends
+
+*# {"name": "TS912", "category": "Op-amps rail-to-rail", "symbol": "opamp", "model": "TS912", "description": "one of two", "note": "Approximate: made from typical figures of a data sheet."}
+.subckt TS912 inp inn vcc vee out
+Rin inp inn 10meg
+Ibp inp vee 0
+Ibn inn vee 0
+Bgm 0 x I=100u*tanh(879.65u*(V(inp,inn)+0)/100u)
+Rx x 0 113.68Meg
+Cx x 0 100p
+Bclamp x 0 I=17.593m*(max(V(x)-V(vcc)+20m,0)+min(V(x)-V(vee)-20m,0))
+Bout 0 o I=25m*tanh((V(x)-V(o))/(50*25m))
+Rout o 0 1g
+Vout o out 0
+Bpos vcc 0 I=max(I(Vout),0)
+Bneg 0 vee I=max(-I(Vout),0)
+Iq vcc vee 300u
+.ends
+
+*# {"name": "TS922", "category": "Op-amps rail-to-rail", "symbol": "opamp", "model": "TS922", "description": "one of two", "note": "Approximate: made from typical figures of a data sheet."}
+.subckt TS922 inp inn vcc vee out
+Rin inp inn 10meg
+Ibp inp vee 0
+Ibn inn vee 0
+Bgm 0 x I=130u*tanh(2.5133m*(V(inp,inn)+0)/130u)
+Rx x 0 39.789Meg
+Cx x 0 100p
+Bclamp x 0 I=50.265m*(max(V(x)-V(vcc)+20m,0)+min(V(x)-V(vee)-20m,0))
+Bout 0 o I=80m*tanh((V(x)-V(o))/(50*80m))
+Rout o 0 1g
+Vout o out 0
+Bpos vcc 0 I=max(I(Vout),0)
+Bneg 0 vee I=max(-I(Vout),0)
+Iq vcc vee 1m
+.ends
+
+*# {"name": "MAX492", "category": "Op-amps rail-to-rail", "symbol": "opamp", "model": "MAX492", "description": "one of two", "note": "From lib/sub/Opamp5.Lib"}
+.SUBCKT MAX492 111 112 99 50 97
+RCM1 111 1 5000
+V12 99 113 .140
+D11 1 113 DX
+D12 114 1 DX
+V13 114 50 .140
+V14 99 115 .140
+D13 2 115 DX
+D14 116 2 DX
+V15 50 116 .140
+RCM2 112 2 5000
+I1 4 50 75E-6
+RIN1 1 104 1E9
+RIN2 2 104 1E9
+R1 5 99 689.3
+R2 6 99 689.3
+EOS 1 9 POLY(1) 98 30 200U 1
+Q1 5 2 103 QX
+Q2 6 9 104 QX
+REE1 104 4 1
+REE2 103 4 1
+C4 5 6 68PF
+V2 99 11 .70
+D1 12 11 DX
+D2 10 12 DX
+V3 10 50 .70
+EH 99 98 99 50 0.5
+G3 98 12 5 6 0.0012
+R4 12 98 1.6936E8
+C3 98 12 3.75E-10
+G11 98 30 104 98 1E-8
+R13 30 98 1E3
+F6 99 50 VA7 1
+F5 99 38 VA8 1
+D9 40 38 DX
+D10 38 99 DX
+VA7 99 40 0
+G12 98 32 12 98 1E-3
+R15 98 32 1E3
+D3 32 36 DX
+D4 37 32 DX
+V5 35 37 3.5V
+V4 36 35 3.5V
+R16 34 35 30
+E1 99 33 99 32 1
+VA8 33 34 0V
+L 35 96 .1U
+R17 96 97 .01
+.MODEL DX D(IS=1E-15)
+.MODEL QX NPN(BF=6.25E4)
+.MODEL D1 D  IS=1E-14  N=1
+.MODEL D2 D  IS=1E-14  N=+9.8914E-01
+.MODEL NPN  NPN(BF=8.33e2 )
+.ends
+
+*# {"name": "TLC2272", "category": "Op-amps rail-to-rail", "symbol": "opamp", "model": "TLC2272", "description": "one of two", "note": "From lib/sub/texas.lib"}
+.SUBCKT TLC2272  1 2 3 4 5
+C1   11 12 14E-12
+C2    6  7 60.00E-12
+DC    5 53 DX
+DE   54  5 DX
+DLP  90 91 DX
+DLN  92 90 DX
+DP    4  3 DX
+EGND 99  0 POLY(2) (3,0) (4,0) 0 .5 .5
+FB 7 99 POLY(5) VB VC VE VLP VLN 0 130E4 -1E6 1E6 1E6 -1E6
+GA 6  0 11 12 452.4E-6
+GCM 0  6 10 99 50.44E-9
+ISS   3 10 DC 228.0E-6
+HLIM 90  0 VLIM 1K
+J1   11  2 10 JX
+J2   12  1 10 JX
+R2    6  9 100.0E3
+RD1 60 11 2.210E3
+RD2 60 12 2.210E3
+RO1   8  5 50
+RO2   7 99 50
+RP    3  4 8.696E3
+RSS  10 99 877.2E3
+VAD  60  4  -.5
+VB    9  0 DC 0
+VC 3 53 DC .789
+VE   54  4 DC .789
+VLIM  7  8 DC 0
+VLP  91  0 DC 2.4
+VLN 0 92 DC 9.6
+.MODEL DX D(IS=800.0E-18)
+.MODEL JX PJF(IS=1.500E-12 BETA=1.795E-3 VTO=-.22)
+.ends

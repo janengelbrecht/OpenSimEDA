@@ -1,0 +1,130 @@
+* PNP small signal. Made by tools/build_library.py; changes are lost when it is run again.
+
+*# {"name": "BC556", "category": "PNP small signal", "symbol": "pnp", "model": "BC556", "note": "From modelos_subckt/spice_complete/BJTP.LIB"}
+.MODEL BC556 PNP (IS=20.3F NF=1 BF=123 VAF=161 IKF=.12 ISE=16.4P NE=2
++ BR=4 NR=1 VAR=16 IKR=.18 RE=.257 RB=1.03 RC=.103 XTB=1.5
++ CJE=54.3P VJE=1.1 MJE=.5 CJC=17.5P VJC=.3 MJC=.3 TF=618P TR=429N)
+
+*# {"name": "BC557", "category": "PNP small signal", "symbol": "pnp", "model": "BC557", "note": "From modelos_subckt/spice_complete/BJTP.LIB"}
+.MODEL BC557 PNP (IS=50.7F NF=1 BF=325 VAF=120 IKF=.3
++ ISE=15.6P NE=2 BR=4 NR=1 VAR=24 IKR=.45 RE=.907 RB=3.63
++ RC=.363 XTB=1.5 CJE=20.8P CJC=12.5P TF=611P TR=138N)
+
+*# {"name": "BC558", "category": "PNP small signal", "symbol": "pnp", "model": "BC558", "note": "From cmp/standard.bjt, BC558B"}
+.model BC558 PNP(Is=1.02f Xti=3 Eg=1.11 Vaf=52.31 Bf=306.5 Ise=10.27f Ne=1.764 Ikf=91.85m Nk=.5351 Xtb=1.5 Br=6.48 Isc=1.472f Nc=1.294 Ikr=.5584 Rc=1.086 Cjc=9.81p Mjc=.332 Vjc=.4865 Fc=.5 Cje=30p Mje=.3333 Vje=.5 Tr=10n Tf=611.6p Itf=1.373 Xtf=26.05 Vtf=10 Vceo=30 Icrating=100m mfg=Philips)
+
+*# {"name": "BC559", "category": "PNP small signal", "symbol": "pnp", "model": "BC559", "note": "From cmp/standard.bjt, BC559B"}
+.MODEL BC559 PNP(IS=5.826E-14 ISE=3.884f ISC=4.014E-14 XTI=3 BF=516.7 BR=12.45 IKF=0.08039 IKR=0.07238 XTB=1.5 VAF=26.03 VAR=6.717 VJE=0.3809 VJC=0.5897 RE=0.5685 RC=0.6257 RB=1 RBM=1 IRB=1E-06 CJE=1.26E-11 CJC=7.798p XCJC=0.6288 FC=0.5729 NF=1.009 NR=1.006 NE=1.408 NC=1.313 MJE=0.3545 MJC=0.4569 TF=5.233E-10 TR=1m2 ITF=0.1896 VTF=5.425 XTF=4.339 EG=1.11 VCEO=45 ICRATING=100M MFG=PHILIPS)
+
+*# {"name": "BC560", "category": "PNP small signal", "symbol": "pnp", "model": "BC560", "note": "From cmp/standard.bjt, BC560B"}
+.model BC560 PNP(Is=1.02f Xti=3 Eg=1.11 Vaf=51.26 Bf=289.6 Ise=9.846f Ne=1.845 Ikf=.1026 Nk=.5413 Xtb=1.5 Br=6.124 Isc=1.113f Nc=1.97 Ikr=.2035 Rc=1.078 Cjc=9.81p Mjc=.332 Vjc=.4865 Fc=.5 Cje=30p Mje=.3333 Vje=.5 Tr=10n Tf=612.4p Itf=1.287 Xtf=25.55 Vtf=10 Vceo=30 Icrating=100m mfg=Philips)
+
+*# {"name": "BC177", "category": "PNP small signal", "symbol": "pnp", "model": "BC177", "note": "From cmp/standard.bjt"}
+.model BC177 PNP(Is=336.7f Xti=3 Eg=1.11 Vaf=55.46 Bf=154.4 Ise=412.1f Ne=1.429 Ikf=.2994 Nk=.7028 Xtb=1.5 Br=3.99 Isc=1.03n Nc=1.958 Ikr=9.726 Rc=1.833 Cjc=11p Mjc=.2223 Vjc=.5 Fc=.5 Cje=33p Mje=.3333 Vje=.5 Tr=10n Tf=847.7p Itf=2.198 Xtf=23.26 Vtf=10 Vceo=50 Icrating=100m mfg=Philips)
+
+*# {"name": "BC178", "category": "PNP small signal", "symbol": "pnp", "model": "BC178", "note": "From cmp/standard.bjt, BC178B"}
+.model BC178 PNP(Is=336.7f Xti=3 Eg=1.11 Vaf=30.75 Bf=271.9 Ise=2.821p Ne=1.925 Ikf=.2462 Nk=.5416 Xtb=1.5 Br=3.009 Isc=1.753n Nc=2.075 Ikr=8.143 Rc=1.803 Cjc=11p Mjc=.2223 Vjc=.5 Fc=.5 Cje=33p Mje=.3333 Vje=.5 Tr=10n Tf=846p Itf=1.546 Xtf=18.27 Vtf=10 Vceo=30 Icrating=100m mfg=Philips)
+
+*# {"name": "BC179", "category": "PNP small signal", "symbol": "pnp", "model": "BC179", "note": "From cmp/standard.bjt, BC179B"}
+.model BC179 PNP(Is=336.7f Xti=3 Eg=1.11 Vaf=30.75 Bf=271.9 Ise=2.821p Ne=1.925 Ikf=.2462 Nk=.5416 Xtb=1.5 Br=3.009 Isc=1.753n Nc=2.075 Ikr=8.143 Rc=1.803 Cjc=11p Mjc=.2223 Vjc=.5 Fc=.5 Cje=33p Mje=.3333 Vje=.5 Tr=10n Tf=846p Itf=1.546 Xtf=18.27 Vtf=10 Vceo=25 Icrating=100m mfg=Philips)
+
+*# {"name": "BC307", "category": "PNP small signal", "symbol": "pnp", "model": "BC307", "note": "From cmp/standard.bjt, BC307A"}
+.MODEL BC307 PNP(IS=1.149E-14 ISE=5E-14 ISC=1.43E-14 XTI=3 BF=330 BR=13 IKF=0.1 IKR=0.012 XTB=1.5 VAF=84.56 VAR=8.15 VJE=0.65 VJC=0.565 RE=0.4 RC=0.95 RB=0.2 CJE=16p CJC=10.5p XCJC=0.75 FC=0.5 NF=0.9872 NR=0.996 NE=1.4 NC=1.1 MJE=0.415 MJC=0.415 TF=0.493n TR=73.55n EG=1.11 VCEO=45V ICRATING=100M MFG=ZETEX)
+
+*# {"name": "BC327", "category": "PNP small signal", "symbol": "pnp", "model": "BC327", "note": "From cmp/standard.bjt"}
+.MODEL BC327 PNP IS=1.08E-13 NF=0.99 ISE=2.713E-14 NE=1.4 BF=385.7 IKF=0.3603 VAF=31.29 NR=0.9849 ISC=5.062E-13 NC=1.295 BR=20.57 IKR=0.054 VAR=11.62 RB=1 IRB=1E-06 RBM=0.5 RE=0.1415 RC=0.2623 XTB=0 EG=1.11 XTI=3 CJE=5.114E-11 VJE=0.8911 MJE=0.4417 TF=7.359E-10 XTF=1.859 VTF=3.813 ITF=0.4393 PTF=0 CJC=2.656E-11 VJC=0.62 MJC=0.4836 XCJC=0.459 TR=5.00E-08 CJS=0 VJS=0.75 MJS=0.333 FC=0.99 Vceo=45 Icrating=500m mfg=NXP
+
+*# {"name": "BC856", "category": "PNP small signal", "symbol": "pnp", "model": "BC856", "note": "From cmp/standard.bjt"}
+.MODEL BC856 PNP IS=2.014E-14 NF=0.9974 ISE=6.578f NE=1.45 BF=315.3 IKF=0.079 VAF=39.15 NR=0.9952 ISC=1.633E-14 NC=1.15 BR=8.68 IKR=0.09 VAR=9.5 RB=10 IRB=5E-06 RBM=5E-06 RE=0.663 RC=0.718 XTB=0 EG=1.11 XTI=3 CJE=1.135E-11 VJE=0.7071 MJE=0.3808 TF=6.546E-10 XTF=5.387 VTF=6.245 ITF=0.2108 PTF=0 CJC=6.395p VJC=0.4951 MJC=0.44 XCJC=0.6288 TR=5.5E-08 CJS=0 VJS=0.75 MJS=0.333 FC=0.9059 Vceo=65 Icrating=100m mfg=NXP
+
+*# {"name": "BC857", "category": "PNP small signal", "symbol": "pnp", "model": "BC857", "note": "From cmp/standard.bjt"}
+.MODEL BC857 PNP IS=2.014E-14 NF=0.9974 ISE=6.578f NE=1.45 BF=315.3 IKF=0.079 VAF=39.15 NR=0.9952 ISC=1.633E-14 NC=1.15 BR=8.68 IKR=0.09 VAR=9.5 RB=10 IRB=5E-06 RBM=5E-06 RE=0.663 RC=0.718 XTB=0 EG=1.11 XTI=3 CJE=1.135E-11 VJE=0.7071 MJE=0.3808 TF=6.546E-10 XTF=5.387 VTF=6.245 ITF=0.2108 PTF=0 CJC=6.395p VJC=0.4951 MJC=0.44 XCJC=0.6288 TR=5.5E-08 CJS=0 VJS=0.75 MJS=0.333 FC=0.9059 Vceo=45 Icrating=100m mfg=NXP
+
+*# {"name": "2N2907", "category": "PNP small signal", "symbol": "pnp", "model": "2N2907", "note": "From cmp/standard.bjt"}
+.model 2N2907 PNP(IS=1E-14 VAF=120 BF=250 IKF=0.3 XTB=1.5 BR=3 CJC=8E-12 CJE=30E-12 TR=100E-9 TF=400E-12 ITF=1 VTF=2 XTF=3 RB=10 RC=.3 RE=.2 Vceo=40 Icrating=600m mfg=NXP)
+
+*# {"name": "2N2907A", "category": "PNP small signal", "symbol": "pnp", "model": "2N2907A", "note": "From MicroCap-LIBRARY-for-ngspice/cs.lib"}
+.MODEL 2N2907A  PNP (
++ IS=15.294E-15
++ BF=297.85
++ VAF=100
++ IKF=1.6607
++ ISE=29.577E-15
++ NE=1.5507
++ BR=476
++ VAR=100
++ IKR=2.2270
++ ISC=7.6418E-9
++ NC=2.1591
++ NK=.97918
++ RB=2.4875
++ RC=.69253
++ CJE=33.186E-12
++ VJE=.8716
++ MJE=.40799
++ CJC=15.649E-12
++ VJC=.56868
++ MJC=.3619
++ TF=456.18E-12
++ XTF=22.393
++ VTF=28.493
++ ITF=.62109
++ TR=10.000E-9 )
+
+*# {"name": "2N3906", "category": "PNP small signal", "symbol": "pnp", "model": "2N3906", "note": "From cmp/standard.bjt"}
+.model 2N3906 PNP(IS=1E-14 VAF=100 BF=200 IKF=0.4 XTB=1.5 BR=4 CJC=4.5E-12 CJE=10E-12 RB=20 RC=0.1 RE=0.1 TR=250E-9 TF=350E-12 ITF=1 VTF=2 XTF=3 Vceo=40 Icrating=200m mfg=NXP)
+
+*# {"name": "2N4403", "category": "PNP small signal", "symbol": "pnp", "model": "2N4403", "note": "From cmp/standard.bjt"}
+.model 2N4403 PNP(Is=650.6E-18 Xti=3 Eg=1.11 Vaf=115.7 Bf=216.2 Ne=1.829 Ise=58.72f Ikf=1.079 Xtb=1.5 Br=3.578 Nc=2 Isc=0 Ikr=0 Rc=.715 Cjc=14.76p Mjc=.5383 Vjc=.75 Fc=.5 Cje=19.82p Mje=.3357 Vje=.75 Tr=111.6n Tf=603.7p Itf=.65 Vtf=5 Xtf=1.7 Rb=10 Vceo=40 Icrating=600m mfg=Fairchild)
+
+*# {"name": "2N5087", "category": "PNP small signal", "symbol": "pnp", "model": "2N5087", "note": "From cmp/standard.bjt"}
+.model 2N5087 PNP(Is=6.734f Xti=3 Eg=1.11 Vaf=45.7 Bf=254.1 Ne=1.741 Ise=6.734f Ikf=.1962 Xtb=1.5 Br=2.683 Nc=2 Isc=0 Ikr=0 Rc=1.67 Cjc=6.2p Mjc=.301 Vjc=.75 Fc=.5 Cje=7.5p Mje=.2861 Vje=.75 Tr=10.1n Tf=467.8p Itf=.17 Vtf=5 Xtf=8 Rb=10 Vceo=50 Icrating=100m mfg=Fairchild)
+
+*# {"name": "MPS2907A", "category": "PNP small signal", "symbol": "pnp", "model": "MPS2907A", "note": "The same chip as 2N2907A. From MicroCap-LIBRARY-for-ngspice/cs.lib"}
+.MODEL MPS2907A  PNP (
++ IS=15.294E-15
++ BF=297.85
++ VAF=100
++ IKF=1.6607
++ ISE=29.577E-15
++ NE=1.5507
++ BR=476
++ VAR=100
++ IKR=2.2270
++ ISC=7.6418E-9
++ NC=2.1591
++ NK=.97918
++ RB=2.4875
++ RC=.69253
++ CJE=33.186E-12
++ VJE=.8716
++ MJE=.40799
++ CJC=15.649E-12
++ VJC=.56868
++ MJC=.3619
++ TF=456.18E-12
++ XTF=22.393
++ VTF=28.493
++ ITF=.62109
++ TR=10.000E-9 )
+
+*# {"name": "PN2907A", "category": "PNP small signal", "symbol": "pnp", "model": "PN2907A", "note": "From MicroCap-LIBRARY-for-ngspice/fairch.lib"}
+.model PN2907A  PNP(Is=650.6E-18 Xti=3 Eg=1.11 Vaf=115.7 Bf=231.7 Ne=1.829
++               Ise=54.81f Ikf=1.079 Xtb=1.5 Br=3.563 Nc=2 Isc=0 Ikr=0 Rc=.715
++               Cjc=14.76p Mjc=.5383 Vjc=.75 Fc=.5 Cje=19.82p Mje=.3357 Vje=.75
++               Tr=111.3n Tf=603.7p Itf=.65 Vtf=5 Xtf=1.7 Rb=10)
+
+*# {"name": "MMBT3906", "category": "PNP small signal", "symbol": "pnp", "model": "MMBT3906", "note": "From cmp/standard.bjt"}
+.MODEL MMBT3906 pnp IS=6.84896E-14 BF=135.6 NF=1 BR=0.304 NR=1.0 ISE=5.524807E-13 NE=1.5 ISC=1.71764E-10 NC=1.5 VAF=18.7 VAR=200 IKF=0.0882 IKR=0.229087 RB=1.05 RBM=0.011 IRB=1.51189m RE=0.022 RC=1.57 CJE=8.032025p VJE=0.7118251 MJE=0.3042244 FC=0.5 CJC=9.505229p VJC=0.8414405 MJC=0.5 TF=3.193E-10 ITF=0.4 VTF=4.0 XTF=6 TR=3.342E-8 XTB=1.58 EG=0.78 XTI=3 Vceo=40 Icrating=200m mfg=Fairchild
+
+*# {"name": "2SA733", "category": "PNP small signal", "symbol": "pnp", "model": "2SA733", "note": "From cmp/standard.bjt"}
+.model 2SA733 pnp IS=55.9f BF=205 NF=1.01201 VAF=135 IKF=462.6m ISE=180f NE=1.65 BR=2.048 NR=1.012 RB=20 RE=10m RC=1.7 CJE=35p VJE=900m MJE=500m TF=700p XTF=10 VTF=10 ITF=700m CJC=13p VJC=750m MJC=400m XCJC=500m TR=10n XTB=2.00849 EG=1.11 XTI=3 FC=500m
+
+*# {"name": "2SA1015", "category": "PNP small signal", "symbol": "pnp", "model": "2SA1015", "note": "From cmp/standard.bjt"}
+.model 2SA1015 PNP(Is=295.1E-18 Xti=3 Eg=1.11 Vaf=100 Bf=110 Xtb=1.5 Br=10.45 Rc=15 Cjc=66.2p Mjc=1.054 Vjc=.75 Fc=.5 Cje=5p Mje=.3333 Vje=.75 Tr=10n Tf=1.661n VCEO=45V ICrating=150M MFG=Toshiba)
+
+*# {"name": "2SA1048", "category": "PNP small signal", "symbol": "pnp", "model": "2SA1048", "note": "From modelos_subckt/trt/2sa1048.lib, Q2SA1048"}
+.model 2SA1048 PNP(Is=295.1E-18 Xti=3 Eg=1.11 Vaf=100 Bf=110 Ne=1.5 Ise=0
++               Ikf=0 Xtb=1.5 Br=10.45 Nc=2 Isc=0 Ikr=0 Rc=15 Cjc=66.2p
++               Mjc=1.054 Vjc=.75 Fc=.5 Cje=5p Mje=.3333 Vje=.75 Tr=10n
++               Tf=1.661n Itf=0 Vtf=0 Xtf=0)

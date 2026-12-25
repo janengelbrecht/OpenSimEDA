@@ -1,0 +1,101 @@
+* MOSFET N-channel. Made by tools/build_library.py; changes are lost when it is run again.
+
+*# {"name": "2N7000", "category": "MOSFET N-channel", "symbol": "nmos", "model": "2N7000", "note": "From cmp/standard.mos"}
+.model 2N7000 VDMOS(Rg=3 Lambda=1m Vto=1.6 Rd=0 Rs=.75 Rb=.14 Kp=.17 mtriode=1.25 Cgdmax=80p Cgdmin=12p Cgs=50p Cjo=50p Is=.04p mfg=Fairchild Vds=60 Ron=2 Qg=1.5n ksubthres=.1)
+
+*# {"name": "2N7002", "category": "MOSFET N-channel", "symbol": "nmos", "model": "2N7002", "note": "From cmp/standard.mos"}
+.model 2N7002 VDMOS(Rg=3 Vto=1.6 Rd=0 Rs=.75 Rb=.14 Kp=.17 mtriode=1.25 Cgdmax=80p Cgdmin=12p Cgs=50p Cjo=50p Is=.04p ksubthres=.1 mfg=Fairchild Vds=60 Ron=2 Qg=1.5n)
+
+*# {"name": "BS170", "category": "MOSFET N-channel", "symbol": "nmos", "model": "BS170", "note": "From cmp/standard.mos"}
+.model BS170 VDMOS VTO=1.824 RG=270 RS=1.572 RD=1.436 RB=.768 KP=.1233 Cgdmax=20p Cgdmin=3p CGS=28p Cjo=35p Rds=1.2E8 IS=5p Bv=60 Ibv=10u Tt=161.6n
+
+*# {"name": "BSS138", "category": "MOSFET N-channel", "symbol": "nmos", "model": "BSS138", "note": "From lib/sub/Sborka.lib"}
+.SUBCKT BSS138 3 4 5
+M1 3 2 5 5 MOD1
+RG 4 2 343
+RL 3 5 6E6
+C1 2 5 23.5P
+C2 3 2 4.5P
+D1 5 3 DIODE1
+.MODEL MOD1 NMOS VTO=1 RS=1.58 RD=0.0 IS=1E-15 KP=0.395
++CBD=53.5P PB=1 LAMBDA=267E-6
+.MODEL DIODE1 D IS=1.254E-13 N=1.0207 RS=0.222
+.model d d Ron=0.1 Roff=100k
+.model d1 d()
+.model n npn cje=2p tf=1n
+.MODEL NMOS NMOS LEVEL=3 VMAX=8E+005 ETA=0.0001583 VTO=1.595
++ TOX=6E-008 NSUB=1E+016 KP=0.58 U0=400 KAPPA=4.069
+.ends
+
+*# {"name": "VN10KM", "category": "MOSFET N-channel", "symbol": "nmos", "model": "VN10KM", "note": "From cmp/standard.mos"}
+.MODEL VN10KM NMOS (LEVEL=1 VTO=1.4 KP=1.55E-01 PHI=0.75 LAMBDA=2.9E-04 RD=7.60E-01 RS=7.60E-01 IS=6.46E-14 CBD=3.28E-11 CBS=3.94E-11 PB=0.80 MJ=.46 CGSO=2.40E-08 CGDO=2.00E-08 CGBO=3.36E-07 mfg=Siliconix Vds=60 Ron=4 )
+
+*# {"name": "IRLML2502", "category": "MOSFET N-channel", "symbol": "nmos", "model": "IRLML2502", "note": "From MicroCap-LIBRARY-for-ngspice/irf.lib"}
+.SUBCKT IRLML2502 1 2 3
+M1 9 7 8 8 MM L=100u W=100u
+.MODEL MM NMOS LEVEL=1 IS=1e-32
++VTO=1.09657 LAMBDA=0 KP=38.6597
++CGSO=7.02791e-06 CGDO=4.97315e-07
+RS 8 3 0.0209204
+D1 3 1 MD
+.MODEL MD D IS=4.5084e-09 RS=0.0107434 N=1.5 BV=20
++IBV=0.00025 EG=1.2 XTI=3.12846 TT=1.0e-07
++CJO=5.48656e-11 VJ=4.23887 M=0.3 FC=0.1
+RDS 3 1 1e+06
+RD 9 1 0.000302547
+RG 2 7 16.9689
+D2 4 5 MD1
+.MODEL MD1 D IS=1e-32 N=50
++CJO=2.90249e-10 VJ=0.5 M=0.9 FC=1e-08
+D3 0 5 MD2
+.MODEL MD2 D IS=1e-10 N=0.4 RS=3e-06
+RL 5 10 1
+FI2 7 9 VFI2 -1
+VFI2 4 0 0
+EV16 10 0 9 7 1
+CAP 11 10 6.78081e-10
+FI1 7 9 VFI1 -1
+VFI1 11 6 0
+RCAP 6 10 1
+D4 0 6 MD3
+.MODEL MD3 D IS=1e-10 N=0.4
+.ends
+
+*# {"name": "IRF510", "category": "MOSFET N-channel", "symbol": "nmos", "model": "IRF510", "note": "From cmp/standard.mos"}
+.model IRF510 VDMOS(Rg=3 Vto=3.8 Rd=200m Rs=54m Rb=250m lambda=.01 Kp=1.3 Cgdmax=.3n Cgdmin=.08n Cgs=.1n Cjo=.17n Is=17p ksubthres=.1 mfg=International_Rectifier Vds=100 Ron=540m Qg=8.3n)
+
+*# {"name": "IRF520", "category": "MOSFET N-channel", "symbol": "nmos", "model": "IRF520", "note": "From cmp/standard.mos"}
+.model IRF520 vdmos VTO=3.696 RS=0.23741 KP=17.377 RD=0.0035 RG=16 mfg=International_Rectifier Vds=100 CGDMAX=7.00E-10 CGDMIN=1.80E-11 Cjo=1.80E-10 IS=7.53e-13 Rb=0.0346 TT=1.475e-07 Cgs=3.26E-10 Ksubthres=0.1
+
+*# {"name": "IRF530", "category": "MOSFET N-channel", "symbol": "nmos", "model": "IRF530", "note": "From cmp/standard.mos"}
+.model IRF530 VDMOS(Rg=3 Vto=4 Rd=50m Rs=12m Rb=60m Kp=5 lambda=.01 Cgdmax=1n Cgdmin=.26n Cgs=.2n Cjo=.4n Is=52p ksubthres=.1 mfg=International_Rectifier Vds=100 Ron=160m Qg=26n)
+
+*# {"name": "IRF540N", "category": "MOSFET N-channel", "symbol": "nmos", "model": "IRF540N", "note": "From cmp/standard.mos"}
+.model IRF540N vdmos VTO=3.708 RS=0.03657 KP=83.934 RD=0.0031 RG=15.08 mfg=International_Rectifier Vds=100 CGDMAX=4.00n CGDMIN=8.00E-11 Cjo=1.87E-10 IS=2.84e-15 Rb=0.0014 TT=2.179e-07 Cgs=1.21E-09 Ksubthres=0.1
+
+*# {"name": "IRF640", "category": "MOSFET N-channel", "symbol": "nmos", "model": "IRF640", "note": "From cmp/standard.mos"}
+.model IRF640 vdmos VTO=3.869 RS=0.01909 KP=7.151 RD=0.0981 RG=6 mfg=International_Rectifier Vds=200 CGDMAX=4.00n CGDMIN=1.00E-11 Cjo=3.38E-10 IS=2.10p Rb=0.0125 TT=4.673e-07 Cgs=1.19E-09 Ksubthres=0.1
+
+*# {"name": "IRF740", "category": "MOSFET N-channel", "symbol": "nmos", "model": "IRF740", "note": "From cmp/standard.mos"}
+.MODEL IRF740 VDMOS(KP=10 RD=0.35 RG=5 VTO=5 LAMBDA=7m CGDMAX=1150p CGDMIN=15p CGS=1300p TT=533n IS=2.41E-09 N=1.401 RB=0.013053 m=0.452 Vj=0.36 Cjo=1424.39pF RDS=20Meg mtriode=1 Theta=1 bv=400 nbv=10 mfg=STmicro Qg=35n Ron=0.48 Vds=400 ksubthres=.15)
+
+*# {"name": "IRF840", "category": "MOSFET N-channel", "symbol": "nmos", "model": "IRF840", "note": "From cmp/standard.mos"}
+.model IRF840 vdmos VTO=3.773 RS=0.03742 KP=11.192 RD=0.7482 RG=5 mfg=International_Rectifier Vds=500 CGDMAX=3.90n CGDMIN=1.00E-11 Cjo=1.05n IS=4.35e-13 Rb=0.0122 TT=1.638e-06 Cgs=1.10E-09 Ksubthres=0.1
+
+*# {"name": "IRFZ44N", "category": "MOSFET N-channel", "symbol": "nmos", "model": "IRFZ44N", "note": "From cmp/standard.mos"}
+.model IRFZ44N VDMOS(Rg=1.94 Vto=4 Rd=5.0m Rs=0.0m Rb=6.8m Kp=19 Cgdmax=2.0n Cgdmin=0.08n Cgs=1.4n Cjo=0.9n Is=1.5p tt=63n ksubthres=.1 mfg=International_Rectifier Vds=55 Ron=13.9m Qg=63n)
+
+*# {"name": "IRLZ44N", "category": "MOSFET N-channel", "symbol": "nmos", "model": "IRLZ44N", "note": "From cmp/standard.mos"}
+.model IRLZ44N vdmos VTO=2.13 RS=0.02356 KP=681.267 RD=-0.0041 RG=21.086 mfg=International_Rectifier Vds=55 CGDMAX=3.50n CGDMIN=1.00E-10 Cjo=2.72E-10 IS=9.69e-13 Rb=0.0076 TT=8.141e-08 Cgs=1.57E-09 Ksubthres=0.1
+
+*# {"name": "IRL540N", "category": "MOSFET N-channel", "symbol": "nmos", "model": "IRL540N", "note": "From cmp/standard.mos"}
+.model IRL540N vdmos VTO=1.931 RS=0.03893 KP=157.486 RD=0.0014 RG=10.823 mfg=International_Rectifier Vds=100 CGDMAX=6.00n CGDMIN=1.11E-10 Cjo=1.94E-10 IS=1.23p Rb=0.005 TT=2.430e-07 Cgs=1.64E-09 Ksubthres=0.1
+
+*# {"name": "STP55NF06L", "category": "MOSFET N-channel", "symbol": "nmos", "model": "STP55NF06L", "note": "Approximate: made from typical figures of a data sheet."}
+.model STP55NF06L VDMOS(VTO=1.7 KP=21.515 LAMBDA=5m RD=7m RS=1.4m RG=3 CGS=1.595n CGDMAX=630p CGDMIN=63p A=500m CJO=930.84p VJ=800m M=450m IS=1p RB=4.2m TT=50n BV=60 IBV=250u)
+
+*# {"name": "FDP8870", "category": "MOSFET N-channel", "symbol": "nmos", "model": "FDP8870", "note": "Approximate: made from typical figures of a data sheet."}
+.model FDP8870 VDMOS(VTO=2 KP=91.912 LAMBDA=5m RD=1.7m RS=340u RG=3 CGS=4.63n CGDMAX=3.42n CGDMIN=342p A=500m CJO=1.9094n VJ=800m M=450m IS=1p RB=1.02m TT=50n BV=30 IBV=250u)
+
+*# {"name": "IPP041N04N", "category": "MOSFET N-channel", "symbol": "nmos", "model": "IPP041N04N", "note": "From cmp/standard.mos"}
+.model IPP041N04N VDMOS(Rg=1.6 Vto=4.95 Rd=1.73m Rs=941u Rb=1.35m Kp=234.6 Lambda=0.03 Cgdmin=45p Cgdmax=0.63n A=0.6 Cgs=3.39n Cjo=3.21n M=0.3 Is=33.9p VJ=0.9 N=1.1 TT=3n ksubthres=.1 mfg=Infineon Vds=40 Ron=4.1m Qg=46n)

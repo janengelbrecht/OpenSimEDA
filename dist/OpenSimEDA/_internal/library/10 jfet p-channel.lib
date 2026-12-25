@@ -1,0 +1,46 @@
+* JFET P-channel. Made by tools/build_library.py; changes are lost when it is run again.
+
+*# {"name": "J174", "category": "JFET P-channel", "symbol": "pjf", "model": "J174", "note": "From cmp/standard.jft"}
+.model J174 PJF(Beta=0.813m Betatce=-0.5 Vto=-6.552 Vtotc=-2.5m Lambda=40m Is=461.5f Xti=3 Isr=4402f Nr=2 Alpha=32.54u N=1 Rd=1 Rs=1 Cgd=6.5p Cgs=9p Fc=0.5 Vk=393.2 M=279m Pb=1 Kf=52540f Af=1 Mfg=Linear_Systems)
+
+*# {"name": "J175", "category": "JFET P-channel", "symbol": "pjf", "model": "J175", "note": "From cmp/standard.jft"}
+.model J175 PJF(Beta=1.031m Betatce=-0.5 Vto=-3.762 Vtotc=-2.5m Lambda=28m Is=461.5f Xti=3 Isr=4402f Nr=2 Alpha=32.54u N=1 Rd=1 Rs=1 Cgd=6.5p Cgs=9p Fc=0.5 Vk=393.2 M=279m Pb=1 Kf=66610f Af=1 Mfg=Linear_Systems)
+
+*# {"name": "J176", "category": "JFET P-channel", "symbol": "pjf", "model": "J176", "note": "From cmp/standard.jft"}
+.model J176 PJF(Beta=2.3m Betatce=-0.5 Vto=-1.82 Vtotc=-2.5m Lambda=21m Is=461.5f Xti=3 Isr=4402f Nr=2 Alpha=32.54u N=1 Rd=1 Rs=1 Cgd=6.5p Cgs=9p Fc=0.5 Vk=393.2 M=279m Pb=1 Kf=148600f Af=1 Mfg=Linear_Systems)
+
+*# {"name": "J177", "category": "JFET P-channel", "symbol": "pjf", "model": "J177", "note": "From cmp/standard.jft"}
+.model J177 PJF(Beta=3.3m Betatce=-0.5 Vto=-1.386 Vtotc=-2.5m Lambda=18.18m Is=461.5f Xti=3 Isr=4402f Nr=2 Alpha=32.54u N=1 Rd=1 Rs=1 Cgd=6.5p Cgs=9p Fc=0.5 Vk=393.2 M=279m Pb=1 Kf=21320f Af=1 Mfg=Linear_Systems)
+
+*# {"name": "2N5460", "category": "JFET P-channel", "symbol": "pjf", "model": "2N5460", "note": "From cmp/standard.jft"}
+.model 2N5460 PJF(Is=1.5p Alpha=1e-4 Vk=300 Vto=-3.4 Vtotc=-3m Beta=1.0m Lambda=10m Betatce=-.5 Rd=10 Rs=10 Cgs=5p Cgd=5p Kf=3e-17 mfg=Siliconix)
+
+*# {"name": "2N5461", "category": "JFET P-channel", "symbol": "pjf", "model": "2N5461", "note": "From cmp/standard.jft"}
+.model 2N5461 PJF(Is=1.5p Alpha=1e-4 Vk=300 Vto=-4.3 Vtotc=-3m Beta=1.5m Lambda=10m Betatce=-.5 Rd=10 Rs=10 Cgs=5p Cgd=5p Kf=3e-17 mfg=Siliconix)
+
+*# {"name": "2N5462", "category": "JFET P-channel", "symbol": "pjf", "model": "2N5462", "note": "From cmp/standard.jft"}
+.model 2N5462 PJF(Is=1.5p Alpha=1e-4 Vk=300 Vto=-5.4 Vtotc=-3m Beta=2.0m Lambda=10m Betatce=-.5 Rd=10 Rs=10 Cgs=5p Cgd=5p Kf=3e-17 mfg=Siliconix)
+
+*# {"name": "2N3820", "category": "JFET P-channel", "symbol": "pjf", "model": "2N3820", "note": "From cmp/standard.jft"}
+.MODEL 2N3820 PJF(Beta=1.271m Betatce=-500m Rd=1 Rs=1 Lambda=40m Vto=-2.5 Vtotc=-2.5m Is=222.4f Isr=2.177p N=1 Nr=2 Xti=3 Alpha=29.8u Vk=400.1 Cgd=13.27p M=482.2m Pb=1 Fc=500m Cgs=16.58p Kf=0.9166f Af=1)
+
+*# {"name": "2N5114", "category": "JFET P-channel", "symbol": "pjf", "model": "2N5114", "note": "From cmp/standard.jft"}
+.model 2N5114 PJF(Beta=0.510m Betatce=-0.5 Vto=-8.095 Vtotc=-2.5m Lambda=40m Is=461.5f Xti=3 Isr=4402f Nr=2 Alpha=32.54u N=1 Rd=1 Rs=1 Cgd=6.5p Cgs=9p Fc=0.5 Vk=393.2 M=279m Pb=1 Kf=32960f Af=1 Mfg=Linear_Systems)
+
+*# {"name": "2N5115", "category": "JFET P-channel", "symbol": "pjf", "model": "2N5115", "note": "From cmp/standard.jft"}
+.model 2N5115 PJF(Beta=1.031m Betatce=-0.5 Vto=-4.896 Vtotc=-2.5m Lambda=32m Is=461.5f Xti=3 Isr=4402f Nr=2 Alpha=32.54u N=1 Rd=1 Rs=1 Cgd=6.5p Cgs=9p Fc=0.5 Vk=393.2 M=278m Pb=1 Kf=66610f Af=1 Mfg=Linear_Systems)
+
+*# {"name": "2N5116", "category": "JFET P-channel", "symbol": "pjf", "model": "2N5116", "note": "From cmp/standard.jft"}
+.model 2N5116 PJF(Beta=1.71m Betatce=-0.5 Vto=-2.373 Lambda=25m Is=461.5f Xti=3 Nr=2 N=1 Rd=1 Rs=1 Cgd=6.5p Cgs=9p Fc=0.5 Pb=1 Af=1 Mfg=Linear_Systems)
+
+*# {"name": "2SJ74", "category": "JFET P-channel", "symbol": "pjf", "model": "2SJ74", "note": "From cmp/standard.jft"}
+.MODEL 2SJ74 PJF (Beta=92.12m Rs=7.748 Rd=7.748 Betatce=-.5 Lambda=4.464m Vto=-.5428 Vtotc=-2.5m Cgd=85.67p M=.3246 Pb=.3905 Fc=.5 Cgs=78.27p Isr=129.8p Nr=2 Is=12.98p N=1 Xti=3 Alpha=10u Vk=100 Kf=26.64E-18 Af=1)
+
+*# {"name": "BF246A", "category": "JFET P-channel", "symbol": "njf", "model": "BF246A", "note": "From cmp/standard.jft. The real part is N-channel."}
+.MODEL BF246A NJF(VTO=-5.3298 BETA=2.86527m BETATCE=-0.5 LAMBDA=6.19323E-2 RD=1.62278 RS=1.62278 CGS=1.05000E-11 CGD=1.30000E-11 PB=7.98217E-1 IS=1.18582f XTI=3 AF=1 FC=0.5 N=1 NR=2 MFG=PHILIPS)
+
+*# {"name": "BF247A", "category": "JFET P-channel", "symbol": "njf", "model": "BF247A", "note": "From cmp/standard.jft. The real part is N-channel."}
+.MODEL BF247A NJF(VTO=-2.20 BETA=15M LAMBDA=12.4M RD=61.4 RS=71.6 IS=79F PB=1 FC=.5 CGS=30P CGD=14P MFG=Philips)
+
+*# {"name": "MMBFJ177", "category": "JFET P-channel", "symbol": "pjf", "model": "MMBFJ177", "note": "The same chip as J177. From cmp/standard.jft"}
+.model MMBFJ177 PJF(Beta=3.3m Betatce=-0.5 Vto=-1.386 Vtotc=-2.5m Lambda=18.18m Is=461.5f Xti=3 Isr=4402f Nr=2 Alpha=32.54u N=1 Rd=1 Rs=1 Cgd=6.5p Cgs=9p Fc=0.5 Vk=393.2 M=279m Pb=1 Kf=21320f Af=1 Mfg=Linear_Systems)

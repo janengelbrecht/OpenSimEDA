@@ -1,0 +1,440 @@
+* CMOS logic. Made by tools/build_library.py; changes are lost when it is run again.
+
+*# {"name": "CD4001", "category": "CMOS logic", "symbol": "logic_nor", "model": "CD4001", "description": "NOR gate, one of four", "note": "Made for OpenSimEDA. The supply pins must be connected."}
+.subckt CD4001 a b y vcc gnd
+X_a a a_d vcc gnd IN
+X_b b b_d vcc gnd IN
+A1 [a_d b_d] y_q M1
+X_y y_q one y vcc gnd OUT
+A_one one PULL
+.model M1 d_nor(rise_delay=60n fall_delay=60n)
+.subckt IN in d vcc gnd
+Rin in gnd 100meg
+Cin in gnd 3p
+B1 a 0 V=V(in,gnd)-0.5*V(vcc,gnd)
+A1 [a] [d] ADC
+.model ADC adc_bridge(in_low=-20m in_high=20m)
+.ends
+.model PULL d_pullup(load=1p)
+.subckt OUT d e y vcc gnd
+A1 [d e] [a b] DAC
+B1 vcc y I=V(vcc,y)*V(a)*V(b)/(2000/max(V(vcc,gnd),3))
+B2 y gnd I=V(y,gnd)*(1-V(a))*V(b)/(2000/max(V(vcc,gnd),3))
+R1 y gnd 1g
+.model DAC dac_bridge(out_low=0 out_high=1 out_undef=0.5 t_rise=5n t_fall=5n)
+.ends
+.ends
+
+*# {"name": "CD4011", "category": "CMOS logic", "symbol": "logic_nand", "model": "CD4011", "description": "NAND gate, one of four", "note": "Made for OpenSimEDA. The supply pins must be connected."}
+.subckt CD4011 a b y vcc gnd
+X_a a a_d vcc gnd IN
+X_b b b_d vcc gnd IN
+A1 [a_d b_d] y_q M1
+X_y y_q one y vcc gnd OUT
+A_one one PULL
+.model M1 d_nand(rise_delay=60n fall_delay=60n)
+.subckt IN in d vcc gnd
+Rin in gnd 100meg
+Cin in gnd 3p
+B1 a 0 V=V(in,gnd)-0.5*V(vcc,gnd)
+A1 [a] [d] ADC
+.model ADC adc_bridge(in_low=-20m in_high=20m)
+.ends
+.model PULL d_pullup(load=1p)
+.subckt OUT d e y vcc gnd
+A1 [d e] [a b] DAC
+B1 vcc y I=V(vcc,y)*V(a)*V(b)/(2000/max(V(vcc,gnd),3))
+B2 y gnd I=V(y,gnd)*(1-V(a))*V(b)/(2000/max(V(vcc,gnd),3))
+R1 y gnd 1g
+.model DAC dac_bridge(out_low=0 out_high=1 out_undef=0.5 t_rise=5n t_fall=5n)
+.ends
+.ends
+
+*# {"name": "CD4013", "category": "CMOS logic", "model": "CD4013", "description": "D flip-flop, one of two", "order": [1, 2, 3, 4, 6, 7, 5, 8], "left": ["D", "CLK", "SET", "RST"], "right": ["vcc", "Q", "QN", "gnd"], "note": "Made for OpenSimEDA. The supply pins must be connected."}
+.subckt CD4013 D CLK SET RST Q QN vcc gnd
+X_D D D_d vcc gnd IN
+X_CLK CLK CLK_d vcc gnd IN
+X_SET SET SET_d vcc gnd IN
+X_RST RST RST_d vcc gnd IN
+A1 D_d CLK_d SET_d RST_d Q_q QN_q M1
+X_Q Q_q one Q vcc gnd OUT
+X_QN QN_q one QN vcc gnd OUT
+A_one one PULL
+.model M1 d_dff(clk_delay=60n set_delay=60n reset_delay=60n ic=0 rise_delay=1n fall_delay=1n)
+.subckt IN in d vcc gnd
+Rin in gnd 100meg
+Cin in gnd 3p
+B1 a 0 V=V(in,gnd)-0.5*V(vcc,gnd)
+A1 [a] [d] ADC
+.model ADC adc_bridge(in_low=-20m in_high=20m)
+.ends
+.model PULL d_pullup(load=1p)
+.subckt OUT d e y vcc gnd
+A1 [d e] [a b] DAC
+B1 vcc y I=V(vcc,y)*V(a)*V(b)/(2000/max(V(vcc,gnd),3))
+B2 y gnd I=V(y,gnd)*(1-V(a))*V(b)/(2000/max(V(vcc,gnd),3))
+R1 y gnd 1g
+.model DAC dac_bridge(out_low=0 out_high=1 out_undef=0.5 t_rise=5n t_fall=5n)
+.ends
+.ends
+
+*# {"name": "CD4017", "category": "CMOS logic", "model": "CD4017", "description": "Decade counter with ten outputs", "order": [1, 2, 3, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 4, 16], "left": ["CLK", "INH", "RST"], "right": ["vcc", "Q0", "Q1", "Q2", "Q3", "Q4", "Q5", "Q6", "Q7", "Q8", "Q9", "CO", "gnd"], "note": "Made for OpenSimEDA. The supply pins must be connected."}
+.subckt CD4017 CLK INH RST Q0 Q1 Q2 Q3 Q4 Q5 Q6 Q7 Q8 Q9 CO vcc gnd
+X_CLK CLK CLK_d vcc gnd IN
+X_INH INH INH_d vcc gnd IN
+X_RST RST RST_d vcc gnd IN
+A1 INH_d go M1
+A2 [CLK_d go] clock M2
+A3 [s1 s2] either M3
+A4 [s2 either] third M2
+A5 n5 clock null RST_d s1 n1 M4
+A6 s1 clock null RST_d s2 n2 M4
+A7 third clock null RST_d s3 n3 M4
+A8 s3 clock null RST_d s4 n4 M4
+A9 s4 clock null RST_d s5 n5 M4
+A10 [n1 n5] Q0_q M5
+A11 [s1 n2] Q1_q M5
+A12 [s2 n3] Q2_q M5
+A13 [s3 n4] Q3_q M5
+A14 [s4 n5] Q4_q M5
+A15 [s1 s5] Q5_q M5
+A16 [n1 s2] Q6_q M5
+A17 [n2 s3] Q7_q M5
+A18 [n3 s4] Q8_q M5
+A19 [n4 s5] Q9_q M5
+A20 n5 CO_q M6
+X_Q0 Q0_q one Q0 vcc gnd OUT
+X_Q1 Q1_q one Q1 vcc gnd OUT
+X_Q2 Q2_q one Q2 vcc gnd OUT
+X_Q3 Q3_q one Q3 vcc gnd OUT
+X_Q4 Q4_q one Q4 vcc gnd OUT
+X_Q5 Q5_q one Q5 vcc gnd OUT
+X_Q6 Q6_q one Q6 vcc gnd OUT
+X_Q7 Q7_q one Q7 vcc gnd OUT
+X_Q8 Q8_q one Q8 vcc gnd OUT
+X_Q9 Q9_q one Q9 vcc gnd OUT
+X_CO CO_q one CO vcc gnd OUT
+A_one one PULL
+.model M1 d_inverter(rise_delay=1n fall_delay=1n)
+.model M2 d_and(rise_delay=1n fall_delay=1n)
+.model M3 d_or(rise_delay=1n fall_delay=1n)
+.model M4 d_dff(clk_delay=60n set_delay=60n reset_delay=60n ic=0 rise_delay=1n fall_delay=1n)
+.model M5 d_and(rise_delay=60n fall_delay=60n)
+.model M6 d_buffer(rise_delay=60n fall_delay=60n)
+.subckt IN in d vcc gnd
+Rin in gnd 100meg
+Cin in gnd 3p
+B1 a 0 V=V(in,gnd)-0.5*V(vcc,gnd)
+A1 [a] [d] ADC
+.model ADC adc_bridge(in_low=-20m in_high=20m)
+.ends
+.model PULL d_pullup(load=1p)
+.subckt OUT d e y vcc gnd
+A1 [d e] [a b] DAC
+B1 vcc y I=V(vcc,y)*V(a)*V(b)/(2000/max(V(vcc,gnd),3))
+B2 y gnd I=V(y,gnd)*(1-V(a))*V(b)/(2000/max(V(vcc,gnd),3))
+R1 y gnd 1g
+.model DAC dac_bridge(out_low=0 out_high=1 out_undef=0.5 t_rise=5n t_fall=5n)
+.ends
+.ends
+
+*# {"name": "CD4040", "category": "CMOS logic", "model": "CD4040", "description": "12-bit binary counter", "order": [1, 2, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 3, 16], "left": ["CLK", "RST"], "right": ["vcc", "Q1", "Q2", "Q3", "Q4", "Q5", "Q6", "Q7", "Q8", "Q9", "Q10", "Q11", "Q12", "gnd"], "note": "Made for OpenSimEDA. The supply pins must be connected."}
+.subckt CD4040 CLK RST Q1 Q2 Q3 Q4 Q5 Q6 Q7 Q8 Q9 Q10 Q11 Q12 vcc gnd
+X_CLK CLK CLK_d vcc gnd IN
+X_RST RST RST_d vcc gnd IN
+A1 CLK_d n0 M1
+A2 n1 n0 null RST_d Q1_q n1 M2
+A3 n2 n1 null RST_d Q2_q n2 M2
+A4 n3 n2 null RST_d Q3_q n3 M2
+A5 n4 n3 null RST_d Q4_q n4 M2
+A6 n5 n4 null RST_d Q5_q n5 M2
+A7 n6 n5 null RST_d Q6_q n6 M2
+A8 n7 n6 null RST_d Q7_q n7 M2
+A9 n8 n7 null RST_d Q8_q n8 M2
+A10 n9 n8 null RST_d Q9_q n9 M2
+A11 n10 n9 null RST_d Q10_q n10 M2
+A12 n11 n10 null RST_d Q11_q n11 M2
+A13 n12 n11 null RST_d Q12_q n12 M2
+X_Q1 Q1_q one Q1 vcc gnd OUT
+X_Q2 Q2_q one Q2 vcc gnd OUT
+X_Q3 Q3_q one Q3 vcc gnd OUT
+X_Q4 Q4_q one Q4 vcc gnd OUT
+X_Q5 Q5_q one Q5 vcc gnd OUT
+X_Q6 Q6_q one Q6 vcc gnd OUT
+X_Q7 Q7_q one Q7 vcc gnd OUT
+X_Q8 Q8_q one Q8 vcc gnd OUT
+X_Q9 Q9_q one Q9 vcc gnd OUT
+X_Q10 Q10_q one Q10 vcc gnd OUT
+X_Q11 Q11_q one Q11 vcc gnd OUT
+X_Q12 Q12_q one Q12 vcc gnd OUT
+A_one one PULL
+.model M1 d_inverter(rise_delay=1n fall_delay=1n)
+.model M2 d_dff(clk_delay=60n set_delay=60n reset_delay=60n ic=0 rise_delay=1n fall_delay=1n)
+.subckt IN in d vcc gnd
+Rin in gnd 100meg
+Cin in gnd 3p
+B1 a 0 V=V(in,gnd)-0.5*V(vcc,gnd)
+A1 [a] [d] ADC
+.model ADC adc_bridge(in_low=-20m in_high=20m)
+.ends
+.model PULL d_pullup(load=1p)
+.subckt OUT d e y vcc gnd
+A1 [d e] [a b] DAC
+B1 vcc y I=V(vcc,y)*V(a)*V(b)/(2000/max(V(vcc,gnd),3))
+B2 y gnd I=V(y,gnd)*(1-V(a))*V(b)/(2000/max(V(vcc,gnd),3))
+R1 y gnd 1g
+.model DAC dac_bridge(out_low=0 out_high=1 out_undef=0.5 t_rise=5n t_fall=5n)
+.ends
+.ends
+
+*# {"name": "CD4049", "category": "CMOS logic", "symbol": "logic_inverter", "model": "CD4049", "description": "Inverter, one of six", "note": "Made for OpenSimEDA. The supply pins must be connected."}
+.subckt CD4049 a y vcc gnd
+X_a a a_d vcc gnd IN
+A1 a_d y_q M1
+X_y y_q one y vcc gnd OUT
+A_one one PULL
+.model M1 d_inverter(rise_delay=60n fall_delay=60n)
+.subckt IN in d vcc gnd
+Rin in gnd 100meg
+Cin in gnd 3p
+B1 a 0 V=V(in,gnd)-0.5*V(vcc,gnd)
+A1 [a] [d] ADC
+.model ADC adc_bridge(in_low=-20m in_high=20m)
+.ends
+.model PULL d_pullup(load=1p)
+.subckt OUT d e y vcc gnd
+A1 [d e] [a b] DAC
+B1 vcc y I=V(vcc,y)*V(a)*V(b)/(2000/max(V(vcc,gnd),3))
+B2 y gnd I=V(y,gnd)*(1-V(a))*V(b)/(2000/max(V(vcc,gnd),3))
+R1 y gnd 1g
+.model DAC dac_bridge(out_low=0 out_high=1 out_undef=0.5 t_rise=5n t_fall=5n)
+.ends
+.ends
+
+*# {"name": "CD4066", "category": "CMOS logic", "model": "CD4066", "description": "Analog switch, one of four", "order": [1, 4, 2, 5, 3], "left": ["A", "CTL", "gnd"], "right": ["B", "vcc"], "note": "Made for OpenSimEDA. The supply pins must be connected."}
+.subckt CD4066 A B CTL vcc gnd
+R1 CTL gnd 100meg
+C1 CTL gnd 5p
+B1 g 0 V=0.5+0.5*tanh(20*(V(CTL,gnd)/max(V(vcc,gnd),0.5)-0.5))
+R2 g h 1k
+C2 h 0 30p
+B2 A B I=V(A,B)*(V(h)*max(V(vcc,gnd),0)/1250+1e-10)
+C3 A gnd 8p
+C4 B gnd 8p
+.ends
+
+*# {"name": "CD4093", "category": "CMOS logic", "symbol": "logic_nand_schmitt", "model": "CD4093", "description": "NAND gate with Schmitt trigger, one of four", "note": "Made for OpenSimEDA. The supply pins must be connected."}
+.subckt CD4093 a b y vcc gnd
+X_a a a_d vcc gnd SIN
+X_b b b_d vcc gnd SIN
+A1 [a_d b_d] y_q M1
+X_y y_q one y vcc gnd OUT
+A_one one PULL
+.model M1 d_nand(rise_delay=60n fall_delay=60n)
+.subckt SIN in d vcc gnd
+Rin in gnd 100meg
+Cin in gnd 3p
+B1 h 0 V=V(in,gnd)-(V(a)>0.5 ? 0.4*V(vcc,gnd) : 0.6*V(vcc,gnd))>0 ? 1 : 0
+R1 h a 1k
+C1 a 0 1p
+A1 [a] [d] ADC
+.model ADC adc_bridge(in_low=0.4 in_high=0.6)
+.ends
+.model PULL d_pullup(load=1p)
+.subckt OUT d e y vcc gnd
+A1 [d e] [a b] DAC
+B1 vcc y I=V(vcc,y)*V(a)*V(b)/(2000/max(V(vcc,gnd),3))
+B2 y gnd I=V(y,gnd)*(1-V(a))*V(b)/(2000/max(V(vcc,gnd),3))
+R1 y gnd 1g
+.model DAC dac_bridge(out_low=0 out_high=1 out_undef=0.5 t_rise=5n t_fall=5n)
+.ends
+.ends
+
+*# {"name": "CD40106", "category": "CMOS logic", "symbol": "logic_inverter_schmitt", "model": "CD40106", "description": "Inverter with Schmitt trigger, one of six", "note": "Made for OpenSimEDA. The supply pins must be connected."}
+.subckt CD40106 a y vcc gnd
+X_a a a_d vcc gnd SIN
+A1 a_d y_q M1
+X_y y_q one y vcc gnd OUT
+A_one one PULL
+.model M1 d_inverter(rise_delay=60n fall_delay=60n)
+.subckt SIN in d vcc gnd
+Rin in gnd 100meg
+Cin in gnd 3p
+B1 h 0 V=V(in,gnd)-(V(a)>0.5 ? 0.4*V(vcc,gnd) : 0.6*V(vcc,gnd))>0 ? 1 : 0
+R1 h a 1k
+C1 a 0 1p
+A1 [a] [d] ADC
+.model ADC adc_bridge(in_low=0.4 in_high=0.6)
+.ends
+.model PULL d_pullup(load=1p)
+.subckt OUT d e y vcc gnd
+A1 [d e] [a b] DAC
+B1 vcc y I=V(vcc,y)*V(a)*V(b)/(2000/max(V(vcc,gnd),3))
+B2 y gnd I=V(y,gnd)*(1-V(a))*V(b)/(2000/max(V(vcc,gnd),3))
+R1 y gnd 1g
+.model DAC dac_bridge(out_low=0 out_high=1 out_undef=0.5 t_rise=5n t_fall=5n)
+.ends
+.ends
+
+*# {"name": "74HC00", "category": "CMOS logic", "symbol": "logic_nand", "model": "74HC00", "description": "NAND gate, one of four", "note": "Made for OpenSimEDA. The supply pins must be connected."}
+.subckt 74HC00 a b y vcc gnd
+X_a a a_d vcc gnd IN
+X_b b b_d vcc gnd IN
+A1 [a_d b_d] y_q M1
+X_y y_q one y vcc gnd OUT
+A_one one PULL
+.model M1 d_nand(rise_delay=8n fall_delay=8n)
+.subckt IN in d vcc gnd
+Rin in gnd 100meg
+Cin in gnd 3p
+B1 a 0 V=V(in,gnd)-0.5*V(vcc,gnd)
+A1 [a] [d] ADC
+.model ADC adc_bridge(in_low=-20m in_high=20m)
+.ends
+.model PULL d_pullup(load=1p)
+.subckt OUT d e y vcc gnd
+A1 [d e] [a b] DAC
+B1 vcc y I=V(vcc,y)*V(a)*V(b)/(40)
+B2 y gnd I=V(y,gnd)*(1-V(a))*V(b)/(40)
+R1 y gnd 1g
+.model DAC dac_bridge(out_low=0 out_high=1 out_undef=0.5 t_rise=5n t_fall=5n)
+.ends
+.ends
+
+*# {"name": "74HC04", "category": "CMOS logic", "symbol": "logic_inverter", "model": "74HC04", "description": "Inverter, one of six", "note": "Made for OpenSimEDA. The supply pins must be connected."}
+.subckt 74HC04 a y vcc gnd
+X_a a a_d vcc gnd IN
+A1 a_d y_q M1
+X_y y_q one y vcc gnd OUT
+A_one one PULL
+.model M1 d_inverter(rise_delay=8n fall_delay=8n)
+.subckt IN in d vcc gnd
+Rin in gnd 100meg
+Cin in gnd 3p
+B1 a 0 V=V(in,gnd)-0.5*V(vcc,gnd)
+A1 [a] [d] ADC
+.model ADC adc_bridge(in_low=-20m in_high=20m)
+.ends
+.model PULL d_pullup(load=1p)
+.subckt OUT d e y vcc gnd
+A1 [d e] [a b] DAC
+B1 vcc y I=V(vcc,y)*V(a)*V(b)/(40)
+B2 y gnd I=V(y,gnd)*(1-V(a))*V(b)/(40)
+R1 y gnd 1g
+.model DAC dac_bridge(out_low=0 out_high=1 out_undef=0.5 t_rise=5n t_fall=5n)
+.ends
+.ends
+
+*# {"name": "74HC14", "category": "CMOS logic", "symbol": "logic_inverter_schmitt", "model": "74HC14", "description": "Inverter with Schmitt trigger, one of six", "note": "Made for OpenSimEDA. The supply pins must be connected."}
+.subckt 74HC14 a y vcc gnd
+X_a a a_d vcc gnd SIN
+A1 a_d y_q M1
+X_y y_q one y vcc gnd OUT
+A_one one PULL
+.model M1 d_inverter(rise_delay=8n fall_delay=8n)
+.subckt SIN in d vcc gnd
+Rin in gnd 100meg
+Cin in gnd 3p
+B1 h 0 V=V(in,gnd)-(V(a)>0.5 ? 0.35*V(vcc,gnd) : 0.6*V(vcc,gnd))>0 ? 1 : 0
+R1 h a 1k
+C1 a 0 1p
+A1 [a] [d] ADC
+.model ADC adc_bridge(in_low=0.4 in_high=0.6)
+.ends
+.model PULL d_pullup(load=1p)
+.subckt OUT d e y vcc gnd
+A1 [d e] [a b] DAC
+B1 vcc y I=V(vcc,y)*V(a)*V(b)/(40)
+B2 y gnd I=V(y,gnd)*(1-V(a))*V(b)/(40)
+R1 y gnd 1g
+.model DAC dac_bridge(out_low=0 out_high=1 out_undef=0.5 t_rise=5n t_fall=5n)
+.ends
+.ends
+
+*# {"name": "74HC74", "category": "CMOS logic", "model": "74HC74", "description": "D flip-flop, one of two", "order": [1, 2, 3, 4, 6, 7, 5, 8], "left": ["D", "CLK", "PRE", "CLR"], "right": ["vcc", "Q", "QN", "gnd"], "note": "Made for OpenSimEDA. The supply pins must be connected."}
+.subckt 74HC74 D CLK PRE CLR Q QN vcc gnd
+X_D D D_d vcc gnd IN
+X_CLK CLK CLK_d vcc gnd IN
+X_PRE PRE PRE_d vcc gnd IN
+X_CLR CLR CLR_d vcc gnd IN
+A1 PRE_d s M1
+A2 CLR_d r M1
+A3 D_d CLK_d s r Q_q QN_q M2
+X_Q Q_q one Q vcc gnd OUT
+X_QN QN_q one QN vcc gnd OUT
+A_one one PULL
+.model M1 d_inverter(rise_delay=1n fall_delay=1n)
+.model M2 d_dff(clk_delay=8n set_delay=8n reset_delay=8n ic=0 rise_delay=1n fall_delay=1n)
+.subckt IN in d vcc gnd
+Rin in gnd 100meg
+Cin in gnd 3p
+B1 a 0 V=V(in,gnd)-0.5*V(vcc,gnd)
+A1 [a] [d] ADC
+.model ADC adc_bridge(in_low=-20m in_high=20m)
+.ends
+.model PULL d_pullup(load=1p)
+.subckt OUT d e y vcc gnd
+A1 [d e] [a b] DAC
+B1 vcc y I=V(vcc,y)*V(a)*V(b)/(40)
+B2 y gnd I=V(y,gnd)*(1-V(a))*V(b)/(40)
+R1 y gnd 1g
+.model DAC dac_bridge(out_low=0 out_high=1 out_undef=0.5 t_rise=5n t_fall=5n)
+.ends
+.ends
+
+*# {"name": "74HC595", "category": "CMOS logic", "model": "74HC595", "description": "8-bit shift register with latch", "order": [1, 2, 3, 4, 5, 7, 8, 9, 10, 11, 12, 13, 14, 15, 6, 16], "left": ["SER", "SRCLK", "SRCLR", "RCLK", "OE"], "right": ["vcc", "QA", "QB", "QC", "QD", "QE", "QF", "QG", "QH", "QH1", "gnd"], "note": "Made for OpenSimEDA. The supply pins must be connected."}
+.subckt 74HC595 SER SRCLK SRCLR RCLK OE QA QB QC QD QE QF QG QH QH1 vcc gnd
+X_SER SER SER_d vcc gnd IN
+X_SRCLK SRCLK SRCLK_d vcc gnd IN
+X_SRCLR SRCLR SRCLR_d vcc gnd IN
+X_RCLK RCLK RCLK_d vcc gnd IN
+X_OE OE OE_d vcc gnd IN
+A1 SRCLR_d clear M1
+A2 OE_d on M2
+A3 SER_d SRCLK_d null clear s0 null M3
+A4 s0 RCLK_d null null QA_q null M3
+A5 s0 SRCLK_d null clear s1 null M3
+A6 s1 RCLK_d null null QB_q null M3
+A7 s1 SRCLK_d null clear s2 null M3
+A8 s2 RCLK_d null null QC_q null M3
+A9 s2 SRCLK_d null clear s3 null M3
+A10 s3 RCLK_d null null QD_q null M3
+A11 s3 SRCLK_d null clear s4 null M3
+A12 s4 RCLK_d null null QE_q null M3
+A13 s4 SRCLK_d null clear s5 null M3
+A14 s5 RCLK_d null null QF_q null M3
+A15 s5 SRCLK_d null clear s6 null M3
+A16 s6 RCLK_d null null QG_q null M3
+A17 s6 SRCLK_d null clear s7 null M3
+A18 s7 RCLK_d null null QH_q null M3
+A19 s7 QH1_q M4
+X_QA QA_q on QA vcc gnd OUT
+X_QB QB_q on QB vcc gnd OUT
+X_QC QC_q on QC vcc gnd OUT
+X_QD QD_q on QD vcc gnd OUT
+X_QE QE_q on QE vcc gnd OUT
+X_QF QF_q on QF vcc gnd OUT
+X_QG QG_q on QG vcc gnd OUT
+X_QH QH_q on QH vcc gnd OUT
+X_QH1 QH1_q one QH1 vcc gnd OUT
+A_one one PULL
+.model M1 d_inverter(rise_delay=1n fall_delay=1n)
+.model M2 d_inverter(rise_delay=8n fall_delay=8n)
+.model M3 d_dff(clk_delay=8n set_delay=8n reset_delay=8n ic=0 rise_delay=1n fall_delay=1n)
+.model M4 d_buffer(rise_delay=1n fall_delay=1n)
+.subckt IN in d vcc gnd
+Rin in gnd 100meg
+Cin in gnd 3p
+B1 a 0 V=V(in,gnd)-0.5*V(vcc,gnd)
+A1 [a] [d] ADC
+.model ADC adc_bridge(in_low=-20m in_high=20m)
+.ends
+.model PULL d_pullup(load=1p)
+.subckt OUT d e y vcc gnd
+A1 [d e] [a b] DAC
+B1 vcc y I=V(vcc,y)*V(a)*V(b)/(40)
+B2 y gnd I=V(y,gnd)*(1-V(a))*V(b)/(40)
+R1 y gnd 1g
+.model DAC dac_bridge(out_low=0 out_high=1 out_undef=0.5 t_rise=5n t_fall=5n)
+.ends
+.ends

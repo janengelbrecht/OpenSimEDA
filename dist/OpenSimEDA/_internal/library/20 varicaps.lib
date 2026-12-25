@@ -1,0 +1,55 @@
+* Varicaps. Made by tools/build_library.py; changes are lost when it is run again.
+
+*# {"name": "BB105", "category": "Varicaps", "symbol": "varicap", "model": "BB105", "note": "From cmp/standard.dio, BB105A"}
+.MODEL BB105 D ( IS=1e-14 RS=0.4 CJO=40p VJ=0.75 TT=5n M=0.781 BV=35 XTI=3 FC=0.5 IBV=10u mfg=Philips type=varactor
+
+*# {"name": "BB109", "category": "Varicaps", "symbol": "varicap", "model": "BB109", "note": "Approximate: made from typical figures of a data sheet."}
+.model BB109 D(IS=10f RS=500m CJO=121.87p VJ=750m M=892.02m BV=30 IBV=10u)
+
+*# {"name": "BB112", "category": "Varicaps", "symbol": "varicap", "model": "BB112", "note": "Approximate: made from typical figures of a data sheet."}
+.subckt BB112 a k
+R1 a i 500m
+C1 i k C='732.72p*exp(-444.03m*min(max(V(k,a),0),30))'
+D1 i k JUNCTION
+.model JUNCTION D(IS=1e-14 CJO=1f BV=30 IBV=10u)
+.ends
+
+*# {"name": "BB139", "category": "Varicaps", "symbol": "varicap", "model": "BB139", "note": "Approximate: made from typical figures of a data sheet."}
+.model BB139 D(IS=10f RS=500m CJO=143.32p VJ=607.5m M=896.93m BV=30 IBV=10u)
+
+*# {"name": "BB204", "category": "Varicaps", "symbol": "varicap", "model": "BB204", "note": "From cmp/standard.dio, BB204B"}
+.MODEL BB204 D IS=1e-14 RS=0.0011 CJO=7.783e-11 VJ=0.75 TT=5n M=0.4705 BV=100 N=1 EG=1.11 XTI=3 FC=0.5 IBV=0.0001 TNOM=27 mfg=Philips type=varactor
+
+*# {"name": "BB405", "category": "Varicaps", "symbol": "varicap", "model": "BB405", "note": "From cmp/standard.dio, BB405B"}
+.MODEL BB405 D IS=1e-14 RS=0.0011 CJO=2.673e-11 VJ=1.922 TT=5n M=0.9446 BV=100 N=1 EG=1.11 XTI=3 FC=0.5 IBV=0.0001 TNOM=27 mfg=Philips type=varactor
+
+*# {"name": "BB809", "category": "Varicaps", "symbol": "varicap", "model": "BB809", "note": "From cmp/standard.dio"}
+.MODEL BB809 D IS=1e-14 RS=0.0011 CJO=8.387e-11 VJ=0.75 TT=5n M=0.8022 BV=30.36 N=1 EG=1.11 XTI=3 FC=0.5 IBV=10 TNOM=27 mfg=Philips type=varactor
+
+*# {"name": "BB910", "category": "Varicaps", "symbol": "varicap", "model": "BB910", "note": "From cmp/standard.dio"}
+.MODEL BB910 D IS=1e-14 RS=0.0011 CJO=5.92e-11 VJ=0.75 TT=5n M=0.8679 BV=100 N=1 EG=1.11 XTI=3 FC=0.5 IBV=0.0001 TNOM=27 mfg=Philips type=varactor
+
+*# {"name": "1SV101", "category": "Varicaps", "symbol": "varicap", "model": "1SV101", "note": "Approximate: made from typical figures of a data sheet."}
+.model 1SV101 D(IS=10f RS=500m CJO=122.7p VJ=750m M=875.18m BV=30 IBV=10u)
+
+*# {"name": "1SV149", "category": "Varicaps", "symbol": "varicap", "model": "1SV149", "note": "Approximate: made from typical figures of a data sheet."}
+.subckt 1SV149 a k
+R1 a i 500m
+C1 i k C='749.56p*exp(-425.08m*min(max(V(k,a),0),30))'
+D1 i k JUNCTION
+.model JUNCTION D(IS=1e-14 CJO=1f BV=30 IBV=10u)
+.ends
+
+*# {"name": "MV209", "category": "Varicaps", "symbol": "varicap", "model": "MV209", "note": "From cmp/standard.dio"}
+.model MV209 D(Is=.43p Rs=1 Bv=35 Ibv=10u Isr=4.4p Cjo=125p Vj=.75 M=.908 Vpk=30 mfg=Motorola type=varactor)
+
+*# {"name": "MV2105", "category": "Varicaps", "symbol": "varicap", "model": "MV2105", "note": "From MicroCap-LIBRARY-for-ngspice/On_Semi.lib"}
+.model MV2105	D(Is=1.365p Rs=1 Ikf=0 N=1 Xti=3 Eg=1.11 Cjo=34.49p M=.4511
++		Vj=.75 Fc=.5 Isr=14.85p Nr=2 Bv=30 Ibv=10u)
+
+*# {"name": "MV2109", "category": "Varicaps", "symbol": "varicap", "model": "MV2109", "note": "From MicroCap-LIBRARY-for-ngspice/On_Semi.lib"}
+.model MV2109	D(Is=1.365p Rs=1 Ikf=0 N=1 Xti=3 Eg=1.11 Cjo=82.03p M=.4933
++		Vj=.75 Fc=.5 Isr=13.06p Nr=2 Bv=30 Ibv=10u)
+
+*# {"name": "SMV1232", "category": "Varicaps", "symbol": "varicap", "model": "SMV1232", "note": "Approximate: made from typical figures of a data sheet."}
+.model SMV1232 D(IS=10f RS=500m CJO=4.15p VJ=750m M=575.33m BV=30 IBV=10u)
