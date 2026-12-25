@@ -353,6 +353,28 @@ def test_recovery_after_ngspice_gives_up(session: NgspiceSession) -> None:
     assert session.plots[0].read("out") == pytest.approx([1.0])
 
 
+def test_sessions_take_turns(library: NgspiceLibrary) -> None:
+    first, second = NgspiceSession(library), NgspiceSession(library)
+    try:
+        for session in (first, second, first, second):
+            session.load(rc(".tran 10u 1m"))
+            session.run()
+            assert session.wait(5) is State.FINISHED and session.plots
+        with pytest.raises(NgspiceError, match="no circuit"):
+            first.run()  # ngspice has the circuit of the other one
+        first.close()
+        second.run()
+        assert second.wait(5) is State.FINISHED, "closing the first leaves the circuit of the second alone"
+        first.load(rc(LONG))
+        first.run()
+        with pytest.raises(NgspiceError, match="another simulation"):
+            second.load(rc(".tran 10u 1m"))
+        assert first.poll() is State.RUNNING
+    finally:
+        first.close()
+        second.close()
+
+
 def test_commands(session: NgspiceSession) -> None:
     with pytest.raises(NgspiceError, match="no such command"):
         session.command("frobnicate")
